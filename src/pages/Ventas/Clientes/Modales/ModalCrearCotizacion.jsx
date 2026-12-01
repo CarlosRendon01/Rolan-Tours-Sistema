@@ -367,7 +367,7 @@ const ModalCrearCotizacion = ({ estaAbierto, cliente, alCerrar }) => {
                   <option value="">Sin lead asociado</option>
                   {cliente.leads.map((lead) => (
                     <option key={lead.id} value={lead.id}>
-                      {lead.nombre} — Pipeline: {lead.pipeline_id} — {lead.estado_lead}
+                      {lead.nombre} — Pipeline: {lead.pipeline_nombre || 'Sin dato'} — {lead.estado_lead}
                     </option>
                   ))}
                 </select>
@@ -379,7 +379,7 @@ const ModalCrearCotizacion = ({ estaAbierto, cliente, alCerrar }) => {
               <div style={{ background: "var(--color-background-success, #f0fdf4)", border: "1px solid #86efac", borderRadius: "8px", padding: "1rem", marginBottom: "1rem" }}>
                 <strong>📋 Lead: {leadSeleccionado.nombre}</strong>
                 <p style={{ margin: "4px 0 0", fontSize: "0.85rem", color: "var(--color-text-secondary)" }}>
-                  Pipeline: {leadSeleccionado.pipeline_id} · Etapa: {leadSeleccionado.etapa_id} · Estado: {leadSeleccionado.estado_lead}
+                  Pipeline: {leadSeleccionado.pipeline_nombre || 'Sin dato'} · Etapa: {leadSeleccionado.etapa_nombre || 'Sin dato'} · Estado: {leadSeleccionado.estado_lead}
                   {leadSeleccionado.precio ? ` · Precio est.: $${leadSeleccionado.precio.toLocaleString()}` : ""}
                 </p>
               </div>

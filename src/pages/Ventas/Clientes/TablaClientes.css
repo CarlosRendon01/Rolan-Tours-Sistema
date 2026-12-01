@@ -867,3 +867,5 @@
 .clientes-datos-lead { color: #6b7280; }
 .clientes-precio-lead { color: #10b981; }
 .clientes-info-filtro { color: #6c757d; }
+.clientes-boton-etapa { padding: .5rem .75rem; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; color: #334155; text-align: left; cursor: pointer; }
+body.modo-oscuro .clientes-boton-etapa { background: #334155; border-color: #64748b; color: #f1f5f9; }

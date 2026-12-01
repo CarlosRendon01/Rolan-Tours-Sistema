@@ -7,6 +7,7 @@ import { Search, Edit, Eye, ChevronLeft, ChevronRight, Trash2, Users, BarChart3,
 import ModalVerCliente from './Modales/ModalVerCliente';
 import ModalCrearClienteLead from './Modales/ModalCrearClienteLead';
 import ModalEditarCliente from './Modales/ModalEditarCliente';
+import ModalEditarLead from './Modales/ModalEditarLead';
 import ModalEliminarCliente from './Modales/ModalEliminarCliente';
 import ModalRestaurarCliente from './Modales/ModalRestaurarCliente';
 import ModalEliminarDefinitivo from './Modales/ModalEliminarDefinitivo';
@@ -40,6 +41,7 @@ const TablaClientes = () => {
   const [servicioContexto, setServicioContexto] = useState(null);
   const [avisoServicio, setAvisoServicio] = useState('');
   const [modalEditarAbierto, setModalEditarAbierto] = useState(false);
+  const [leadEnEdicion, setLeadEnEdicion] = useState(null);
   const [clienteAEliminar, setClienteAEliminar] = useState(null);
   const [clienteARestaurar, setClienteARestaurar] = useState(null);
   const [clienteAEliminarDefinitivo, setClienteAEliminarDefinitivo] = useState(null);
@@ -119,7 +121,7 @@ const TablaClientes = () => {
       if (!mostrarTodos && filtroActivo.pipeline_id) {
         url = `${API_CONFIG.BASE_URL}/clientes/clientes-por-filtro`;
         params.append('pipeline_id', filtroActivo.pipeline_id);
-        params.append('etapa_id', filtroActivo.etapa_id);
+        if (filtroActivo.etapa_id) params.append('etapa_id', filtroActivo.etapa_id);
         if (filtroActivo.estado_lead) {
           params.append('estado_lead', filtroActivo.estado_lead);
         }
@@ -170,26 +172,6 @@ const TablaClientes = () => {
     setPaginaActual(1);
   };
 
-  const cambiarEstadoLead = async (leadId, nuevoEstado) => {
-    try {
-      const token = localStorage.getItem('token');
-      await axios.patch(
-        `${API_CONFIG.BASE_URL}/leads/${leadId}/estado`,
-        { estado_lead: nuevoEstado },
-        {
-          headers: {
-            'Authorization': `Bearer ${token}`,
-            'Accept': 'application/json',
-            'Content-Type': 'application/json'
-          }
-        }
-      );
-
-      await cargarClientes();
-    } catch {
-      alert('Error al actualizar estado del lead');
-    }
-  };
 
   const manejarGuardarCliente = async (datosActualizados) => {
     try {
@@ -354,14 +336,6 @@ const TablaClientes = () => {
     setClienteSeleccionado(null);
   };
 
-  const getEstadoColor = (estado) => {
-    switch (estado) {
-      case 'contactado': return '#3b82f6';
-      case 'ganado': return '#10b981';
-      case 'perdido': return '#ef4444';
-      default: return '#6b7280';
-    }
-  };
 
 
   if (!localStorage.getItem('token')) {
@@ -450,7 +424,7 @@ const TablaClientes = () => {
                   opacity: esActivo ? 1 : 0.7,
                   marginTop: '0.25rem'
                 }}>
-                  Estado: {pipeline.estado}
+                  Todas las etapas abiertas
                 </span>
               </div>
             </button>
@@ -570,7 +544,7 @@ const TablaClientes = () => {
                         <div style={{ fontSize: '0.9rem' }}>
                           <div style={{ fontWeight: '600', marginBottom: '0.25rem' }}>{lead.nombre}</div>
                           <div className="clientes-datos-lead" style={{ fontSize: '0.8rem' }}>
-                            Pipeline: {lead.pipeline_id} | Etapa: {lead.etapa_id}
+                            Embudo: {lead.pipeline_nombre || 'Sin dato'} | Etapa: {lead.etapa_nombre || 'Sin dato'}
                           </div>
                           {lead.precio && (
                             <div className="clientes-precio-lead" style={{ fontSize: '0.85rem', fontWeight: '600' }}>
@@ -579,30 +553,14 @@ const TablaClientes = () => {
                           )}
                         </div>
                         <div className="clientes-servicios-lead">
+                          {cliente.activo && (esAdministrador || permisos.includes('ventas.clientes.editar')) && <button type="button" onClick={() => setLeadEnEdicion(lead)}><Edit size={14}/>Editar lead</button>}
                           {cliente.activo && (esAdministrador || permisos.includes('ventas.servicios.editar')) && <button type="button" onClick={() => { setServicioContexto({ cliente, lead }); setAvisoServicio(''); }}><Plus size={14}/>Añadir servicio</button>}
                           {permisos.includes('ventas.servicios.ver') && <Link to={`/servicios-clientes?cliente_id=${cliente.id}&lead_id=${lead.id}`}><Eye size={14}/>Ver servicios</Link>}
                         </div>
                       </td>
 
                       <td data-label="Estado Lead" className="clientes-columna-estado">
-                        <select
-                          value={lead.estado_lead || 'contactado'}
-                          onChange={(e) => cambiarEstadoLead(lead.id, e.target.value)}
-                          style={{
-                            padding: '0.5rem',
-                            borderRadius: '6px',
-                            border: `2px solid ${getEstadoColor(lead.estado_lead)}`,
-                            backgroundColor: `${getEstadoColor(lead.estado_lead)}15`,
-                            color: getEstadoColor(lead.estado_lead),
-                            fontWeight: '600',
-                            fontSize: '0.85rem',
-                            cursor: 'pointer'
-                          }}
-                        >
-                          <option value="contactado">Contactado</option>
-                          <option value="ganado">Ganado</option>
-                          <option value="perdido">Perdido</option>
-                        </select>
+                        <button type="button" className="clientes-boton-etapa" disabled={!(esAdministrador || permisos.includes('ventas.clientes.editar'))} onClick={() => setLeadEnEdicion(lead)}>{lead.estado_lead || 'contactado'} · Cambiar etapa</button>
                       </td>
 
                       {(leadIndex === 0 || tablaMovil) && (
@@ -753,6 +711,12 @@ const TablaClientes = () => {
         />
       )}
 
+      {leadEnEdicion && (
+        <ModalEditarLead lead={leadEnEdicion} onClose={() => setLeadEnEdicion(null)} onSaved={async () => {
+          await cargarClientes();
+          setAvisoServicio('Lead actualizado en Kommo y en el sistema. Si cambió de etapa, puede salir del filtro actual.');
+        }}/>
+      )}
       <ModalVerCliente
         estaAbierto={modalVerAbierto}
         cliente={clienteSeleccionado}

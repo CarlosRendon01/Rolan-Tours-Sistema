@@ -1,5 +1,10 @@
 [
   {
+    "id": 76566624,
+    "name": "Leads Entrantes",
+    "pipelineId": 9974080
+  },
+  {
     "id": 83869252,
     "name": "CONTACTADO",
     "pipelineId": 9974080
@@ -53,6 +58,21 @@
     "id": 109092000,
     "name": "MENSAJE POST OPERACIÓN",
     "pipelineId": 9974080
+  },
+  {
+    "id": 142,
+    "name": "LEADS GANADOS",
+    "pipelineId": 9974080
+  },
+  {
+    "id": 143,
+    "name": "LEADS PERDIDOS",
+    "pipelineId": 9974080
+  },
+  {
+    "id": 73531316,
+    "name": "Leads Entrantes",
+    "pipelineId": 9524560
   },
   {
     "id": 80703904,
@@ -110,6 +130,21 @@
     "pipelineId": 9524560
   },
   {
+    "id": 142,
+    "name": "LEADS GANADOS",
+    "pipelineId": 9524560
+  },
+  {
+    "id": 143,
+    "name": "LEADS PERDIDOS",
+    "pipelineId": 9524560
+  },
+  {
+    "id": 66210519,
+    "name": "Leads Entrantes",
+    "pipelineId": 8347111
+  },
+  {
     "id": 66210523,
     "name": "CONTACTADO",
     "pipelineId": 8347111
@@ -163,5 +198,85 @@
     "id": 108897056,
     "name": "MENSAJE POST OPERACION",
     "pipelineId": 8347111
+  },
+  {
+    "id": 142,
+    "name": "LEADS GANADOS",
+    "pipelineId": 8347111
+  },
+  {
+    "id": 143,
+    "name": "LEADS PERDIDOS",
+    "pipelineId": 8347111
+  },
+  {
+    "id": 104431656,
+    "name": "Leads Entrantes",
+    "pipelineId": 13535172
+  },
+  {
+    "id": 104431660,
+    "name": "Contactado",
+    "pipelineId": 13535172
+  },
+  {
+    "id": 112220135,
+    "name": "URGE LARGA ESPERA",
+    "pipelineId": 13535172
+  },
+  {
+    "id": 109453731,
+    "name": "COMPRA A LARGO PLAZO",
+    "pipelineId": 13535172
+  },
+  {
+    "id": 109453719,
+    "name": "PROPUESTA ENVIADA",
+    "pipelineId": 13535172
+  },
+  {
+    "id": 109453723,
+    "name": "BOT SEGUIMIENTO DESPUES DE PROPUESTA",
+    "pipelineId": 13535172
+  },
+  {
+    "id": 109453727,
+    "name": "NEGOCIACION",
+    "pipelineId": 13535172
+  },
+  {
+    "id": 109453735,
+    "name": "VENTA CERRADA NO OPERADA PENDIENTE DE PAGO",
+    "pipelineId": 13535172
+  },
+  {
+    "id": 109453739,
+    "name": "VENTA CERRADA NO OPERADA PAGADA",
+    "pipelineId": 13535172
+  },
+  {
+    "id": 110740051,
+    "name": "VENTA CERRADA NO OPERADA CON PAGO POST OPERACION",
+    "pipelineId": 13535172
+  },
+  {
+    "id": 109453743,
+    "name": "SEGUIMIENTO POST VENTA",
+    "pipelineId": 13535172
+  },
+  {
+    "id": 109453747,
+    "name": "MENSAJE POST OPERACION",
+    "pipelineId": 13535172
+  },
+  {
+    "id": 142,
+    "name": "LEADS GANADOS",
+    "pipelineId": 13535172
+  },
+  {
+    "id": 143,
+    "name": "LEADS PERDIDOS",
+    "pipelineId": 13535172
   }
 ]

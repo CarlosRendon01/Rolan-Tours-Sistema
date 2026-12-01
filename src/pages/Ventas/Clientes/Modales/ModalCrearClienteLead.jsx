@@ -12,6 +12,7 @@ const pipelines = [
   { id: 9974080, name: 'Transporte' },
   { id: 9524560, name: 'Tours' },
   { id: 8347111, name: 'Trace Viajes' },
+  { id: 13535172, name: 'Relaciones Públicas' },
 ];
 
 const fieldValue = (field, raw) => {

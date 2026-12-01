@@ -219,7 +219,7 @@ const ModalVerCliente = ({ estaAbierto, cliente, alCerrar, puedeEditar = false, 
             {(cliente.leads || []).map((lead) => (
               <section key={lead.id} className="cliente-lead-card">
                 <h4>{lead.nombre || `Lead #${lead.id}`}</h4>
-                <p>Embudo: {lead.pipeline_id ?? 'Sin dato'} · Etapa: {lead.etapa_id ?? 'Sin dato'}</p>
+                <p>Embudo: {lead.pipeline_nombre || 'Sin dato'} · Etapa: {lead.etapa_nombre || 'Sin dato'}</p>
                 <p>Nombre en Kommo (etiqueta): {lead.responsible_name || 'Sin dato'}</p>
                 <p>Usuario asignado: {lead.assigned_user ? [lead.assigned_user.nombre, lead.assigned_user.apellido_paterno, lead.assigned_user.apellido_materno].filter(Boolean).join(' ') : 'Sin asignar'}</p>
                 {puedeEditar && <div className="cliente-lead-asignacion">
