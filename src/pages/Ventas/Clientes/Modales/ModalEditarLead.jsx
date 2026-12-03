@@ -111,18 +111,14 @@ export default function ModalEditarLead({ lead, onClose, onSaved }) {
 
   const renderField = (field, contact = false) => {
     const isRequired = required(field);
-    const values = contact ? contactEntries(field.id) : entries(field.id);
     const body = <div className="nuevo-cliente-custom"><label>{field.name}{isRequired ? ' *' : ''}{fieldInput(field, contact)}</label>{editable(field) && <button type="button" aria-label={`Vaciar ${field.name}`} onClick={() => contact ? setContactChanges((current) => ({ ...current, [field.id]: [] })) : change(field.id, [])}><Trash2 size={16}/></button>}</div>;
-    return isRequired ? <div key={field.id}>{body}</div> : <details className="editar-lead-campo" key={field.id}>
-      <summary><span>{field.name}</span><span className="editar-lead-resumen">{filled(values) ? 'Con datos' : 'Sin valor'}</span></summary>
-      {body}
-    </details>;
+    return <div key={field.id}>{body}</div>;
   };
 
   return <div className="nuevo-cliente-overlay" onClick={close} onKeyDown={(event) => {
     if (event.key === 'Escape') close();
     if (event.key === 'Tab') {
-      const controls = [...dialog.current.querySelectorAll('button,input,select,textarea,summary')].filter((element) => !element.matches(':disabled') && element.getClientRects().length > 0);
+      const controls = [...dialog.current.querySelectorAll('button,input,select,textarea')].filter((element) => !element.matches(':disabled') && element.getClientRects().length > 0);
       if (event.shiftKey && document.activeElement === controls[0]) { event.preventDefault(); controls.at(-1)?.focus(); }
       if (!event.shiftKey && document.activeElement === controls.at(-1)) { event.preventDefault(); controls[0]?.focus(); }
     }
@@ -137,13 +133,17 @@ export default function ModalEditarLead({ lead, onClose, onSaved }) {
           <label>Etapa<select required value={form.status_id} onChange={(event) => setForm({ ...form, status_id: Number(event.target.value) })}>{stages.map((stage) => <option key={stage.id} value={stage.id}>{stage.name}</option>)}</select></label>
         </div></fieldset>
         <fieldset disabled={saving}><legend>Campos del lead</legend>
+          <div className="nuevo-cliente-grid editar-lead-grid">
           {definitions.filter(required).map((field) => renderField(field))}
           {definitions.filter((field) => !required(field)).map((field) => renderField(field))}
+          </div>
         </fieldset>
         <fieldset disabled={saving || !metadata.contact}><legend>Datos del cliente o contacto</legend>
+          <div className="nuevo-cliente-grid editar-lead-grid">
           {!metadata.contact ? <p>Este lead todavía no tiene un cliente vinculado. Sus campos se habilitarán cuando llegue el contacto por webhook.</p> : <div className="nuevo-cliente-custom"><label>Nombre del cliente<input value={contactName} required maxLength={255} onChange={(event) => setContactName(event.target.value)}/></label></div>}
           {contactFields.filter(required).map((field) => renderField(field, true))}
           {contactFields.filter((field) => !required(field)).map((field) => renderField(field, true))}
+          </div>
         </fieldset>
       </>}
       {form && (missing.length > 0 || missingContact.length > 0) && <p role="status" className="nuevo-cliente-error">Para esta etapa faltan: {[...missing.map((field) => field.name), ...missingContact.map((field) => `${field.name} (cliente)`)].join(', ')}.</p>}

@@ -699,7 +699,7 @@ const TablaClientes = () => {
         </div>
       </div>
 
-      {servicioContexto && <ModalServicio cliente={servicioContexto.cliente} lead={servicioContexto.lead} onClose={() => setServicioContexto(null)} onSaved={() => setAvisoServicio('Servicio añadido al lead correctamente. Puedes añadir otro o consultarlos en Ver servicios.')} />}
+      {servicioContexto && <ModalServicio cliente={servicioContexto.cliente} lead={servicioContexto.lead} onClose={() => setServicioContexto(null)} onSaved={(service) => setAvisoServicio(service?.kommo_description?.synced === false ? service.kommo_description.message : 'Servicio añadido al lead, con su resumen guardado localmente y en Kommo. Puedes consultarlo en Ver servicios.')} />}
       {modalCrearAbierto && (
         <ModalCrearClienteLead
           onClose={() => setModalCrearAbierto(false)}
