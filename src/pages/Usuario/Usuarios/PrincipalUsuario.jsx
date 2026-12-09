@@ -1,3 +1,4 @@
+import { mostrarAviso } from '../../../utils/dialogos.js';
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import TablaUsuarios from "./TablaUsuarios";
@@ -151,7 +152,7 @@ const UsuariosPrincipal = () => {
       return response.data;
     } catch (error) {
       console.error("❌ Error al crear usuario:", error);
-      alert(
+      await mostrarAviso(
         "Error al crear usuario: " +
         (error.response?.data?.message || error.message)
       );
@@ -205,7 +206,7 @@ const UsuariosPrincipal = () => {
       return response.data;
     } catch (error) {
       console.error("❌ Error al actualizar usuario:", error);
-      alert(
+      await mostrarAviso(
         "Error al actualizar usuario: " +
         (error.response?.data?.message || error.message)
       );
@@ -246,7 +247,7 @@ const UsuariosPrincipal = () => {
           confirmButtonColor: "#dc3545",
         });
       } else {
-        alert(
+        await mostrarAviso(
           "Error al eliminar usuario: " +
           (error.response?.data?.error || error.message)
         );

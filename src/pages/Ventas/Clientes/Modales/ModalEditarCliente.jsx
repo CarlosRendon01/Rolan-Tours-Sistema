@@ -1,3 +1,4 @@
+import { mostrarAviso } from '../../../../utils/dialogos.js';
 import ContactCustomFields from '../ContactCustomFields';
 import { clientContactFields, mergeClientContactFields } from '../contactFields';
 import React, { useState, useEffect, useCallback } from 'react';
@@ -134,7 +135,7 @@ const ModalEditarCliente = ({ estaAbierto, cliente, alCerrar, alGuardar }) => {
       `
       });
     } else {
-      alert('La información del cliente se ha actualizado correctamente');
+      mostrarAviso('La información del cliente se ha actualizado correctamente');
     }
   };
 
@@ -213,7 +214,7 @@ const ModalEditarCliente = ({ estaAbierto, cliente, alCerrar, alGuardar }) => {
           }
         });
       } else {
-        alert('Hubo un problema al guardar la información. Por favor, intenta nuevamente.');
+        await mostrarAviso('Hubo un problema al guardar la información. Por favor, intenta nuevamente.');
       }
     } finally {
       setGuardando(false);

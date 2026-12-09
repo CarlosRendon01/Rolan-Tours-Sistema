@@ -1,3 +1,4 @@
+import { mostrarAviso } from '../../../../utils/dialogos.js';
 import {
   X, Building2, Phone, Mail, MapPin, CreditCard,
   FileText, Hash, Briefcase, DollarSign, Eye, Download,
@@ -67,7 +68,7 @@ const ModalVerProveedor = ({ proveedor, onCerrar }) => {
       const token = localStorage.getItem("token");
 
       if (!token) {
-        alert('No hay token de autenticación');
+        await mostrarAviso('No hay token de autenticación');
         return;
       }
 
@@ -121,7 +122,7 @@ const ModalVerProveedor = ({ proveedor, onCerrar }) => {
 
     } catch (error) {
       console.error('Error al descargar:', error);
-      alert(`Error al descargar el documento: ${error.message}`);
+      await mostrarAviso(`Error al descargar el documento: ${error.message}`);
     }
   };
 

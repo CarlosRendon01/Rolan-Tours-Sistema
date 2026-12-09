@@ -1,3 +1,4 @@
+import { mostrarAviso } from '../../../../utils/dialogos.js';
 import React, { useState } from "react";
 import axios from "axios";
 import { X, Trash2, AlertTriangle } from "lucide-react";
@@ -41,7 +42,7 @@ const ModalEliminarDefinitivo = ({ recibo, onConfirmar, onCerrar, isOpen }) => {
       onCerrar();
     } catch (error) {
       console.error("Error al eliminar:", error);
-      alert("Error al eliminar el recibo definitivamente. Intenta nuevamente.");
+      await mostrarAviso("Error al eliminar el recibo definitivamente. Intenta nuevamente.");
     } finally {
       setCargando(false);
     }

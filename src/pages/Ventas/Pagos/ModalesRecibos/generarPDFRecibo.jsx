@@ -1,3 +1,4 @@
+import { mostrarAviso } from '../../../../utils/dialogos.js';
 import jsPDF from "jspdf";
 import html2canvas from "html2canvas";
 
@@ -76,7 +77,7 @@ export const imprimirRecibo = (recibo) => {
     const ventanaImpresion = window.open("", "_blank", "width=800,height=600");
 
     if (!ventanaImpresion) {
-      alert("Por favor, permite las ventanas emergentes para imprimir");
+      mostrarAviso("Por favor, permite las ventanas emergentes para imprimir");
       return;
     }
 

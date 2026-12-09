@@ -1,3 +1,4 @@
+import { mostrarAviso } from '../../../../utils/dialogos.js';
 import React, { useState, useRef } from "react";
 import { X, Receipt, FileText, CheckCircle, AlertCircle } from "lucide-react";
 import "./ModalReciboAbono.css";
@@ -137,7 +138,7 @@ const ModalReciboAbono = ({ abierto, onCerrar, pagoSeleccionado }) => {
 
   const visualizarPDF = async () => {
     if (!abonoSeleccionado) {
-      alert("Por favor selecciona un abono");
+      await mostrarAviso("Por favor selecciona un abono");
       return;
     }
 
@@ -175,7 +176,7 @@ const ModalReciboAbono = ({ abierto, onCerrar, pagoSeleccionado }) => {
       setPdfUrl(url);
     } catch (error) {
       console.error("Error al visualizar PDF:", error);
-      alert(
+      await mostrarAviso(
         "Error al obtener los datos del recibo. Por favor, intente nuevamente."
       );
       setImprimiendo(false);
@@ -197,7 +198,7 @@ const ModalReciboAbono = ({ abierto, onCerrar, pagoSeleccionado }) => {
       window.URL.revokeObjectURL(url);
     } catch (error) {
       console.error("Error al descargar PDF:", error);
-      alert("Error al descargar el PDF. Por favor, intente nuevamente.");
+      await mostrarAviso("Error al descargar el PDF. Por favor, intente nuevamente.");
     }
   };
 

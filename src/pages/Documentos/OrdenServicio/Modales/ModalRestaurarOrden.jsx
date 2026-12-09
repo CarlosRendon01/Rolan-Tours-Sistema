@@ -1,3 +1,4 @@
+import { mostrarAviso } from '../../../../utils/dialogos.js';
 import React, { useState } from "react";
 import { RotateCcw, X, Info } from "lucide-react";
 import "./ModalRestaurarOrden.css";
@@ -38,7 +39,7 @@ const ModalRestaurarOrden = ({ orden, alConfirmar, alCancelar }) => {
         `,
       });
     } else {
-      alert("El orden ha sido restaurado correctamente");
+      mostrarAviso("El orden ha sido restaurado correctamente");
     }
   };
 
@@ -71,7 +72,7 @@ const ModalRestaurarOrden = ({ orden, alConfirmar, alCancelar }) => {
           },
         });
       } else {
-        alert("Error al restaurar el orden. Intenta nuevamente.");
+        await mostrarAviso("Error al restaurar el orden. Intenta nuevamente.");
       }
     }
   };

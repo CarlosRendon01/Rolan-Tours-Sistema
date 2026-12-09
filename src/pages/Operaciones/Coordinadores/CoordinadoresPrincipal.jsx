@@ -1,3 +1,4 @@
+import { mostrarAviso } from '../../../utils/dialogos.js';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import TablaCoordinadores from './Componentes/TablaCoordinadores';
@@ -188,7 +189,7 @@ const CoordinadoresPrincipal = () => {
             await recargarCoordinadores();
         } catch (error) {
             console.error("❌ Error al crear coordinador:", error);
-            alert("Error al crear coordinador: " + (error.response?.data?.error || error.message));
+            await mostrarAviso("Error al crear coordinador: " + (error.response?.data?.error || error.message));
         }
     };
 
@@ -292,7 +293,7 @@ const CoordinadoresPrincipal = () => {
             await recargarCoordinadores();
         } catch (error) {
             console.error("❌ Error al actualizar coordinador:", error);
-            alert("Error al actualizar coordinador: " + (error.response?.data?.error || error.message));
+            await mostrarAviso("Error al actualizar coordinador: " + (error.response?.data?.error || error.message));
         }
     };
 

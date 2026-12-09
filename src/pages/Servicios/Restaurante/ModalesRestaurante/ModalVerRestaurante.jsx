@@ -1,3 +1,4 @@
+import { mostrarAviso } from '../../../../utils/dialogos.js';
 import {
   X, UtensilsCrossed, MapPin, DollarSign, Package,
   FileText, Clock, Eye, Download, CheckCircle,
@@ -44,7 +45,7 @@ const ModalVerRestaurante = ({ restaurante, onCerrar }) => {
 
   const handleVerDocumento = (archivo) => {
     if (!archivo) {
-      alert('No hay documento disponible para visualizar');
+      mostrarAviso('No hay documento disponible para visualizar');
       return;
     }
 
@@ -59,12 +60,12 @@ const ModalVerRestaurante = ({ restaurante, onCerrar }) => {
       return;
     }
 
-    alert('No hay documento disponible para visualizar');
+    mostrarAviso('No hay documento disponible para visualizar');
   };
 
   const handleDescargar = (archivo, nombreDocumento) => {
     if (!archivo) {
-      alert('No hay documento disponible para descargar');
+      mostrarAviso('No hay documento disponible para descargar');
       return;
     }
 
@@ -90,7 +91,7 @@ const ModalVerRestaurante = ({ restaurante, onCerrar }) => {
       return;
     }
 
-    alert('No hay documento disponible para descargar');
+    mostrarAviso('No hay documento disponible para descargar');
   };
 
   const estadoInfo = obtenerIconoEstado(restaurante.estado);

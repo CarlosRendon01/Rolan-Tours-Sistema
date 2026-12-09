@@ -1,3 +1,4 @@
+import { mostrarAviso } from '../../../../utils/dialogos.js';
 import React, { useState } from 'react';
 import { RotateCcw, X, CheckCircle } from 'lucide-react';
 import './ModalRestaurarCliente.css';
@@ -38,7 +39,7 @@ const ModalRegenerarCliente = ({ cliente, alConfirmar, alCancelar }) => {
         `
       });
     } else {
-      alert('El cliente ha sido restaurado correctamente');
+      mostrarAviso('El cliente ha sido restaurado correctamente');
     }
   };
 
@@ -70,7 +71,7 @@ const ModalRegenerarCliente = ({ cliente, alConfirmar, alCancelar }) => {
           }
         });
       } else {
-        alert('Error al restaurar el cliente. Intenta nuevamente.');
+        await mostrarAviso('Error al restaurar el cliente. Intenta nuevamente.');
       }
     }
   };

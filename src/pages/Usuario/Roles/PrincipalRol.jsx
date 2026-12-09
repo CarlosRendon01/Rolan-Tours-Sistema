@@ -1,3 +1,4 @@
+import { mostrarAviso } from '../../../utils/dialogos.js';
 import React, { useState, useEffect } from "react";
 import axios from 'axios';
 import TablaRoles from "./TablaRoles";
@@ -172,7 +173,7 @@ const RolesPrincipal = () => {
       await recargarRoles();
     } catch (error) {
       console.error("âŒ Error al crear rol:", error);
-      alert("Error al crear rol: " + (error.response?.data?.message || error.message));
+      await mostrarAviso("Error al crear rol: " + (error.response?.data?.message || error.message));
     }
   };
 
@@ -214,7 +215,7 @@ const RolesPrincipal = () => {
       await recargarRoles();
     } catch (error) {
       console.error("âŒ Error al actualizar rol:", error);
-      alert("Error al actualizar rol: " + (error.response?.data?.message || error.message));
+      await mostrarAviso("Error al actualizar rol: " + (error.response?.data?.message || error.message));
     }
   };
 

@@ -1,3 +1,4 @@
+import { mostrarAviso } from '../../../../utils/dialogos.js';
 import React, { useState, useMemo, useCallback, useEffect } from "react";
 import axios from "axios";
 import {
@@ -240,14 +241,14 @@ const TablaFacturas = ({
                 console.error("❌ Error del servidor:", text);
                 try {
                   const errorJson = JSON.parse(text);
-                  alert(
+                  await mostrarAviso(
                     `Error: ${errorJson.message || errorJson.error || text}`
                   );
                 } catch {
-                  alert(`Error al descargar: ${text}`);
+                  await mostrarAviso(`Error al descargar: ${text}`);
                 }
               } else {
-                alert(
+                await mostrarAviso(
                   "Error al descargar el archivo Excel: " +
                   (error.response?.data?.message || error.message)
                 );
@@ -273,7 +274,7 @@ const TablaFacturas = ({
         }
       } catch (err) {
         console.error(`Error al ${accion}:`, err);
-        alert(`Error al ${accion}: ${err.message}`);
+        await mostrarAviso(`Error al ${accion}: ${err.message}`);
       }
     },
     [onEliminar]

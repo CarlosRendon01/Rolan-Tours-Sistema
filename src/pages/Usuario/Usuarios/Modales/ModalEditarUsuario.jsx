@@ -1,3 +1,4 @@
+import { mostrarAviso } from '../../../../utils/dialogos.js';
 import { useState, useCallback, useEffect } from "react";
 import { X, Save, User, Mail, Phone, Shield, Camera, CheckSquare, Square } from "lucide-react";
 import "./ModalEditarUsuario.css";
@@ -163,7 +164,7 @@ const ModalEditarUsuario = ({ usuario, onGuardar, onCerrar, roles = [] }) => {
         `,
       });
     } else {
-      alert(`¡Usuario ${nombreCompleto} actualizado exitosamente!`);
+      mostrarAviso(`¡Usuario ${nombreCompleto} actualizado exitosamente!`);
     }
   };
 
@@ -225,7 +226,7 @@ const ModalEditarUsuario = ({ usuario, onGuardar, onCerrar, roles = [] }) => {
           },
         });
       } else {
-        alert(
+        await mostrarAviso(
           "Hubo un problema al actualizar el usuario. Por favor, inténtalo de nuevo."
         );
       }

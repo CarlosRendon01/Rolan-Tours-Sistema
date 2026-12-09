@@ -1,3 +1,4 @@
+import { mostrarAviso } from '../../../../utils/dialogos.js';
 import React, { useState } from 'react';
 import { X, RotateCcw, CheckCircle } from 'lucide-react';
 import './ModalRestaurarContrato.css';
@@ -17,7 +18,7 @@ const ModalRestaurarContrato = ({ contrato, alConfirmar, alCancelar }) => {
       alCancelar();
     } catch (error) {
       console.error('Error al restaurar contrato:', error);
-      alert('Error al restaurar el contrato. Intenta nuevamente.');
+      await mostrarAviso('Error al restaurar el contrato. Intenta nuevamente.');
     } finally {
       setRestaurando(false);
     }

@@ -1,3 +1,4 @@
+import { mostrarAviso } from '../../../../utils/dialogos.js';
 import React, { useState, useMemo, useCallback, useEffect } from "react";
 import axios from "axios";
 import {
@@ -468,7 +469,7 @@ const TablaRecibos = ({
       setPdfUrl(url);
     } catch (error) {
       console.error("Error al visualizar PDF:", error);
-      alert("Error al generar la previsualización del PDF.");
+      await mostrarAviso("Error al generar la previsualización del PDF.");
       cerrarModalPDF();
     }
   };
@@ -487,7 +488,7 @@ const TablaRecibos = ({
       window.URL.revokeObjectURL(url);
     } catch (error) {
       console.error("Error al descargar PDF:", error);
-      alert("Error al descargar el PDF. Por favor, intente nuevamente.");
+      await mostrarAviso("Error al descargar el PDF. Por favor, intente nuevamente.");
     }
   };
 

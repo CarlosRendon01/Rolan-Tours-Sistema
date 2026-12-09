@@ -1,3 +1,4 @@
+import { mostrarAviso } from '../../../../utils/dialogos.js';
 import React, { useState } from "react";
 import axios from "axios";
 import { X, RefreshCw, Info } from "lucide-react";
@@ -44,7 +45,7 @@ const ModalRegenerarRecibo = ({ recibo, onConfirmar, onCerrar, isOpen }) => {
       onCerrar();
     } catch (error) {
       console.error("Error al regenerar:", error);
-      alert("Error al regenerar el recibo. Intenta nuevamente.");
+      await mostrarAviso("Error al regenerar el recibo. Intenta nuevamente.");
     } finally {
       setCargando(false);
     }

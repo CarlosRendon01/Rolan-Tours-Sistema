@@ -1,3 +1,4 @@
+import { mostrarAviso } from '../../../../utils/dialogos.js';
 import React, { useState } from "react";
 import { AlertTriangle, X, Trash2 } from "lucide-react";
 import "./ModalEliminarRol.css";
@@ -44,7 +45,7 @@ const ModalEliminarRol = ({ rol, alConfirmar }) => {
         `,
       });
     } else {
-      alert("El rol ha sido eliminado correctamente");
+      mostrarAviso("El rol ha sido eliminado correctamente");
     }
   };
 
@@ -78,7 +79,7 @@ const ModalEliminarRol = ({ rol, alConfirmar }) => {
           },
         });
       } else {
-        alert("Error al eliminar el rol. Intenta nuevamente.");
+        await mostrarAviso("Error al eliminar el rol. Intenta nuevamente.");
       }
     }
   };

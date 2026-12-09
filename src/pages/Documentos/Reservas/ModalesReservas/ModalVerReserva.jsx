@@ -1,3 +1,4 @@
+import { mostrarAviso } from '../../../../utils/dialogos.js';
 import { useState } from "react";
 import {
   X,
@@ -66,14 +67,14 @@ const ModalVerReserva = ({ reserva, onCerrar, estaAbierto }) => {
 
   const handleVerDocumento = (url) => {
     if (!url) {
-      alert('No hay documento disponible para visualizar');
+      mostrarAviso('No hay documento disponible para visualizar');
       return;
     }
 
     if (typeof url === 'string' && url.trim() !== '') {
       window.open(url, '_blank');
     } else {
-      alert('No hay documento disponible para visualizar');
+      mostrarAviso('No hay documento disponible para visualizar');
     }
   };
 
@@ -120,7 +121,7 @@ const ModalVerReserva = ({ reserva, onCerrar, estaAbierto }) => {
 
     } catch (error) {
       console.error('Error al descargar:', error);
-      alert('Error al descargar el comprobante. Por favor, intenta nuevamente.');
+      await mostrarAviso('Error al descargar el comprobante. Por favor, intenta nuevamente.');
     }
   };
 

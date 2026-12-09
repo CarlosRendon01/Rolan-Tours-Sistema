@@ -1,0 +1,16 @@
+.dialogo-sistema-contenedor{z-index:20000!important}
+.swal2-popup.dialogo-sistema{max-width:calc(100vw - 32px);padding:24px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;color:#334155;font-family:inherit;box-shadow:0 10px 25px rgba(0,0,0,.15)}
+.dialogo-sistema .dialogo-sistema-titulo{padding:0;font-size:1.25rem;font-weight:700;color:inherit;overflow-wrap:anywhere}
+.dialogo-sistema .dialogo-sistema-texto{margin:16px 0 0;font-size:.95rem;line-height:1.6;color:inherit;white-space:pre-line;overflow-wrap:anywhere}
+.dialogo-sistema .dialogo-sistema-acciones{gap:10px;margin-top:24px;flex-wrap:wrap}
+.dialogo-sistema .dialogo-sistema-confirmar,.dialogo-sistema .dialogo-sistema-cancelar{margin:0;border:0;border-radius:8px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;min-height:44px}
+.dialogo-sistema .dialogo-sistema-confirmar{background:#b91c1c;color:#fff}
+.dialogo-sistema .dialogo-sistema-confirmar:hover{background:#991b1b}
+.dialogo-sistema .dialogo-sistema-cancelar{background:#f1f5f9;color:#334155}
+.dialogo-sistema .dialogo-sistema-cancelar:hover{background:#e2e8f0}
+.dialogo-sistema button:focus-visible{outline:3px solid #f87171;outline-offset:3px}
+body.modo-oscuro .swal2-popup.dialogo-sistema{background:#1e293b!important;border-color:#475569;color:#e2e8f0!important;color-scheme:dark}
+body.modo-oscuro .dialogo-sistema .dialogo-sistema-titulo,body.modo-oscuro .dialogo-sistema .dialogo-sistema-texto{color:#e2e8f0!important}
+body.modo-oscuro .dialogo-sistema .dialogo-sistema-cancelar{background:#334155!important;color:#e2e8f0!important}
+body.modo-oscuro .dialogo-sistema :is(.swal2-success-circular-line-left,.swal2-success-circular-line-right,.swal2-success-fix){background:#1e293b!important}
+@media(max-width:480px){.swal2-popup.dialogo-sistema{padding:20px}.dialogo-sistema .dialogo-sistema-acciones{width:100%}.dialogo-sistema .dialogo-sistema-acciones button{flex:1}}

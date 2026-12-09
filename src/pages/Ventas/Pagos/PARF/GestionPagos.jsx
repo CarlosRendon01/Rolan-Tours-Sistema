@@ -1,3 +1,4 @@
+import { mostrarAviso } from '../../../../utils/dialogos.js';
 import React, { useState, useMemo, useReducer, useEffect } from "react";
 import axios from "axios";
 import {
@@ -221,7 +222,7 @@ const GestionPagos = ({ vistaActual, onCambiarVista }) => {
       }
     } catch (error) {
       console.error("Error al procesar la acción:", error);
-      alert(
+      mostrarAviso(
         "Ocurrió un error al procesar la acción. Por favor, intente nuevamente."
       );
     }

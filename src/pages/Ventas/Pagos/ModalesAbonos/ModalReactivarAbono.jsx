@@ -1,3 +1,4 @@
+import { mostrarAviso } from '../../../../utils/dialogos.js';
 import React, { useState } from "react";
 import axios from "axios";
 import { RotateCcw, X, AlertCircle, CheckCircle } from "lucide-react";
@@ -12,7 +13,7 @@ const ModalReactivarAbono = ({ estaAbierto, alCerrar, abono, alReactivar }) => {
 
   const manejarReactivar = async () => {
     if (!motivoReactivacion.trim()) {
-      alert("Por favor, ingresa un motivo para la reactivación");
+      await mostrarAviso("Por favor, ingresa un motivo para la reactivación");
       return;
     }
 
@@ -40,7 +41,7 @@ const ModalReactivarAbono = ({ estaAbierto, alCerrar, abono, alReactivar }) => {
       alCerrar();
     } catch (error) {
       console.error("Error al reactivar:", error);
-      alert("Hubo un error al reactivar el abono");
+      await mostrarAviso("Hubo un error al reactivar el abono");
     } finally {
       setProcesando(false);
     }

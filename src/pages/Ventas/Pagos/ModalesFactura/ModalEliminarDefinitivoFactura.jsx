@@ -1,3 +1,4 @@
+import { mostrarAviso } from '../../../../utils/dialogos.js';
 import React, { useState } from "react";
 import axios from "axios";
 import { X, AlertTriangle, Trash2 } from "lucide-react";
@@ -49,7 +50,7 @@ const ModalEliminarDefinitivoFactura = ({
       onCerrar();
     } catch (error) {
       console.error("Error al eliminar definitivamente:", error);
-      alert("Error al eliminar la factura. Por favor, intenta nuevamente.");
+      await mostrarAviso("Error al eliminar la factura. Por favor, intenta nuevamente.");
     } finally {
       setCargando(false);
     }

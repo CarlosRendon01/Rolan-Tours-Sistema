@@ -1,3 +1,4 @@
+import { mostrarAviso } from '../../../../utils/dialogos.js';
 import {
   X, User, Phone, Mail, Calendar, CreditCard,
   FileText, Hash, Shield, MapPin, DollarSign,
@@ -61,7 +62,7 @@ const ModalVerCoordinador = ({ coordinador, onCerrar }) => {
   };
   const handleVerDocumento = (archivo) => {
     if (!archivo) {
-      alert('No hay documento disponible para visualizar');
+      mostrarAviso('No hay documento disponible para visualizar');
       return;
     }
     if (archivo instanceof File) {
@@ -74,7 +75,7 @@ const ModalVerCoordinador = ({ coordinador, onCerrar }) => {
       return;
     }
 
-    alert('No hay documento disponible para visualizar');
+    mostrarAviso('No hay documento disponible para visualizar');
   };
 
   const handleDescargar = async (tipoDocumento) => {
@@ -129,7 +130,7 @@ const ModalVerCoordinador = ({ coordinador, onCerrar }) => {
 
     } catch (error) {
       console.error('Error al descargar:', error);
-      alert('Error al descargar el documento. Por favor, intenta nuevamente.');
+      await mostrarAviso('Error al descargar el documento. Por favor, intenta nuevamente.');
     }
   };
 

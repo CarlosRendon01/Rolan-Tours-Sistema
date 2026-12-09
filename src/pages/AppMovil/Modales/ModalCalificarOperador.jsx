@@ -1,3 +1,4 @@
+import { confirmarAccion } from '../../../utils/dialogos.js';
 import React, { useState, useEffect, useCallback } from 'react';
 
 // ─── Estilos ────────────────────────────────────────────────────────────────
@@ -417,9 +418,9 @@ export const ModalCalificarOperador = ({ visible, viaje, onClose, onGuardar }) =
     setComentarios('');
   };
 
-  const handleCancelar = () => {
+  const handleCancelar = async () => {
     if (CRITERIOS.some(c => vals[c.key] > 0) || comentarios) {
-      if (!window.confirm('¿Estás seguro de que deseas cancelar? Se perderán los datos ingresados.')) return;
+      if (!await confirmarAccion('Se perderán los datos ingresados en la calificación. ¿Deseas continuar?', { title: 'Descartar cambios', confirmButtonText: 'Sí, descartar' })) return;
     }
     reset();
     onClose();

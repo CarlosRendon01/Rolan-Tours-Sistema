@@ -1,3 +1,4 @@
+import { mostrarAviso } from '../../../utils/dialogos.js';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
@@ -101,7 +102,7 @@ const TablaClientes = () => {
       setPipelines(response.data.pipelines);
     } catch {
       setCargando(false);
-      alert('No se pudo cargar la configuración de embudos.');
+      await mostrarAviso('No se pudo cargar la configuración de embudos.');
     }
   };
 
@@ -145,7 +146,7 @@ const TablaClientes = () => {
         localStorage.removeItem('user');
         window.location.href = '/login';
       } else {
-        alert('Error al cargar clientes: ' + (error.response?.data?.error || error.message));
+        await mostrarAviso('Error al cargar clientes: ' + (error.response?.data?.error || error.message));
       }
     } finally {
       setCargando(false);
@@ -188,7 +189,7 @@ const TablaClientes = () => {
       await cargarClientes();
       cerrarModalEditar();
     } catch (error) {
-      alert(error.response?.data?.error || 'Error al actualizar cliente');
+      await mostrarAviso(error.response?.data?.error || 'Error al actualizar cliente');
       throw error;
     }
   };
@@ -212,7 +213,7 @@ const TablaClientes = () => {
       setClienteAEliminar(null);
       await cargarClientes();
     } catch (error) {
-      alert(error.response?.data?.error || 'Error al desactivar cliente');
+      await mostrarAviso(error.response?.data?.error || 'Error al desactivar cliente');
       setClienteAEliminar(null);
       throw error;
     }
@@ -233,7 +234,7 @@ const TablaClientes = () => {
       setClienteARestaurar(null);
       await cargarClientes();
     } catch (error) {
-      alert(error.response?.data?.error || 'Error al restaurar cliente');
+      await mostrarAviso(error.response?.data?.error || 'Error al restaurar cliente');
     }
   };
 
@@ -251,7 +252,7 @@ const TablaClientes = () => {
       setClienteAEliminarDefinitivo(null);
       await cargarClientes();
     } catch (error) {
-      alert(error.response?.data?.error || 'Error al eliminar definitivamente cliente');
+      await mostrarAviso(error.response?.data?.error || 'Error al eliminar definitivamente cliente');
     }
   };
 

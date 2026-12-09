@@ -1,3 +1,4 @@
+import { mostrarAviso } from '../../../../utils/dialogos.js';
 import React, { useState } from "react";
 import axios from "axios";
 import { X, Trash2, AlertTriangle } from "lucide-react";
@@ -39,7 +40,7 @@ const ModalEliminarDefinitivoAbono = ({
       alCerrar();
     } catch (error) {
       console.error("Error al eliminar:", error);
-      alert("Error al eliminar el abono. Intenta nuevamente.");
+      await mostrarAviso("Error al eliminar el abono. Intenta nuevamente.");
     } finally {
       setProcesando(false);
     }

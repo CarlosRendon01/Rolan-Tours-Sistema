@@ -1,3 +1,4 @@
+import { mostrarAviso } from '../../../../utils/dialogos.js';
 import React, { useState } from "react";
 import axios from "axios";
 import { X, RotateCcw, CheckCircle } from "lucide-react";
@@ -31,7 +32,7 @@ const ModalReactivarPago = ({ estaAbierto, alCerrar, pago, alReactivar }) => {
         backdrop: `rgba(44, 62, 80, 0.8) left top no-repeat`,
       });
     } else {
-      alert("El pago ha sido reactivado correctamente");
+      mostrarAviso("El pago ha sido reactivado correctamente");
     }
   };
 
@@ -77,7 +78,7 @@ const ModalReactivarPago = ({ estaAbierto, alCerrar, pago, alReactivar }) => {
           confirmButtonColor: "#dc3545",
         });
       } else {
-        alert(
+        await mostrarAviso(
           "Ocurrió un error al reactivar el pago. Por favor, intente nuevamente."
         );
       }

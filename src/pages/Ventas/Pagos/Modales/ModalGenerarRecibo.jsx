@@ -1,3 +1,4 @@
+import { mostrarAviso } from '../../../../utils/dialogos.js';
 import React, { useState, useRef } from "react";
 import {
   X,
@@ -73,7 +74,7 @@ const ModalGenerarRecibo = ({ estaAbierto, alCerrar, pago }) => {
       await generarPDFRecibo(datosRecibo);
     } catch (error) {
       console.error("Error al generar el PDF:", error);
-      alert("Error al generar el PDF. Por favor, intente nuevamente.");
+      await mostrarAviso("Error al generar el PDF. Por favor, intente nuevamente.");
     } finally {
       setImprimiendo(false);
     }

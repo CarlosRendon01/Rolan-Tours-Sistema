@@ -1,3 +1,4 @@
+import { mostrarAviso } from '../../../../utils/dialogos.js';
 import { useState, useCallback } from "react";
 import {
   X,
@@ -369,7 +370,7 @@ const ModalAgregarRol = ({ onGuardar, onCerrar }) => {
         `,
       });
     } else {
-      alert(`✅ Rol "${formData.nombre}" creado correctamente`);
+      mostrarAviso(`✅ Rol "${formData.nombre}" creado correctamente`);
     }
   };
 
@@ -420,7 +421,7 @@ const ModalAgregarRol = ({ onGuardar, onCerrar }) => {
             },
           });
         } else {
-          alert("❌ Error al crear el rol");
+          await mostrarAviso("❌ Error al crear el rol");
         }
       }
     },

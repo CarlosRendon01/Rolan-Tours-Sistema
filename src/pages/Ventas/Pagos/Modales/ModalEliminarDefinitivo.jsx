@@ -1,3 +1,4 @@
+import { mostrarAviso } from '../../../../utils/dialogos.js';
 import React, { useState } from "react";
 import axios from "axios";
 import { X, XCircle, Trash2 } from "lucide-react";
@@ -43,7 +44,7 @@ const ModalEliminarDefinitivo = ({
     } catch (error) {
       console.error("Error al eliminar pago:", error);
       setCargando(false);
-      alert(
+      await mostrarAviso(
         "Ocurrió un error al eliminar el pago. Por favor, intente nuevamente."
       );
     }

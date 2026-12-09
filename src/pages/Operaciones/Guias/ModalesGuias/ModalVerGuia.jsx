@@ -1,3 +1,4 @@
+import { mostrarAviso } from '../../../../utils/dialogos.js';
 import {
   X, User, Phone, Mail, Calendar, CreditCard,
   FileText, Hash, MapPin, Globe, Award,
@@ -63,7 +64,7 @@ const ModalVerGuia = ({ guia, onCerrar }) => {
 
   const handleVerDocumento = (archivo) => {
     if (!archivo) {
-      alert('No hay documento disponible para visualizar');
+      mostrarAviso('No hay documento disponible para visualizar');
       return;
     }
 
@@ -78,7 +79,7 @@ const ModalVerGuia = ({ guia, onCerrar }) => {
       return;
     }
 
-    alert('No hay documento disponible para visualizar');
+    mostrarAviso('No hay documento disponible para visualizar');
   };
 
   const handleDescargar = async (tipoDocumento) => {

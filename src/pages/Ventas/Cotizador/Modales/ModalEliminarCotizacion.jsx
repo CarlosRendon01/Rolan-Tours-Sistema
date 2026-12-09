@@ -1,3 +1,4 @@
+import { mostrarAviso } from '../../../../utils/dialogos.js';
 import React, { useState } from "react";
 import { AlertTriangle, X, Trash2 } from "lucide-react";
 import "./ModalEliminarCotizacion.css";
@@ -44,7 +45,7 @@ const ModalEliminarCotizacion = ({ cotizacion, alConfirmar }) => {
         `,
       });
     } else {
-      alert("La cotización ha sido eliminada correctamente");
+      mostrarAviso("La cotización ha sido eliminada correctamente");
     }
   };
 
@@ -76,7 +77,7 @@ const ModalEliminarCotizacion = ({ cotizacion, alConfirmar }) => {
           },
         });
       } else {
-        alert("Error al eliminar la cotización. Intenta nuevamente.");
+        await mostrarAviso("Error al eliminar la cotización. Intenta nuevamente.");
       }
     }
   };

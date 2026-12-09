@@ -1,3 +1,4 @@
+import { mostrarAviso } from '../../../../utils/dialogos.js';
 import {
   X, Truck, DollarSign, MapPin, Package,
   FileText, Hash, CheckCircle, AlertCircle, XCircle,
@@ -51,7 +52,7 @@ const ModalVerTransporte = ({ transporte, onCerrar }) => {
 
   const handleVerDocumento = (archivo) => {
     if (!archivo) {
-      alert('No hay documento disponible para visualizar');
+      mostrarAviso('No hay documento disponible para visualizar');
       return;
     }
 
@@ -66,12 +67,12 @@ const ModalVerTransporte = ({ transporte, onCerrar }) => {
       return;
     }
 
-    alert('No hay documento disponible para visualizar');
+    mostrarAviso('No hay documento disponible para visualizar');
   };
 
   const handleDescargar = (archivo, nombreDocumento) => {
     if (!archivo) {
-      alert('No hay documento disponible para descargar');
+      mostrarAviso('No hay documento disponible para descargar');
       return;
     }
 
@@ -97,7 +98,7 @@ const ModalVerTransporte = ({ transporte, onCerrar }) => {
       return;
     }
 
-    alert('No hay documento disponible para descargar');
+    mostrarAviso('No hay documento disponible para descargar');
   };
 
   const estadoBadge = obtenerBadgeEstado(transporte.estado);

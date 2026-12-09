@@ -1,3 +1,4 @@
+import { mostrarAviso } from '../../../../utils/dialogos.js';
 import React, { useCallback, useState } from 'react';
 import { AlertTriangle, X, Trash2 } from 'lucide-react';
 import './ModalEliminarDefinitivo.css';
@@ -36,7 +37,7 @@ const ModalEliminarDefinitivo = ({ cliente, alConfirmar, alCancelar }) => {
         `
       });
     } else {
-      alert('El cliente ha sido eliminado permanentemente');
+      await mostrarAviso('El cliente ha sido eliminado permanentemente');
     }
   };
 
@@ -56,7 +57,7 @@ const ModalEliminarDefinitivo = ({ cliente, alConfirmar, alCancelar }) => {
         }
       });
     } else {
-      alert('Error al eliminar el cliente. Intenta nuevamente.');
+      await mostrarAviso('Error al eliminar el cliente. Intenta nuevamente.');
     }
   };
 

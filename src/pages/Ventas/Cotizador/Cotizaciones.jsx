@@ -1,3 +1,4 @@
+import { mostrarAviso } from '../../../utils/dialogos.js';
 import React, { useCallback, useState, useEffect } from "react";
 import axios from "axios";
 import NuevaCotizacion from "./Componentes/NuevaCotizacion";
@@ -70,7 +71,7 @@ const Cotizacion = () => {
         localStorage.removeItem("user");
         window.location.href = "/login";
       } else {
-        alert(
+        await mostrarAviso(
           "Error al cargar cotizaciones: " +
           (error.response?.data?.error || error.message)
         );
@@ -84,7 +85,7 @@ const Cotizacion = () => {
     async (nuevaCotizacion, esEdicion = false) => {
       try {
         const token = localStorage.getItem("token");
-        if (!token) { alert("No hay sesión activa"); return; }
+        if (!token) { await mostrarAviso("No hay sesión activa"); return; }
 
         let respuesta;
 
@@ -116,7 +117,7 @@ const Cotizacion = () => {
           localStorage.removeItem("user");
           window.location.href = "/login";
         } else {
-          alert("Error al guardar la cotización: " + (error.response?.data?.error || error.message));
+          await mostrarAviso("Error al guardar la cotización: " + (error.response?.data?.error || error.message));
         }
         throw error;
       }
@@ -138,7 +139,7 @@ const Cotizacion = () => {
         const token = localStorage.getItem("token");
 
         if (!token) {
-          alert("No hay sesión activa");
+          await mostrarAviso("No hay sesión activa");
           return;
         }
 
@@ -156,7 +157,7 @@ const Cotizacion = () => {
           localStorage.removeItem("user");
           window.location.href = "/login";
         } else {
-          alert(
+          await mostrarAviso(
             "Error al eliminar la cotización: " +
             (error.response?.data?.error || error.message)
           );

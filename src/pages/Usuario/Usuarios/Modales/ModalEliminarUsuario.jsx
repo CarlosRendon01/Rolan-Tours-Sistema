@@ -1,3 +1,4 @@
+import { mostrarAviso } from '../../../../utils/dialogos.js';
 import React, { useState } from "react";
 import { AlertTriangle, X, Trash2 } from "lucide-react";
 import "./ModalEliminarUsuario.css";
@@ -44,7 +45,7 @@ const ModalEliminarUsuario = ({ usuario, alConfirmar }) => {
         `,
       });
     } else {
-      alert("El usuario ha sido eliminado correctamente");
+      mostrarAviso("El usuario ha sido eliminado correctamente");
     }
   };
 
@@ -74,7 +75,7 @@ const ModalEliminarUsuario = ({ usuario, alConfirmar }) => {
           },
         });
       } else {
-        alert("Error al eliminar el usuario. Intenta nuevamente.");
+        await mostrarAviso("Error al eliminar el usuario. Intenta nuevamente.");
       }
     }
   };

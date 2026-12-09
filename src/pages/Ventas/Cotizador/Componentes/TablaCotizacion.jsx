@@ -1,3 +1,4 @@
+import { mostrarAviso } from '../../../../utils/dialogos.js';
 import React, {
   useState,
   useEffect,
@@ -189,11 +190,11 @@ const TablaCotizacion = ({
         if (contentType?.includes("application/json")) {
           const err = await response.json();
           console.error("Error del servidor:", err);
-          alert(`Error: ${err.message || err.error || JSON.stringify(err)}`);
+          await mostrarAviso(`Error: ${err.message || err.error || JSON.stringify(err)}`);
         } else {
           const text = await response.text();
           console.error("Respuesta del servidor:", text);
-          alert(`Error ${response.status}: revisa la consola`);
+          await mostrarAviso(`Error ${response.status}: revisa la consola`);
         }
         return;
       }
@@ -207,7 +208,7 @@ const TablaCotizacion = ({
       setModalDescargaAbierto(false);
     } catch (error) {
       console.error("Error al descargar Word:", error);
-      alert("Error al descargar el documento. Por favor intente nuevamente.");
+      await mostrarAviso("Error al descargar el documento. Por favor intente nuevamente.");
     }
   }, []);
 

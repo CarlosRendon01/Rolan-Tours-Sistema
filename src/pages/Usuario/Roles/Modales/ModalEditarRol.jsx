@@ -1,3 +1,4 @@
+import { mostrarAviso } from '../../../../utils/dialogos.js';
 import { useState, useEffect, useCallback } from "react";
 import {
   X,
@@ -469,7 +470,7 @@ const ModalEditarRol = ({ rol, onGuardar, onCerrar, permissions = [], recargarPe
         `,
       });
     } else {
-      alert(`✅ Rol "${formData.nombre}" actualizado correctamente`);
+      mostrarAviso(`✅ Rol "${formData.nombre}" actualizado correctamente`);
     }
   };
 
@@ -520,7 +521,7 @@ const ModalEditarRol = ({ rol, onGuardar, onCerrar, permissions = [], recargarPe
             },
           });
         } else {
-          alert("❌ Error al actualizar el rol");
+          await mostrarAviso("❌ Error al actualizar el rol");
         }
       }
     },

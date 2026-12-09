@@ -1,3 +1,4 @@
+import { mostrarAviso } from '../../../../utils/dialogos.js';
 import jsPDF from "jspdf";
 import html2canvas from "html2canvas";
 
@@ -77,7 +78,7 @@ export const imprimirFacturaTimbrada = (factura) => {
     const ventanaImpresion = window.open("", "_blank", "width=900,height=700");
 
     if (!ventanaImpresion) {
-      alert("Por favor, permite las ventanas emergentes para imprimir");
+      mostrarAviso("Por favor, permite las ventanas emergentes para imprimir");
       return;
     }
 
