@@ -1,5 +1,3 @@
-import { mostrarAviso } from '../../../../utils/dialogos.js';
-import { dateForInput, singleLinePdfText, wrapPdfText } from '../../../../utils/documentFormatting';
 import React, { useState } from "react";
 import axios from "axios";
 import {
@@ -16,13 +14,11 @@ import {
   XCircle,
   User,
 } from "lucide-react";
-import { PDFDocument, rgb, StandardFonts } from "pdf-lib";
 import "./TablaReservas.css";
 import ModalEliminarReserva from "../ModalesReservas/ModalEliminarReserva";
 import ModalEditarReserva from "../ModalesReservas/ModalEditarReserva";
 import ModalVerReserva from "../ModalesReservas/ModalVerReserva";
-import ModalVisualizarPDF from "../ModalesReservas/ModalVisualizarPDF";
-import "../ModalesReservas/ModalVisualizarPDF.css";
+import ModalDocumentoWord from "../../../../components/ModalDocumentoWord";
 import { API_CONFIG } from "../../../../config/api";
 
 const TablaReservas = ({
@@ -34,9 +30,7 @@ const TablaReservas = ({
   const [modalEditarAbierto, setModalEditarAbierto] = useState(false);
   const [reservaAEliminar, setReservaAEliminar] = useState(null);
   const [reservaSeleccionado, setReservaSeleccionado] = useState(null);
-  const [modalPDFAbierto, setModalPDFAbierto] = useState(false);
-  const [pdfUrl, setPdfUrl] = useState(null);
-  const [reservaPDFActual, setReservaPDFActual] = useState(null);
+  const [documentoWord, setDocumentoWord] = useState(null);
 
   const [paginaActual, setPaginaActual] = useState(1);
   const [registrosPorPagina, setRegistrosPorPagina] = useState(10);
@@ -132,8 +126,8 @@ const TablaReservas = ({
         setReservaSeleccionado(reserva);
         setModalEditarAbierto(true);
         break;
-      case "pdf":
-        visualizarPDF(reserva);
+      case "word":
+        setDocumentoWord(reserva);
         break;
       case "eliminar":
         setReservaAEliminar(reserva);
@@ -175,15 +169,6 @@ const TablaReservas = ({
   const cerrarModalEditar = () => {
     setModalEditarAbierto(false);
     setReservaSeleccionado(null);
-  };
-
-  const cerrarModalPDF = () => {
-    setModalPDFAbierto(false);
-    if (pdfUrl) {
-      window.URL.revokeObjectURL(pdfUrl);
-    }
-    setPdfUrl(null);
-    setReservaPDFActual(null);
   };
 
   const manejarGuardarReserva = async (datosActualizados) => {
@@ -238,103 +223,7 @@ const TablaReservas = ({
     }
   };
 
-  const generarPDF = async (reserva) => {
-    try {
-      const plantillaUrl = "/HOJARESERVA_ROLAN.pdf";
-      const plantillaBytes = await fetch(plantillaUrl).then((res) =>
-        res.arrayBuffer()
-      );
 
-      const pdfDoc = await PDFDocument.load(plantillaBytes);
-      const pages = pdfDoc.getPages();
-      const firstPage = pages[0];
-
-      const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
-      const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
-
-      const dibujar = (value, x, y, size) => {
-        const text = singleLinePdfText(value);
-        if (text) firstPage.drawText(text, { x, y, size, font, color: rgb(0,0,0) });
-      };
-      const date = dateForInput(reserva.fechaReserva);
-      const fechaReserva = date ? new Date(`${date}T12:00:00`).toLocaleDateString('es-MX', {year:'numeric',month:'long',day:'numeric'}) : '';
-      const importe = reserva.importe == null || reserva.importe === '' ? '' : `$ ${reserva.importe}`;
-      [
-        { value:reserva.folio, x:495, y:325, size:12 },
-        { value:fechaReserva, x:190, y:272, size:11 },
-        { value:reserva.numHabitantes, x:486, y:273, size:11 },
-        { value:reserva.numPasajeros, x:110, y:208, size:11 },
-        { value:reserva.telefono, x:230, y:208, size:11 },
-        { value:importe, x:450, y:208, size:11 },
-        { value:reserva.nombreCliente, x:108, y:240, size:11 },
-      ].forEach(({value,x,y,size}) => dibujar(value,x,y,size));
-
-      const annex = [];
-      for (const field of [
-        { title:'Servicios', value:reserva.servicio, x:120, y:174 },
-        { title:'Incluye', value:reserva.incluye, x:128, y:142 },
-        { title:'No incluye', value:reserva.noIncluye, x:130, y:108 },
-      ]) {
-        const lines = wrapPdfText(field.value,font,9,440);
-        lines.slice(0,2).forEach((line,index) => dibujar(line,field.x,field.y-index*12,9));
-        if (lines.length>2) annex.push(field.title,...lines,'');
-      }
-      if (annex.length) {
-        dibujar('Ver detalle completo en anexo.',330,35,8);
-        const {width,height} = firstPage.getSize();
-        const capacity = Math.max(1,Math.floor((height-130)/12));
-        for (let start=0;start<annex.length;start+=capacity) {
-          const page = pdfDoc.addPage([width,height]);
-          page.drawText(`Reserva ${singleLinePdfText(reserva.folio)} - Detalle de servicios`,{x:60,y:height-55,size:12,font:fontBold});
-          annex.slice(start,start+capacity).forEach((line,index) => page.drawText(line,{x:60,y:height-85-index*12,size:9,font}));
-        }
-      }
-      const capitalize = (value) => value.charAt(0).toUpperCase()+value.slice(1);
-      if (['transferencia','efectivo'].includes(reserva.formaPago)) dibujar(capitalize(reserva.formaPago),158,76,11);
-      if (['pagado','no pagado'].includes(reserva.pagado)) dibujar(capitalize(reserva.pagado),358,75,11);
-
-      const pdfBytes = await pdfDoc.save();
-      return pdfBytes;
-    } catch (error) {
-      console.error("Error al generar PDF:", error);
-      throw error;
-    }
-  };
-
-  const visualizarPDF = async (reserva) => {
-    try {
-      setReservaPDFActual(reserva);
-      setModalPDFAbierto(true);
-      setPdfUrl(null);
-
-      const pdfBytes = await generarPDF(reserva);
-      const blob = new Blob([pdfBytes], { type: "application/pdf" });
-      const url = window.URL.createObjectURL(blob);
-      setPdfUrl(url);
-    } catch (error) {
-      console.error("Error al visualizar PDF:", error);
-      await mostrarAviso("Error al generar la previsualización del PDF.");
-      cerrarModalPDF();
-    }
-  };
-
-  const descargarPDF = async () => {
-    try {
-      if (!reservaPDFActual) return;
-
-      const pdfBytes = await generarPDF(reservaPDFActual);
-      const blob = new Blob([pdfBytes], { type: "application/pdf" });
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = `Reserva_${reservaPDFActual.nombreCliente}_${reservaPDFActual.folio}.pdf`;
-      link.click();
-      window.URL.revokeObjectURL(url);
-    } catch (error) {
-      console.error("Error al descargar PDF:", error);
-      await mostrarAviso("Error al descargar el PDF. Por favor, intente nuevamente.");
-    }
-  };
   return (
     <div className="reservas-contenedor-principal tabla-gestion">
       <div className="reservas-encabezado">
@@ -577,8 +466,8 @@ const TablaReservas = ({
 
                       <button
                         className="Ordenes-boton-accion Reservas-descargar"
-                        onClick={() => manejarAccion("pdf", reserva)}
-                        title="Descargar reserva"
+                        onClick={() => manejarAccion("word", reserva)}
+                        title="Previsualizar confirmación y descargar Word"
                       >
                         <FileText size={16} />
                       </button>
@@ -667,13 +556,7 @@ const TablaReservas = ({
         />
       )}
 
-      <ModalVisualizarPDF
-        estaAbierto={modalPDFAbierto}
-        pdfUrl={pdfUrl}
-        reserva={reservaPDFActual}
-        alCerrar={cerrarModalPDF}
-        alDescargar={descargarPDF}
-      />
+
 
       {modalEditarAbierto && reservaSeleccionado && (
         <ModalEditarReserva
@@ -690,6 +573,12 @@ const TablaReservas = ({
           alConfirmar={manejarEliminarReserva}
         />
       )}
+      {documentoWord && <ModalDocumentoWord
+        key={documentoWord.id}
+        recurso="reservas"
+        documento={documentoWord}
+        alCerrar={() => setDocumentoWord(null)}
+      />}
     </div>
   );
 };

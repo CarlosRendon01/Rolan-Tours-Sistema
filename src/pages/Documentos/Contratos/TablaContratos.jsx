@@ -1,4 +1,3 @@
-import { mostrarAviso } from '../../../utils/dialogos.js';
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import {
@@ -13,19 +12,17 @@ import {
   RotateCcw,
   FileText,
 } from "lucide-react";
-import { PDFDocument, rgb, StandardFonts } from "pdf-lib";
-import writtenNumber from "written-number";
 import ModalVerContrato from "./Modales/ModalVerContrato";
 import ModalEditarContrato from "./Modales/ModalEditarContrato";
 import ModalEliminarContrato from "./Modales/ModalEliminarContrato";
 import ModalRestaurarContrato from "./Modales/ModalRestaurarContrato";
 import ModalEliminarDefinitivo from "./Modales/ModalEliminarDefinitivo";
-import ModalVisualizarPDF from "../Contratos/Modales/ModalVisualizarPDF";
+import ModalDocumentoWord from "../../../components/ModalDocumentoWord";
 import "./TablaContratos.css";
 import { API_CONFIG } from "../../../config/api";
 
 const TablaContratos = () => {
-  const [rolUsuario, setRolUsuario] = useState(
+  const [rolUsuario] = useState(
     localStorage.getItem("rol") || "vendedor"
   );
 
@@ -39,9 +36,7 @@ const TablaContratos = () => {
   const [contratoAEliminarDefinitivo, setContratoAEliminarDefinitivo] =
     useState(null);
   const [contratoSeleccionado, setContratoSeleccionado] = useState(null);
-  const [modalPDFAbierto, setModalPDFAbierto] = useState(false);
-  const [pdfUrl, setPdfUrl] = useState(null);
-  const [contratoPDFActual, setContratoPDFActual] = useState(null);
+  const [documentoWord, setDocumentoWord] = useState(null);
 
   const [datosContratos, setDatosContratos] = useState([]);
   const [cargando, setCargando] = useState(true);
@@ -126,8 +121,8 @@ const TablaContratos = () => {
         setContratoSeleccionado(contrato);
         setModalEditarAbierto(true);
         break;
-      case "pdf":
-        visualizarPDF(contrato);
+      case "word":
+        setDocumentoWord(contrato);
         break;
       case "eliminar":
         if (rolUsuario === "admin" && !contrato.activo) {
@@ -152,464 +147,6 @@ const TablaContratos = () => {
   const cerrarModalEditar = () => {
     setModalEditarAbierto(false);
     setContratoSeleccionado(null);
-  };
-
-  const cerrarModalPDF = () => {
-    setModalPDFAbierto(false);
-    if (pdfUrl) {
-      window.URL.revokeObjectURL(pdfUrl);
-    }
-    setPdfUrl(null);
-    setContratoPDFActual(null);
-  };
-
-  const generarPDF = async (contrato) => {
-    try {
-      const plantillaUrl = "/CONTRATO-SERV-TRANSPORTE.pdf";
-      const plantillaBytes = await fetch(plantillaUrl).then((res) =>
-        res.arrayBuffer()
-      );
-
-      const pdfDoc = await PDFDocument.load(plantillaBytes);
-      const pages = pdfDoc.getPages();
-      const firstPage = pages[0];
-      const secondPage = pages[1];
-
-      const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
-      const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
-
-      const dibujar = (texto, x, y, size = 9) => {
-        if (texto) {
-          firstPage.drawText(texto.toString(), {
-            x,
-            y,
-            size,
-            font,
-            color: rgb(0, 0, 0),
-          });
-        }
-      };
-
-      const dibujarSegundaPagina = (texto, x, y, size = 9) => {
-        if (texto) {
-          secondPage.drawText(texto.toString(), {
-            x,
-            y,
-            size,
-            font,
-            color: rgb(0, 0, 0),
-          });
-        }
-      };
-
-      const dibujarTextoAjustable = (
-        texto,
-        x,
-        y,
-        maxAncho,
-        sizeInicial = 9,
-        sizeMinimo = 5,
-        centrar = false
-      ) => {
-        if (!texto) return;
-
-        const textoStr = texto.toString();
-        let size = sizeInicial;
-        let anchoEstimado = textoStr.length * size * 0.5;
-
-        while (anchoEstimado > maxAncho && size > sizeMinimo) {
-          size -= 0.5;
-          anchoEstimado = textoStr.length * size * 0.5;
-        }
-
-        let posX = x;
-        if (centrar) {
-          const anchoTexto = textoStr.length * size * 0.5;
-          posX = x + (maxAncho - anchoTexto) / 2;
-        }
-
-        firstPage.drawText(textoStr, {
-          x: posX,
-          y,
-          size,
-          font,
-          color: rgb(0, 0, 0),
-        });
-      };
-
-      const dibujarTextoAjustableSegundaPagina = (
-        texto,
-        x,
-        y,
-        maxAncho,
-        sizeInicial = 9,
-        sizeMinimo = 5,
-        centrar = false
-      ) => {
-        if (!texto) return;
-
-        const textoStr = texto.toString();
-        let size = sizeInicial;
-        let anchoEstimado = textoStr.length * size * 0.5;
-
-        while (anchoEstimado > maxAncho && size > sizeMinimo) {
-          size -= 0.5;
-          anchoEstimado = textoStr.length * size * 0.5;
-        }
-
-        let posX = x;
-        if (centrar) {
-          const anchoTexto = textoStr.length * size * 0.5;
-          posX = x + (maxAncho - anchoTexto) / 2;
-        }
-
-        secondPage.drawText(textoStr, {
-          x: posX,
-          y,
-          size,
-          font,
-          color: rgb(0, 0, 0),
-        });
-      };
-
-      function capitalize(text) {
-        if (!text) return "";
-        return text.charAt(0).toUpperCase() + text.slice(1);
-      }
-
-      function numeroAMonedaTexto(valor) {
-        const entero = Math.floor(valor);
-        const centavos = Math.round((valor - entero) * 100)
-          .toString()
-          .padStart(2, "0");
-        const texto = writtenNumber(entero, { lang: "es" });
-        return `${texto} pesos ${centavos}/100 M.N.`;
-      }
-
-      const fechaActual = new Date();
-      const formatoActual = {
-        weekday: "long",
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      };
-
-      const fechaCompleta = fechaActual.toLocaleDateString(
-        "es-ES",
-        formatoActual
-      );
-      const formatearFecha = (fecha) =>
-        new Date(fecha).toLocaleDateString("es-MX");
-
-      const formatoNombre = (nombre) => {
-        return nombre
-          .toLowerCase()
-          .split(" ")
-          .map((palabra) => palabra.charAt(0).toUpperCase() + palabra.slice(1))
-          .join(" ");
-      };
-
-      const campos = [
-        {
-          valor: formatoNombre(contrato.representante_empresa),
-          x: 330,
-          y: 700,
-        },
-        { valor: formatoNombre(contrato.nombre_cliente), x: 150, y: 680 },
-        { valor: contrato.nacionalidad, x: 260, y: 460 },
-        { valor: contrato.punto_intermedio, x: 186, y: 289 },
-        { valor: contrato.n_unidades_contratadas, x: 220, y: 262 },
-        { valor: contrato.numero_pasajeros, x: 170, y: 226 },
-      ];
-
-      const campos2 = [{ valor: contrato.capacidad_vehiculo, x: 240, y: 595 }];
-
-      campos.forEach(({ valor, x, y }) => dibujar(valor, x, y));
-      campos2.forEach(({ valor, x, y }) => dibujarSegundaPagina(valor, x, y));
-
-      const camposAjustables = [
-        {
-          valor: contrato.fecha_liquidacion,
-          x: 190,
-          y: 79,
-          maxAncho: 450,
-          sizeInicial: 8,
-          sizeMinimo: 5,
-          centrar: false,
-        },
-        {
-          valor: contrato.domicilio,
-          x: 110,
-          y: 408,
-          maxAncho: 450,
-          sizeInicial: 8,
-          sizeMinimo: 5,
-          centrar: false,
-        },
-        {
-          valor: `$ ${contrato.importe_servicio}`,
-          x: 200,
-          y: 119,
-          maxAncho: 450,
-          sizeInicial: 8,
-          sizeMinimo: 5,
-          centrar: false,
-        },
-        {
-          valor: `${capitalize(numeroAMonedaTexto(contrato.importe_servicio))}`,
-          x: 170,
-          y: 106,
-          maxAncho: 140,
-          sizeInicial: 8,
-          sizeMinimo: 5,
-          centrar: false,
-        },
-        {
-          valor: `$ ${contrato.anticipo}`,
-          x: 190,
-          y: 92,
-          maxAncho: 450,
-          sizeInicial: 8,
-          sizeMinimo: 5,
-          centrar: false,
-        },
-        {
-          valor: formatearFecha(contrato.fecha_inicio_servicio),
-          x: 157,
-          y: 212,
-          maxAncho: 450,
-          sizeInicial: 8,
-          sizeMinimo: 5,
-          centrar: false,
-        },
-        {
-          valor: contrato.horario_inicio_servicio,
-          x: 275,
-          y: 212,
-          maxAncho: 450,
-          sizeInicial: 8,
-          sizeMinimo: 5,
-          centrar: false,
-        },
-        {
-          valor: formatearFecha(contrato.fecha_final_servicio),
-          x: 157,
-          y: 200,
-          maxAncho: 450,
-          sizeInicial: 8,
-          sizeMinimo: 5,
-          centrar: false,
-        },
-        {
-          valor: contrato.horario_final_servicio,
-          x: 275,
-          y: 199,
-          maxAncho: 450,
-          sizeInicial: 8,
-          sizeMinimo: 5,
-          centrar: false,
-        },
-        {
-          valor: contrato.rfc,
-          x: 100,
-          y: 439,
-          maxAncho: 450,
-          sizeInicial: 8,
-          sizeMinimo: 5,
-          centrar: false,
-        },
-        {
-          valor: contrato.nombre_cliente,
-          x: 170,
-          y: 304,
-          maxAncho: 100,
-          sizeInicial: 8,
-          sizeMinimo: 7,
-          centrar: false,
-        },
-        {
-          valor: contrato.telefono_cliente,
-          x: 370,
-          y: 398,
-          maxAncho: 450,
-          sizeInicial: 8,
-          sizeMinimo: 5,
-          centrar: false,
-        },
-        {
-          valor: contrato.telefono_cliente,
-          x: 186,
-          y: 276,
-          maxAncho: 450,
-          sizeInicial: 8,
-          sizeMinimo: 5,
-          centrar: false,
-        },
-        {
-          valor: contrato.itinerario_detallado,
-          x: 160,
-          y: 187,
-          maxAncho: 400,
-          sizeInicial: 9,
-          sizeMinimo: 5,
-          centrar: false,
-        },
-      ];
-
-      const camposAjustablesSegundaPagina = [
-        {
-          valor: fechaCompleta,
-          x: 313,
-          y: 120,
-          maxAncho: 150,
-          sizeInicial: 8,
-          sizeMinimo: 7,
-          centrar: false,
-        },
-        {
-          valor: formatoNombre(contrato.nombre_cliente),
-          x: 160,
-          y: 70,
-          maxAncho: 150,
-          sizeInicial: 8,
-          sizeMinimo: 7,
-          centrar: true,
-        },
-        {
-          valor: formatoNombre(contrato.representante_empresa),
-          x: 320,
-          y: 70,
-          maxAncho: 120,
-          sizeInicial: 8,
-          sizeMinimo: 7,
-          centrar: true,
-        },
-        {
-          valor: contrato.marca_vehiculo,
-          x: 122,
-          y: 576,
-          maxAncho: 50,
-          sizeInicial: 8,
-          sizeMinimo: 6,
-          centrar: true,
-        },
-        {
-          valor: contrato.modelo_vehiculo,
-          x: 122,
-          y: 595,
-          maxAncho: 50,
-          sizeInicial: 8,
-          sizeMinimo: 6,
-          centrar: true,
-        },
-        {
-          valor: contrato.placa_vehiculo,
-          x: 122,
-          y: 585,
-          maxAncho: 50,
-          sizeInicial: 8,
-          sizeMinimo: 6,
-          centrar: true,
-        },
-      ];
-
-      camposAjustables.forEach(
-        ({ valor, x, y, maxAncho, sizeInicial, sizeMinimo, centrar }) => {
-          dibujarTextoAjustable(
-            valor,
-            x,
-            y,
-            maxAncho,
-            sizeInicial,
-            sizeMinimo,
-            centrar
-          );
-        }
-      );
-
-      camposAjustablesSegundaPagina.forEach(
-        ({ valor, x, y, maxAncho, sizeInicial, sizeMinimo, centrar }) => {
-          dibujarTextoAjustableSegundaPagina(
-            valor,
-            x,
-            y,
-            maxAncho,
-            sizeInicial,
-            sizeMinimo,
-            centrar
-          );
-        }
-      );
-
-      const coordenadasTipoPasaje = {
-        "Turismo Estatal": { x: 148, y: 235 },
-        "Turismo Internacional": { x: 232, y: 235 },
-        Nacional: { x: 273, y: 235 },
-        Escolar: { x: 311, y: 235 },
-      };
-
-      if (contrato.tipo_pasaje === "Otro") {
-        dibujar(contrato.otro_tipo_pasaje_especificacion, 381, 236, 7);
-      } else if (coordenadasTipoPasaje[contrato.tipo_pasaje]) {
-        const { x, y } = coordenadasTipoPasaje[contrato.tipo_pasaje];
-        dibujar("X", x, y);
-      }
-
-      const coordenadasCostosCubiertos = {
-        "Combustible a consumir durante todo el trayecto": { x: 89, y: 710 },
-        "Peaje de Casetas necesarias durante todo el trayecto": {
-          x: 89,
-          y: 700,
-        },
-        "Viáticos del conductor": { x: 89, y: 690 },
-        "Servicio a disposición en el destino por máximo 30km a la redonda": {
-          x: 89,
-          y: 680,
-        },
-        "Servicio a disposición en el destino por máximo 10 horas al día": {
-          x: 89,
-          y: 670,
-        },
-        "Seguro de Viajero en accidente automovilístico siempre y cuando el pasajero esté dentro de la unidad":
-          { x: 89, y: 659 },
-        "Piso en Aeropuerto": { x: 89, y: 645 },
-        "Alimentos no especificados": { x: 89, y: 635 },
-        "Actividades no especificadas": { x: 89, y: 626 },
-        "Otro, especifique": { x: 89, y: 616 },
-      };
-
-      if (contrato.aire_acondicionado === true) {
-        dibujarSegundaPagina("X", 264, 585);
-      }
-      if (contrato.asientos_reclinables === true) {
-        dibujarSegundaPagina("X", 264, 575);
-      }
-
-      if (
-        contrato.costos_cubiertos &&
-        Array.isArray(contrato.costos_cubiertos)
-      ) {
-        contrato.costos_cubiertos.forEach((costo) => {
-          if (coordenadasCostosCubiertos[costo]) {
-            const { x, y } = coordenadasCostosCubiertos[costo];
-            dibujarSegundaPagina("X", x, y);
-          }
-        });
-
-        if (
-          contrato.costos_cubiertos.includes("Otro, especifique") &&
-          contrato.otro_costo_especificacion
-        ) {
-          dibujarSegundaPagina(contrato.otro_costo_especificacion, 180, 618);
-        }
-      }
-
-      const pdfBytes = await pdfDoc.save();
-      return pdfBytes;
-    } catch (error) {
-      console.error("Error al generar PDF:", error);
-      throw error;
-    }
   };
 
   const fixHora = (h) => {
@@ -770,40 +307,6 @@ const TablaContratos = () => {
     }
   };
 
-  const visualizarPDF = async (contrato) => {
-    try {
-      setContratoPDFActual(contrato);
-      setModalPDFAbierto(true);
-      setPdfUrl(null);
-
-      const pdfBytes = await generarPDF(contrato);
-      const blob = new Blob([pdfBytes], { type: "application/pdf" });
-      const url = window.URL.createObjectURL(blob);
-      setPdfUrl(url);
-    } catch (error) {
-      console.error("Error al visualizar PDF:", error);
-      await mostrarAviso("Error al generar la previsualización del PDF.");
-      cerrarModalPDF();
-    }
-  };
-
-  const descargarPDF = async () => {
-    try {
-      if (!contratoPDFActual) return;
-
-      const pdfBytes = await generarPDF(contratoPDFActual);
-      const blob = new Blob([pdfBytes], { type: "application/pdf" });
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = `Contrato_${contratoPDFActual.nombre_cliente}_${contratoPDFActual.fecha_inicio_servicio}.pdf`;
-      link.click();
-      window.URL.revokeObjectURL(url);
-    } catch (error) {
-      console.error("Error al descargar PDF:", error);
-      await mostrarAviso("Error al descargar el PDF. Por favor, intente nuevamente.");
-    }
-  };
 
   return (
     <div className="Contratos-contenedor-principal tabla-gestion">
@@ -1018,8 +521,8 @@ const TablaContratos = () => {
                       </button>
                       <button
                         className="Contratos-boton-accion Contratos-descargar"
-                        onClick={() => manejarAccion("pdf", contrato)}
-                        title="Descargar contrato"
+                        onClick={() => manejarAccion("word", contrato)}
+                        title="Previsualizar contrato y descargar Word"
                       >
                         <FileText size={16} />
                       </button>
@@ -1135,13 +638,7 @@ const TablaContratos = () => {
         alGuardar={manejarGuardarContrato}
       />
 
-      <ModalVisualizarPDF
-        estaAbierto={modalPDFAbierto}
-        pdfUrl={pdfUrl}
-        contrato={contratoPDFActual}
-        alCerrar={cerrarModalPDF}
-        alDescargar={descargarPDF}
-      />
+
 
       {contratoAEliminar && (
         <ModalEliminarContrato
@@ -1165,6 +662,12 @@ const TablaContratos = () => {
           alCancelar={() => setContratoAEliminarDefinitivo(null)}
         />
       )}
+      {documentoWord && <ModalDocumentoWord
+        key={documentoWord.id}
+        recurso="contratos"
+        documento={documentoWord}
+        alCerrar={() => setDocumentoWord(null)}
+      />}
     </div>
   );
 };
