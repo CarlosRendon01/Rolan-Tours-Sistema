@@ -81,7 +81,7 @@ export default function ModalDocumentoWord({ recurso, documento, alCerrar }) {
             <p>{esContrato ? documento.nombre_cliente : `Folio: ${documento.folio} · ${documento.nombreCliente || ''}`}</p>
           </div>
           <div className="documento-word-acciones">
-            <button type="button" className="documento-word-descargar" disabled={(esContrato && !plantilla) || cargando || descargando} onClick={descargar}>
+            <button type="button" className="documento-word-descargar" disabled={(esContrato && !plantilla) || descargando} onClick={descargar}>
               {descargando ? <LoaderCircle className="documento-word-spinner" size={18} /> : <Download size={18} />} {descargando ? 'Descargando…' : 'Descargar Word'}
             </button>
             <button type="button" className="documento-word-cerrar" ref={cerrarRef} onClick={alCerrar} aria-label="Cerrar previsualización"><X size={22} /></button>
@@ -101,7 +101,7 @@ export default function ModalDocumentoWord({ recurso, documento, alCerrar }) {
         {errorDescarga && <p className="documento-word-error-descarga" role="alert">{errorDescarga}</p>}
         <div className="documento-word-contenido" aria-busy={cargando}>
           {esContrato && !plantilla ? <div className="documento-word-estado"><FileText size={48} /><p>Selecciona el tipo de contrato para ver el documento.</p></div>
-            : cargando ? <div className="documento-word-estado" role="status"><LoaderCircle size={36} className="documento-word-spinner" /><p>Generando previsualización…</p></div>
+            : cargando ? <div className="documento-word-estado" role="status"><LoaderCircle size={36} className="documento-word-spinner" /><p>Preparando previsualización… La primera generación puede tardar unos segundos.</p></div>
               : error ? <div className="documento-word-estado" role="alert"><AlertCircle size={40} /><p>{error}</p><button type="button" className="documento-word-reintentar" onClick={() => setIntento((value) => value + 1)}><RefreshCw size={17} /> Reintentar</button></div>
                 : pdfUrl ? <iframe key={pdfUrl} src={pdfUrl} title="Previsualización del documento Word" className="documento-word-iframe" /> : null}
         </div>
