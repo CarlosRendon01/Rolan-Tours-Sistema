@@ -1,3 +1,4 @@
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
 import {
   X, MapPin, DollarSign, Users, Calendar, Hash,
   Building, Package, CheckCircle, XCircle,
@@ -72,7 +73,7 @@ const ModalVerTours = ({ tour, onCerrar }) => {
     : [];
 
   return (
-    <div className="mvt-overlay" onClick={onCerrar}>
+    <ModalShell owner="servicios-tours-modalestours-modalvertours" className="mvt-overlay" onClick={onCerrar}>
       <div className="mvt-contenido" onClick={(e) => e.stopPropagation()}>
         <div className="mvt-header">
           <div className="mvt-header-contenido">
@@ -518,7 +519,7 @@ const ModalVerTours = ({ tour, onCerrar }) => {
           </button>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 export default ModalVerTours;

@@ -1,4 +1,7 @@
-import React, { useState } from "react";
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
+import Form from "../../../../components/ui/Form.jsx";
+import Select from "../../../../components/ui/Select.jsx";
+import { useState } from 'react';
 import axios from "axios";
 import Swal from "sweetalert2";
 import {
@@ -218,7 +221,7 @@ const ModalNuevoPago = ({ abierto, onCerrar, onGuardar }) => {
       : 0;
 
   return (
-    <div className="modal-overlay">
+    <ModalShell owner="ventas-pagos-modalesabonos-modalnuevopago" className="modal-overlay">
       <div className="modal-contenedor">
         <div className="modal-header">
           <div>
@@ -232,7 +235,7 @@ const ModalNuevoPago = ({ abierto, onCerrar, onGuardar }) => {
           </button>
         </div>
 
-        <form onSubmit={manejarEnviar} className="modal-body">
+        <Form onSubmit={manejarEnviar} className="modal-body">
           <div className="modal-seccion">
             <div className="modal-seccion-header">
               <User size={20} className="modal-icono-seccion cliente" />
@@ -302,7 +305,7 @@ const ModalNuevoPago = ({ abierto, onCerrar, onGuardar }) => {
             <div className="modal-grid">
               <div className="modal-campo">
                 <label className="modal-label">Tipo de Servicio *</label>
-                <select
+                <Select
                   value={formulario.tipoServicio}
                   onChange={(e) =>
                     manejarCambio("tipoServicio", e.target.value)
@@ -316,7 +319,7 @@ const ModalNuevoPago = ({ abierto, onCerrar, onGuardar }) => {
                       {tipo}
                     </option>
                   ))}
-                </select>
+                </Select>
                 {errores.tipoServicio && (
                   <p className="modal-error">
                     <AlertCircle size={12} /> {errores.tipoServicio}
@@ -408,7 +411,7 @@ const ModalNuevoPago = ({ abierto, onCerrar, onGuardar }) => {
 
               <div className="modal-campo">
                 <label className="modal-label">Frecuencia de Pago</label>
-                <select
+                <Select
                   value={formulario.frecuenciaPago}
                   onChange={(e) =>
                     manejarCambio("frecuenciaPago", e.target.value)
@@ -420,7 +423,7 @@ const ModalNuevoPago = ({ abierto, onCerrar, onGuardar }) => {
                       {freq.etiqueta}
                     </option>
                   ))}
-                </select>
+                </Select>
               </div>
 
               <div className="modal-campo">
@@ -509,7 +512,7 @@ const ModalNuevoPago = ({ abierto, onCerrar, onGuardar }) => {
               </div>
             </div>
           </div>
-        </form>
+        </Form>
 
         <div className="modal-footer">
           <button
@@ -529,7 +532,7 @@ const ModalNuevoPago = ({ abierto, onCerrar, onGuardar }) => {
           </button>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 

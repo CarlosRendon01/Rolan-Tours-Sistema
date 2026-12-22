@@ -1,5 +1,7 @@
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
+import Select from "../../../../components/ui/Select.jsx";
 import { ClientContactFieldsView } from '../ContactCustomFields';
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import axios from 'axios';
 import { API_CONFIG } from '../../../../config/api';
 import {
@@ -70,16 +72,7 @@ const ModalVerCliente = ({ estaAbierto, cliente, alCerrar, puedeEditar = false, 
     }
   };
 
-  const restaurarScroll = useCallback(() => {
-    document.body.style.overflow = '';
-    document.body.style.overflowY = '';
-    document.documentElement.style.overflow = '';
-  }, []);
-
-  const manejarCierre = useCallback(() => {
-    restaurarScroll();
-    alCerrar();
-  }, [alCerrar, restaurarScroll]);
+  const manejarCierre = useCallback(() => alCerrar(), [alCerrar]);
 
   const telefonoFormateado = useMemo(
     () => formatearTelefono(cliente?.telefono),
@@ -90,14 +83,6 @@ const ModalVerCliente = ({ estaAbierto, cliente, alCerrar, puedeEditar = false, 
     () => formatearFecha(cliente?.fecha_registro),
     [cliente?.fecha_registro]
   );
-
-  useEffect(() => {
-    if (estaAbierto) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      restaurarScroll();
-    }
-  }, [estaAbierto, restaurarScroll]);
 
   useEffect(() => {
     const manejarTeclaEscape = (evento) => {
@@ -120,7 +105,7 @@ const ModalVerCliente = ({ estaAbierto, cliente, alCerrar, puedeEditar = false, 
   }
 
   return (
-    <div className="superposicion-modal-ver" onClick={manejarCierre}>
+    <ModalShell owner="ventas-clientes-modales-modalvercliente" className="superposicion-modal-ver" onClick={manejarCierre}>
       <div className="contenido-modal-ver" onClick={(e) => e.stopPropagation()}>
         <div className="encabezado-modal-ver">
           <button
@@ -223,10 +208,10 @@ const ModalVerCliente = ({ estaAbierto, cliente, alCerrar, puedeEditar = false, 
                 <p>Nombre en Kommo (etiqueta): {lead.responsible_name || 'Sin dato'}</p>
                 <p>Usuario asignado: {lead.assigned_user ? [lead.assigned_user.nombre, lead.assigned_user.apellido_paterno, lead.assigned_user.apellido_materno].filter(Boolean).join(' ') : 'Sin asignar'}</p>
                 {puedeEditar && <div className="cliente-lead-asignacion">
-                  <select aria-label={`Usuario del lead ${lead.id}`} value={assignments[lead.id] ?? lead.assigned_user_id ?? ''} onChange={(event) => setAssignments((current) => ({ ...current, [lead.id]: event.target.value }))}>
+                  <Select aria-label={`Usuario del lead ${lead.id}`} value={assignments[lead.id] ?? lead.assigned_user_id ?? ''} onChange={(event) => setAssignments((current) => ({ ...current, [lead.id]: event.target.value }))}>
                     <option value="">Sin asignar</option>
                     {users.map((user) => <option key={user.id} value={user.id}>{[user.nombre, user.apellido_paterno, user.apellido_materno].filter(Boolean).join(' ')}</option>)}
-                  </select>
+                  </Select>
                   <button type="button" disabled={savingLeadId === lead.id} onClick={() => guardarAsignacion(lead.id)}>{savingLeadId === lead.id ? 'Guardando...' : 'Asignar usuario'}</button>
                 </div>}
                 {lead.descripcion && <p>{lead.descripcion}</p>}
@@ -260,7 +245,7 @@ const ModalVerCliente = ({ estaAbierto, cliente, alCerrar, puedeEditar = false, 
           </div>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 

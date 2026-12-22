@@ -1,4 +1,7 @@
-import React, { useState, useEffect } from "react";
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
+import Form from "../../../../components/ui/Form.jsx";
+import Select from "../../../../components/ui/Select.jsx";
+import { useState, useEffect } from 'react';
 import axios from "axios";
 import Swal from "sweetalert2";
 import {
@@ -222,7 +225,7 @@ const ModalAgregarAbono = ({
     : "0.0";
 
   return (
-    <div className="modal-abono-overlay">
+    <ModalShell owner="ventas-pagos-modalesabonos-modalagregarabono" className="modal-abono-overlay">
       <div className="modal-abono-contenedor">
         <div className="modal-abono-header">
           <div>
@@ -241,7 +244,7 @@ const ModalAgregarAbono = ({
           </button>
         </div>
 
-        <form onSubmit={manejarEnviar} className="modal-abono-body">
+        <Form onSubmit={manejarEnviar} className="modal-abono-body">
           <div className="modal-abono-seccion">
             <div className="modal-abono-seccion-header">
               <DollarSign size={20} className="modal-abono-icono-seccion" />
@@ -321,7 +324,7 @@ const ModalAgregarAbono = ({
             <div className="modal-abono-campo-grupo">
               <div className="modal-abono-campo">
                 <label className="modal-abono-label">Forma de Pago *</label>
-                <select
+                <Select
                   value={formulario.metodoPago}
                   onChange={(e) => manejarCambio("metodoPago", e.target.value)}
                   className={`modal-abono-select ${errores.metodoPago ? "error" : ""
@@ -333,7 +336,7 @@ const ModalAgregarAbono = ({
                       {metodo.etiqueta}
                     </option>
                   ))}
-                </select>
+                </Select>
                 {errores.metodoPago && (
                   <p className="modal-abono-error">
                     <AlertCircle size={12} /> {errores.metodoPago}
@@ -504,7 +507,7 @@ const ModalAgregarAbono = ({
               </div>
             </div>
           )}
-        </form>
+        </Form>
 
         <div className="modal-abono-footer">
           <button
@@ -550,7 +553,7 @@ const ModalAgregarAbono = ({
           to { transform: rotate(360deg); }
         }
       `}</style>
-    </div>
+    </ModalShell>
   );
 };
 

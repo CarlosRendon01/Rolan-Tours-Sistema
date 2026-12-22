@@ -1,4 +1,6 @@
-import React, { useState, useEffect, useCallback, useRef } from "react";
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
+import Select from "../../../../components/ui/Select.jsx";
+import { useState, useEffect, useCallback, useRef } from 'react';
 import axios from "axios";
 import Swal from "sweetalert2";
 import {
@@ -413,19 +415,19 @@ const ModalEditarAbono = ({
 
     if (abierto) {
       document.addEventListener("keydown", manejarTecla);
-      document.body.style.overflow = "hidden";
+
     }
 
     return () => {
       document.removeEventListener("keydown", manejarTecla);
-      document.body.style.overflow = "";
+
     };
   }, [abierto, manejarCerrar]);
 
   if (!abierto) return null;
 
   return (
-    <div className="modal-editar-abono-overlay" onClick={manejarClickOverlay}>
+    <ModalShell owner="ventas-pagos-modalesabonos-modaleditarabono" className="modal-editar-abono-overlay" onClick={manejarClickOverlay}>
       <div
         className="modal-editar-abono-contenedor"
         onClick={(e) => e.stopPropagation()}
@@ -589,7 +591,7 @@ const ModalEditarAbono = ({
                   Tipo de Servicio{" "}
                   <span className="modal-editar-abono-label-requerido">*</span>
                 </label>
-                <select
+                <Select
                   id="tipoServicio"
                   name="tipoServicio"
                   value={formData.tipoServicio}
@@ -604,7 +606,7 @@ const ModalEditarAbono = ({
                       {tipo}
                     </option>
                   ))}
-                </select>
+                </Select>
                 {errores.tipoServicio && (
                   <span className="modal-editar-abono-mensaje-error">
                     <AlertCircle size={14} />
@@ -794,7 +796,7 @@ const ModalEditarAbono = ({
                   Frecuencia de Pago{" "}
                   <span className="modal-editar-abono-label-requerido">*</span>
                 </label>
-                <select
+                <Select
                   id="frecuenciaPago"
                   name="frecuenciaPago"
                   value={formData.frecuenciaPago}
@@ -807,7 +809,7 @@ const ModalEditarAbono = ({
                       {freq.label}
                     </option>
                   ))}
-                </select>
+                </Select>
               </div>
               <div className="modal-editar-abono-campo">
                 <label
@@ -941,7 +943,7 @@ const ModalEditarAbono = ({
           </div>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 

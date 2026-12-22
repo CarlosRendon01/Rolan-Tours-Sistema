@@ -1,5 +1,8 @@
+import Select from "../../../../components/ui/Select.jsx";
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
+import Form from "../../../../components/ui/Form.jsx";
 import { dateForInput } from '../../../../utils/documentFormatting';
-import React, { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback } from 'react';
 import {
   X,
   Save,
@@ -465,7 +468,7 @@ const ModalEditarContrato = ({
           <FileText size={18} />
           Tipo de Pasaje <span className="meo-required">*</span>
         </label>
-        <select
+        <Select
           id="tipo_pasaje"
           name="tipo_pasaje"
           value={datosFormulario.tipo_pasaje}
@@ -477,7 +480,7 @@ const ModalEditarContrato = ({
               {opcion}
             </option>
           ))}
-        </select>
+        </Select>
       </div>
 
       {datosFormulario.tipo_pasaje === "Otro" && (
@@ -820,7 +823,7 @@ const ModalEditarContrato = ({
   if (!estaAbierto || !contrato) return null;
 
   return (
-    <div className="meo-overlay" onClick={manejarCerrar}>
+    <ModalShell owner="documentos-contratos-modales-modaleditarcontrato" className="meo-overlay" onClick={manejarCerrar}>
       <div
         className="meo-contenido modal-xl"
         onClick={(e) => e.stopPropagation()}
@@ -876,12 +879,12 @@ const ModalEditarContrato = ({
           </button>
         </div>
 
-        <form onSubmit={manejarEnvio} className="meo-form">
+        <Form onSubmit={manejarEnvio} className="meo-form">
           {seccionActiva === "contrato" && renderSeccionContrato()}
           {seccionActiva === "servicio" && renderSeccionServicio()}
           {seccionActiva === "costo" && renderSeccionCosto()}
           {seccionActiva === "vehiculo" && renderSeccionVehiculo()}
-        </form>
+        </Form>
 
         <div className="meo-footer">
           <div className="meo-botones-izquierda">
@@ -909,7 +912,7 @@ const ModalEditarContrato = ({
           </div>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 export default ModalEditarContrato;

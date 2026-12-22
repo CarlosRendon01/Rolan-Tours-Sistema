@@ -1,3 +1,4 @@
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
 import { mostrarAviso } from '../../../../utils/dialogos.js';
 import {
   X, User, Phone, Mail, Calendar, CreditCard,
@@ -138,7 +139,7 @@ const ModalVerCoordinador = ({ coordinador, onCerrar }) => {
   const edad = calcularEdad(coordinador.fecha_nacimiento);
 
   return (
-    <div className="mvc-overlay" onClick={onCerrar}>
+    <ModalShell owner="operaciones-coordinadores-modalescoordinadores-modalvercoordinador" className="mvc-overlay" onClick={onCerrar}>
       <div className="mvc-contenido" onClick={(e) => e.stopPropagation()}>
         <div className="mvc-header">
           <div className="mvc-header-contenido">
@@ -612,7 +613,7 @@ const ModalVerCoordinador = ({ coordinador, onCerrar }) => {
           </button>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 export default ModalVerCoordinador;

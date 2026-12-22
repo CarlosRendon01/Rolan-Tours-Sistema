@@ -1,20 +1,9 @@
-.superposicion-modal-editar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(4px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .superposicion-modal-editar {
   animation: mvoFadeIn 0.2s ease;
 }
 
 
-.contenido-modal-editar {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .contenido-modal-editar {
   background: white;
   border-radius: 16px;
   max-width: 1100px;
@@ -28,7 +17,7 @@
   transform: scale(0.9);
 }
 
-.encabezado-modal-editar {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .encabezado-modal-editar {
   padding: 2rem;
   border-bottom: 1px solid #006eff;
   display: flex;
@@ -40,7 +29,7 @@
   border-top-right-radius: 12px;
 }
 
-.encabezado-modal-editar::after {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .encabezado-modal-editar::after {
   content: "";
   position: absolute;
   bottom: 0;
@@ -53,7 +42,7 @@
       rgba(255, 255, 255, 0.1) 100%);
 }
 
-.titulo-modal-editar {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .titulo-modal-editar {
   margin: 0;
   text-align: center;
   color: white;
@@ -66,12 +55,12 @@
   gap: 10px;
 }
 
-.titulo-modal-editar svg {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .titulo-modal-editar svg {
   color: white;
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
 }
 
-.boton-cerrar-modal-editar {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .boton-cerrar-modal-editar {
   background: rgba(255, 255, 255, 0.2);
   border: 1px solid rgba(255, 255, 255, 0.3);
   color: white;
@@ -88,53 +77,53 @@
   backdrop-filter: blur(10px);
 }
 
-.boton-cerrar-modal-editar:hover {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .boton-cerrar-modal-editar:hover {
   background: rgba(255, 255, 255, 0.3);
   border-color: rgba(255, 255, 255, 0.5);
   transform: scale(1.05);
 }
 
-.boton-cerrar-modal-editar:active {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .boton-cerrar-modal-editar:active {
   transform: scale(0.95);
 }
 
-.boton-cerrar-modal-editar:focus {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .boton-cerrar-modal-editar:focus {
   outline: 2px solid rgba(255, 255, 255, 0.5);
   outline-offset: 2px;
 }
 
-.cuerpo-modal-editar {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .cuerpo-modal-editar {
   padding: 25px;
   background: #fff;
   max-height: calc(80vh - 100px);
   overflow-y: auto;
 }
 
-.cuerpo-modal-editar::-webkit-scrollbar {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .cuerpo-modal-editar::-webkit-scrollbar {
   width: 6px;
 }
 
-.cuerpo-modal-editar::-webkit-scrollbar-track {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .cuerpo-modal-editar::-webkit-scrollbar-track {
   background: #f1f3f4;
   border-radius: 3px;
 }
 
-.cuerpo-modal-editar::-webkit-scrollbar-thumb {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .cuerpo-modal-editar::-webkit-scrollbar-thumb {
   background: #cbd5e1;
   border-radius: 3px;
 }
 
-.cuerpo-modal-editar::-webkit-scrollbar-thumb:hover {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .cuerpo-modal-editar::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
 
-.cuadricula-formulario-editar {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .cuadricula-formulario-editar {
   display: flex;
   flex-direction: column;
   margin-bottom: 25px;
 }
 
-.campo-formulario-editar {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .campo-formulario-editar {
   font-weight: 500;
   font-size: 13px;
   color: #475569;
@@ -142,7 +131,7 @@
   display: block;
 }
 
-.etiqueta-formulario-editar {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .etiqueta-formulario-editar {
   font-weight: 500;
   font-size: 13px;
   color: #475569;
@@ -152,13 +141,13 @@
   gap: 8px;
 }
 
-.etiqueta-formulario-editar svg {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .etiqueta-formulario-editar svg {
   color: #1e40af;
   width: 16px;
   height: 16px;
 }
 
-.entrada-formulario-editar {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .entrada-formulario-editar {
   width: 100%;
   padding: 10px 12px;
   border-radius: 8px;
@@ -171,27 +160,27 @@
   font-family: inherit;
 }
 
-.entrada-formulario-editar:focus {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .entrada-formulario-editar:focus {
   outline: none;
   border-color: #1e40af;
   box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
   background-color: white;
 }
 
-.entrada-formulario-editar:hover {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .entrada-formulario-editar:hover {
   border-color: #cbd5e1;
 }
 
-.entrada-formulario-editar::placeholder {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .entrada-formulario-editar::placeholder {
   color: #9ca3af;
 }
 
-.entrada-error {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .entrada-error {
   border-color: #dc2626;
   background: #fef2f2;
 }
 
-.mensaje-error {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .mensaje-error {
   font-size: 0.75rem;
   color: #dc2626;
   margin-top: 0.25rem;
@@ -200,7 +189,7 @@
   gap: 0.25rem;
 }
 
-select.entrada-formulario-editar {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) select.entrada-formulario-editar {
   cursor: pointer;
   background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
   background-position: right 12px center;
@@ -212,11 +201,11 @@ select.entrada-formulario-editar {
   appearance: none;
 }
 
-select.entrada-formulario-editar:focus {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) select.entrada-formulario-editar:focus {
   background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%231e40af' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
 }
 
-.acciones-modal-editar {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .acciones-modal-editar {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -226,8 +215,8 @@ select.entrada-formulario-editar:focus {
   gap: 10px;
 }
 
-.boton-cancelar-editar,
-.boton-guardar-editar {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .boton-cancelar-editar,
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .boton-guardar-editar {
   padding: 11px 20px;
   border: none;
   border-radius: 8px;
@@ -244,47 +233,47 @@ select.entrada-formulario-editar:focus {
   justify-content: center;
 }
 
-.boton-cancelar-editar {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .boton-cancelar-editar {
   background-color: white;
   color: #dc2626;
   border: 2px solid #dc2626;
 }
 
-.boton-cancelar-editar:hover {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .boton-cancelar-editar:hover {
   background-color: #dc2626;
   color: white;
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
 }
 
-.boton-guardar-editar {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .boton-guardar-editar {
   background-color: #1e40af;
   color: white;
   box-shadow: 0 2px 8px rgba(30, 64, 175, 0.2);
 }
 
-.boton-guardar-editar:hover {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .boton-guardar-editar:hover {
   background-color: #1e3a8a;
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3);
 }
 
-.boton-guardar-editar svg {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .boton-guardar-editar svg {
   width: 16px;
   height: 16px;
 }
 
-.boton-guardar-editar:disabled {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .boton-guardar-editar:disabled {
   opacity: 0.6;
   cursor: not-allowed;
   background: #9ca3af;
 }
 
-.boton-guardar-editar.loading {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .boton-guardar-editar.loading {
   pointer-events: none;
 }
 
-.boton-guardar-editar.loading svg {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .boton-guardar-editar.loading svg {
   animation: spin 1s linear infinite;
 }
 
@@ -308,27 +297,27 @@ select.entrada-formulario-editar:focus {
   }
 }
 
-.swal-popup-custom-editar {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .swal-popup-custom-editar {
   border-radius: 8px;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
   border: none;
   font-family: inherit;
 }
 
-.swal-title-custom-editar {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .swal-title-custom-editar {
   color: #374151;
   font-weight: 600;
   font-size: 1.25rem;
   margin-bottom: 0.75rem;
 }
 
-.swal-content-custom-editar {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .swal-content-custom-editar {
   color: #6b7280;
   font-size: 0.875rem;
   line-height: 1.5;
 }
 
-.swal-button-custom-editar {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .swal-button-custom-editar {
   background: #27ae60;
   border: none;
   border-radius: 6px;
@@ -338,11 +327,11 @@ select.entrada-formulario-editar:focus {
   transition: all 0.2s ease;
 }
 
-.swal-button-custom-editar:hover {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .swal-button-custom-editar:hover {
   background: #229954;
 }
 
-.swal-button-error-editar {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .swal-button-error-editar {
   background: #dc2626;
   border: none;
   border-radius: 6px;
@@ -352,15 +341,15 @@ select.entrada-formulario-editar:focus {
   transition: all 0.2s ease;
 }
 
-.swal-button-error-editar:hover {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .swal-button-error-editar:hover {
   background: #b91c1c;
 }
 
-.swal2-timer-progress-bar {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) .swal2-timer-progress-bar {
   background: #1e40af;
 }
 
-#numero_lead,
-#rfc {
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) #numero_lead,
+:where([data-ui-component="ventas-clientes-modales-modaleditarcliente"]) #rfc {
   text-transform: uppercase;
 }

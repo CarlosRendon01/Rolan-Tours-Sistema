@@ -1,3 +1,6 @@
+import Select from "../../../../components/ui/Select.jsx";
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
+import Form from "../../../../components/ui/Form.jsx";
 import { useState, useEffect, useCallback } from 'react';
 import { X, Save, User, FileText, Phone, Briefcase } from 'lucide-react';
 import './ModalEditarCoordinador.css';
@@ -437,7 +440,7 @@ const ModalEditarCoordinador = ({ coordinador, onGuardar, onCerrar }) => {
         <label htmlFor="estado">
           Estado <span className="mec-required">*</span>
         </label>
-        <select
+        <Select
           id="estado"
           name="estado"
           value={formData.estado}
@@ -477,7 +480,7 @@ const ModalEditarCoordinador = ({ coordinador, onGuardar, onCerrar }) => {
           <option value="Veracruz">Veracruz</option>
           <option value="Yucatán">Yucatán</option>
           <option value="Zacatecas">Zacatecas</option>
-        </select>
+        </Select>
         <MensajeError nombreCampo="estado" />
       </div>
     </div>
@@ -611,7 +614,7 @@ const ModalEditarCoordinador = ({ coordinador, onGuardar, onCerrar }) => {
         <label htmlFor="institucion_seguro">
           Institución de Seguro <span className="mec-required">*</span>
         </label>
-        <select
+        <Select
           id="institucion_seguro"
           name="institucion_seguro"
           value={formData.institucion_seguro}
@@ -624,7 +627,7 @@ const ModalEditarCoordinador = ({ coordinador, onGuardar, onCerrar }) => {
           <option value="Seguro Popular">Seguro Popular</option>
           <option value="Privado">Privado</option>
           <option value="Otro">Otro</option>
-        </select>
+        </Select>
         <MensajeError nombreCampo="institucion_seguro" />
       </div>
 
@@ -783,7 +786,7 @@ const ModalEditarCoordinador = ({ coordinador, onGuardar, onCerrar }) => {
   );
 
   return (
-    <div className="mec-overlay" onClick={onCerrar}>
+    <ModalShell owner="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador" className="mec-overlay" onClick={onCerrar}>
       <div className="mec-contenido modal-xl" onClick={(e) => e.stopPropagation()}>
         <div className="mec-header">
           <h2>Editar Coordinador</h2>
@@ -827,12 +830,12 @@ const ModalEditarCoordinador = ({ coordinador, onGuardar, onCerrar }) => {
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="mec-form">
+        <Form onSubmit={handleSubmit} className="mec-form">
           {seccionActiva === 'personales' && renderSeccionPersonales()}
           {seccionActiva === 'contacto' && renderSeccionContacto()}
           {seccionActiva === 'profesional' && renderSeccionProfesional()}
           {seccionActiva === 'documentos' && renderSeccionDocumentos()}
-        </form>
+        </Form>
 
         <div className="mec-footer">
           <div className="mec-botones-izquierda">
@@ -853,7 +856,7 @@ const ModalEditarCoordinador = ({ coordinador, onGuardar, onCerrar }) => {
           </div>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 export default ModalEditarCoordinador;

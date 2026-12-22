@@ -1,4 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import { useMemo } from 'react';
+import Select from "../../../../components/ui/Select.jsx";
+import DataTable from "../../../../components/ui/DataTable.jsx";
+import { useState } from 'react';
 import { Search, Edit, Eye, ChevronLeft, ChevronRight, Trash2, UserCheck, Users, Plus, Phone, MapPin } from 'lucide-react';
 import './TablaCoordinadores.css';
 
@@ -15,26 +18,13 @@ const TablaCoordinadores = ({
   const [paginaActual, setPaginaActual] = useState(1);
   const [registrosPorPagina, setRegistrosPorPagina] = useState(10);
   const [terminoBusqueda, setTerminoBusqueda] = useState('');
-  const [puntosCarga, setPuntosCarga] = useState('');
+
   const [rolUsuario] = useState(localStorage.getItem('rol') || '');
   const [permisos] = useState(localStorage.getItem('permisos') || '');
 
-  useEffect(() => {
-    if (cargando) {
-      const interval = setInterval(() => {
-        setPuntosCarga(prev => {
-          if (prev === '...') return '';
-          return prev + '.';
-        });
-      }, 500);
 
-      return () => clearInterval(interval);
-    } else {
-      setPuntosCarga('');
-    }
-  }, [cargando]);
 
-  const coordinadoresFiltrados = coordinadores.filter(coordinador => {
+  const coordinadoresFiltrados = useMemo(() => coordinadores.filter(coordinador => {
     const busqueda = terminoBusqueda.toLowerCase();
     const nombreCompleto = `${coordinador.nombre} ${coordinador.apellido_paterno} ${coordinador.apellido_materno}`.toLowerCase();
     return (
@@ -43,13 +33,13 @@ const TablaCoordinadores = ({
       coordinador.email?.toLowerCase().includes(busqueda) ||
       coordinador.ciudad?.toLowerCase().includes(busqueda)
     );
-  });
+  }), [coordinadores, terminoBusqueda]);
 
   const totalRegistros = coordinadoresFiltrados.length;
   const totalPaginas = Math.ceil(totalRegistros / registrosPorPagina);
   const indiceInicio = (paginaActual - 1) * registrosPorPagina;
   const indiceFin = indiceInicio + registrosPorPagina;
-  const coordinadoresPaginados = coordinadoresFiltrados.slice(indiceInicio, indiceFin);
+  const coordinadoresPaginados = useMemo(() => coordinadoresFiltrados.slice(indiceInicio, indiceFin), [coordinadoresFiltrados, indiceInicio, indiceFin]);
 
   const totalCoordinadores = coordinadores.length;
   const coordinadoresActivos = coordinadores.filter(coord =>
@@ -156,7 +146,7 @@ const TablaCoordinadores = ({
       <div className="coord-controles">
         <div className="coord-control-registros">
           <label htmlFor="coord-registros">Mostrar</label>
-          <select
+          <Select
             id="coord-registros"
             value={registrosPorPagina}
             onChange={manejarCambioRegistros}
@@ -166,7 +156,7 @@ const TablaCoordinadores = ({
             <option value={10}>10</option>
             <option value={25}>25</option>
             <option value={50}>50</option>
-          </select>
+          </Select>
           <span>registros</span>
         </div>
 
@@ -201,7 +191,7 @@ const TablaCoordinadores = ({
 
       {cargando ? (
         <div className="coord-contenedor-tabla">
-          <table className="coord-tabla">
+          <DataTable className="coord-tabla">
             <thead>
               <tr className="coord-fila-encabezado">
                 <th>ID</th>
@@ -216,11 +206,11 @@ const TablaCoordinadores = ({
             <tbody>
               <tr>
                 <td colSpan="7" className="coord-mensaje-cargando">
-                  Cargando la información de los coordinadores{puntosCarga}
+                  Cargando la información de los coordinadores{'…'}
                 </td>
               </tr>
             </tbody>
-          </table>
+          </DataTable>
         </div>
       ) : coordinadoresPaginados.length === 0 ? (
         <div className="coord-estado-vacio">
@@ -237,7 +227,7 @@ const TablaCoordinadores = ({
       ) : (
         <>
           <div className="coord-contenedor-tabla">
-            <table className="coord-tabla">
+            <DataTable className="coord-tabla">
               <thead>
                 <tr className="coord-fila-encabezado">
                   <th>ID</th>
@@ -343,7 +333,7 @@ const TablaCoordinadores = ({
                   );
                 })}
               </tbody>
-            </table>
+            </DataTable>
           </div>
 
           <div className="coord-pie-tabla">

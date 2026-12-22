@@ -1,3 +1,6 @@
+import ModalShell from "../../../components/ui/ModalShell.jsx";
+import Form from "../../../components/ui/Form.jsx";
+import Select from "../../../components/ui/Select.jsx";
 import { useEffect, useRef, useState } from 'react';
 import axios from 'axios';
 import { Save, X, Plus, Trash2, Search } from 'lucide-react';
@@ -30,10 +33,10 @@ export default function ModalServicio({ cliente, lead, servicio, onClose, onSave
   const dialog = useRef(null);
   useEffect(() => {
     const previous = document.activeElement;
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+
+
     dialog.current?.querySelector('input,select,button')?.focus();
-    return () => { document.body.style.overflow = overflow; previous?.focus(); };
+    return () => {  previous?.focus(); };
   }, []);
   useEffect(() => {
     const controller = new AbortController();
@@ -63,7 +66,7 @@ export default function ModalServicio({ cliente, lead, servicio, onClose, onSave
     } catch (cause) { setError(Object.values(cause.response?.data?.errors || {}).flat().join(' ') || cause.response?.data?.message || 'No se pudo guardar el servicio.'); }
     finally { setBusy(false); }
   };
-  return <div className="nuevo-cliente-overlay" onClick={close} onKeyDown={(event) => {
+  return <ModalShell owner="ventas-servicios-modalservicio" className="nuevo-cliente-overlay" onClick={close} onKeyDown={(event) => {
     if (event.key === 'Escape') close();
     if (event.key === 'Tab') {
       const controls = Array.from(dialog.current.querySelectorAll('input,select,textarea,button')).filter((el) => !el.disabled);
@@ -73,14 +76,14 @@ export default function ModalServicio({ cliente, lead, servicio, onClose, onSave
     }
   }}><section ref={dialog} className="nuevo-cliente-modal servicio-modal" role="dialog" aria-modal="true" aria-labelledby="servicio-heading" onClick={(event) => event.stopPropagation()}>
     <header className="nuevo-cliente-header"><div><h2 id="servicio-heading">{servicio ? 'Editar servicio' : 'Crear conjunto de servicios'}</h2><p>{cliente.nombre} · {lead.nombre || `Lead #${lead.id}`}</p></div><button type="button" className="nuevo-cliente-close" onClick={close} disabled={busy} aria-label="Cerrar"><X size={20}/></button></header>
-    <form onSubmit={save}><div className="nuevo-cliente-content">
+    <Form onSubmit={save}><div className="nuevo-cliente-content">
       <div className="servicio-contexto"><span>Cliente<strong>{cliente.nombre}</strong></span><span>Lead<strong>{lead.nombre || `#${lead.id}`}</strong></span></div>
       <fieldset disabled={busy}><legend>Conjunto de servicios del lead</legend><div className="nuevo-cliente-grid">
         <label className="nuevo-cliente-wide">Nombre del conjunto *<input required value={form.nombre} onChange={(e) => setForm({...form,nombre:e.target.value})} placeholder="Por ejemplo: Programa Oaxaca"/></label>
         <label className="nuevo-cliente-wide">Comentarios e itinerario general<textarea rows={3} value={form.descripcion} onChange={(e) => setForm({...form,descripcion:e.target.value})}/></label>
       </div></fieldset>
       <fieldset disabled={busy}><legend>Servicios registrados de proveedores</legend><p className="nuevo-cliente-help">Selecciona de los servicios que ya están vinculados a tus proveedores. Puedes filtrar por tipo o proveedor y añadir varios al conjunto.</p>
-        <div className="nuevo-cliente-grid servicio-catalogo-filtros"><label>Tipo<select value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)}><option value="">Todos los tipos</option>{types.map((type) => <option key={type}>{type}</option>)}</select></label><label>Proveedor<select value={providerFilter} onChange={(e) => setProviderFilter(e.target.value)}><option value="">Todos los proveedores</option>{providerOptions.map((provider) => <option key={provider.id} value={provider.id}>{provider.nombre}</option>)}</select></label><label className="nuevo-cliente-wide"><span><Search size={14}/> Buscar servicio</span><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Nombre, descripción o proveedor"/></label></div>
+        <div className="nuevo-cliente-grid servicio-catalogo-filtros"><label>Tipo<Select value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)}><option value="">Todos los tipos</option>{types.map((type) => <option key={type}>{type}</option>)}</Select></label><label>Proveedor<Select value={providerFilter} onChange={(e) => setProviderFilter(e.target.value)}><option value="">Todos los proveedores</option>{providerOptions.map((provider) => <option key={provider.id} value={provider.id}>{provider.nombre}</option>)}</Select></label><label className="nuevo-cliente-wide"><span><Search size={14}/> Buscar servicio</span><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Nombre, descripción o proveedor"/></label></div>
         <ul className="servicio-catalogo-lista" aria-label="Servicios disponibles">{available.map((item) => <li key={item.key}><div><strong>{item.nombre}</strong><small>{item.tipo} · {item.proveedor}</small>{item.descripcion && <small>{item.descripcion}</small>}<small>{item.catalogo_tipo==='proveedor' ? 'Importe a capturar en el conjunto' : `${Number(item.precio_unitario || 0).toLocaleString('es-MX',{style:'currency',currency:item.moneda || 'MXN'})} ${item.moneda || 'MXN'}`}</small></div><button type="button" className="servicio-agregar-concepto" disabled={lines.length>=100 || lines.some((line) => line.catalogo_tipo===item.catalogo_tipo && Number(line.catalogo_id)===Number(item.catalogo_id))} onClick={() => add(item)} aria-label={`Agregar ${item.nombre} de ${item.proveedor}`}><Plus size={16}/>{lines.some((line) => line.catalogo_tipo===item.catalogo_tipo && Number(line.catalogo_id)===Number(item.catalogo_id)) ? 'Seleccionado' : 'Añadir'}</button></li>)}</ul>
         {!loaded ? <p>Cargando servicios...</p> : available.length===0 && <p>No hay servicios registrados que coincidan con los filtros.</p>}
       </fieldset>
@@ -90,6 +93,6 @@ export default function ModalServicio({ cliente, lead, servicio, onClose, onSave
       <fieldset disabled={busy}><legend>Fechas y recorrido</legend><div className="nuevo-cliente-grid">{fields.slice(4).map(([key,label,type]) => <label key={key}>{label}<input type={type} min={key === 'num_pasajeros' ? 1 : key === 'fecha_regreso' ? form.fecha_salida : undefined} value={form[key]} onChange={(e) => setForm({ ...form, [key]:e.target.value })}/></label>)}</div></fieldset>
       <p className="servicio-total">Total del conjunto<strong>{Number(total || 0).toLocaleString('es-MX',{style:'currency',currency:'MXN'})}</strong></p>
       {error && <p role="alert" className="nuevo-cliente-error">{error}</p>}
-    </div><footer className="nuevo-cliente-footer"><button type="button" onClick={close} disabled={busy}>Cancelar</button><button disabled={busy || !loaded || lines.length===0}><Save size={16}/>{busy ? 'Guardando...' : 'Guardar conjunto'}</button></footer></form>
-  </section></div>;
+    </div><footer className="nuevo-cliente-footer"><button type="button" onClick={close} disabled={busy}>Cancelar</button><button disabled={busy || !loaded || lines.length===0}><Save size={16}/>{busy ? 'Guardando...' : 'Guardar conjunto'}</button></footer></Form>
+  </section></ModalShell>;
 }

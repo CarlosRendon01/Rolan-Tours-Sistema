@@ -1,10 +1,11 @@
-import React, { useState, useEffect } from "react";
+import { lazyDialog } from "../../../components/ui/lazyDialog.jsx";
+import { useState, useEffect } from 'react';
 import axios from 'axios';
-import PrincipalComponente from "../../Generales/Componentes/PrincipalComponente";
+
 import TablaRestaurante from "./Componentes/TablaRestaurante";
-import ModalAgregarRestaurante from "./ModalesRestaurante/ModalAgregarRestaurante";
-import ModalEditarRestaurante from "./ModalesRestaurante/ModalEditarRestaurante";
-import ModalVerRestaurante from "./ModalesRestaurante/ModalVerRestaurante";
+const ModalAgregarRestaurante = lazyDialog(() => import("./ModalesRestaurante/ModalAgregarRestaurante"));
+const ModalEditarRestaurante = lazyDialog(() => import("./ModalesRestaurante/ModalEditarRestaurante"));
+const ModalVerRestaurante = lazyDialog(() => import("./ModalesRestaurante/ModalVerRestaurante"));
 import { modalEliminarRestaurante } from "./ModalesRestaurante/ModalEliminarRestaurante";
 import "./RestaurantePrincipal.css";
 import { API_CONFIG } from "../../../config/api";
@@ -209,7 +210,7 @@ const RestaurantePrincipal = () => {
 
   if (error) {
     return (
-      <PrincipalComponente>
+      <>
         <div className="restaurante-error-container">
           <div className="restaurante-error-box">
             <h2 className="restaurante-error-title">
@@ -226,12 +227,12 @@ const RestaurantePrincipal = () => {
             </button>
           </div>
         </div>
-      </PrincipalComponente>
+      </>
     );
   }
 
   return (
-    <PrincipalComponente>
+    <>
       <div className="restaurante-principal">
         <TablaRestaurante
           restaurantes={restaurantes}
@@ -267,7 +268,7 @@ const RestaurantePrincipal = () => {
           />
         )}
       </div>
-    </PrincipalComponente>
+    </>
   );
 };
 

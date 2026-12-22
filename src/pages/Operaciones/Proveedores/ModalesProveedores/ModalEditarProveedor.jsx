@@ -1,3 +1,6 @@
+import Select from "../../../../components/ui/Select.jsx";
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
+import Form from "../../../../components/ui/Form.jsx";
 import { useState, useEffect, useCallback } from 'react';
 import { X, Save, Building2, Phone, MapPin, FileText, CreditCard } from 'lucide-react';
 import './ModalEditarProveedor.css';
@@ -295,7 +298,7 @@ const ModalEditarProveedor = ({ proveedor, onGuardar, onCerrar }) => {
         <label htmlFor="tipo_proveedor">
           Tipo de Proveedor <span className="mep-required">*</span>
         </label>
-        <select
+        <Select
           id="tipo_proveedor"
           name="tipo_proveedor"
           value={formData.tipo_proveedor}
@@ -308,7 +311,7 @@ const ModalEditarProveedor = ({ proveedor, onGuardar, onCerrar }) => {
           <option value="Restaurante">🍽️ Restaurante</option>
           <option value="Tour">📦 Tour</option>
           <option value="Otro">📦 Otro</option>
-        </select>
+        </Select>
         <MensajeError nombreCampo="tipo_proveedor" />
       </div>
 
@@ -334,7 +337,7 @@ const ModalEditarProveedor = ({ proveedor, onGuardar, onCerrar }) => {
         <label htmlFor="metodo_pago">
           Método de Pago <span className="mep-required">*</span>
         </label>
-        <select
+        <Select
           id="metodo_pago"
           name="metodo_pago"
           value={formData.metodo_pago}
@@ -346,7 +349,7 @@ const ModalEditarProveedor = ({ proveedor, onGuardar, onCerrar }) => {
           <option value="Transferencia">🏦 Transferencia</option>
           <option value="Cheque">📝 Cheque</option>
           <option value="Tarjeta">💳 Tarjeta</option>
-        </select>
+        </Select>
         <MensajeError nombreCampo="metodo_pago" />
       </div>
 
@@ -552,7 +555,7 @@ const ModalEditarProveedor = ({ proveedor, onGuardar, onCerrar }) => {
   );
 
   return (
-    <div className="mep-overlay" onClick={onCerrar}>
+    <ModalShell owner="operaciones-proveedores-modalesproveedores-modaleditarproveedor" className="mep-overlay" onClick={onCerrar}>
       <div className="mep-contenido modal-xl" onClick={(e) => e.stopPropagation()}>
         <div className="mep-header">
           <h2>Editar Proveedor</h2>
@@ -596,12 +599,12 @@ const ModalEditarProveedor = ({ proveedor, onGuardar, onCerrar }) => {
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="mep-form">
+        <Form onSubmit={handleSubmit} className="mep-form">
           {seccionActiva === 'general' && renderSeccionGeneral()}
           {seccionActiva === 'contacto' && renderSeccionContacto()}
           {seccionActiva === 'direccion' && renderSeccionDireccion()}
           {seccionActiva === 'documentos' && renderSeccionDocumentos()}
-        </form>
+        </Form>
 
         <div className="mep-footer">
           <div className="mep-botones-izquierda">
@@ -622,7 +625,7 @@ const ModalEditarProveedor = ({ proveedor, onGuardar, onCerrar }) => {
           </div>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 export default ModalEditarProveedor;

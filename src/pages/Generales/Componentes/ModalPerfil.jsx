@@ -1,4 +1,6 @@
-import React, { useRef, useEffect, useCallback, useState } from "react";
+import ModalShell from "../../../components/ui/ModalShell.jsx";
+import Select from "../../../components/ui/Select.jsx";
+import React, { useEffect, useCallback, useState } from 'react';
 import { User, Mail, Shield, X, Edit2, Save } from "lucide-react";
 import "./ModalPerfil.css";
 
@@ -10,15 +12,11 @@ const ModalPerfil = React.memo(({
   cargandoPerfil = false,
   setCargandoPerfil
 }) => {
-  const refModal = useRef(null);
-  const refCloseButton = useRef(null);
-  const [isClosing, setIsClosing] = useState(false);
   const [modoEdicion, setModoEdicion] = useState(false);
   const [datosEditados, setDatosEditados] = useState({});
   const [errores, setErrores] = useState({});
   const [mensajeExito, setMensajeExito] = useState('');
 
-  const originalOverflow = useRef(null);
 
   const obtenerPrimerRol = (roles) => {
     return roles?.[0]?.nombre || roles?.[0] || roles || "Usuario";
@@ -115,114 +113,21 @@ const ModalPerfil = React.memo(({
       } else {
         setErrores({ general: resultado?.error || 'Error al actualizar perfil' });
       }
-    } catch (error) {
+    } catch {
       setErrores({ general: 'Error al actualizar perfil' });
     } finally {
       if (setCargandoPerfil) setCargandoPerfil(false);
     }
   };
 
-  const restaurarBodyStyles = useCallback(() => {
-    if (originalOverflow.current !== null) {
-      document.body.style.overflow = originalOverflow.current;
-    } else {
-      document.body.style.overflow = '';
-    }
-    document.body.style.position = '';
-    document.body.style.top = '';
-    document.body.style.width = '';
-    document.documentElement.style.overflow = '';
-    document.body.offsetHeight;
-  }, []);
-
   const manejarCierre = useCallback(() => {
-    if (cargandoPerfil) return;
-
-    setIsClosing(true);
-    restaurarBodyStyles();
-
-    setTimeout(() => {
-      onClose();
-      setIsClosing(false);
-      setModoEdicion(false);
-      setErrores({});
-      setMensajeExito('');
-    }, 100);
-  }, [onClose, cargandoPerfil, restaurarBodyStyles]);
-
-  useEffect(() => {
-    if (isOpen) {
-      originalOverflow.current = document.body.style.overflow || '';
-      document.body.style.overflow = 'hidden';
-
-      return () => {
-        restaurarBodyStyles();
-      };
-    }
-  }, [isOpen, restaurarBodyStyles]);
-
-  useEffect(() => {
-    const manejarTeclaEscape = (evento) => {
-      if (evento.key === 'Escape' && isOpen && !cargandoPerfil) {
-        manejarCierre();
-      }
-    };
-
-    const manejarTeclaTab = (evento) => {
-      if (!isOpen) return;
-
-      const elementosFocusables = refModal.current?.querySelectorAll(
-        'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"]):not([disabled])'
-      );
-
-      if (!elementosFocusables?.length) return;
-
-      const primerElemento = elementosFocusables[0];
-      const ultimoElemento = elementosFocusables[elementosFocusables.length - 1];
-
-      if (evento.key === 'Tab') {
-        if (evento.shiftKey) {
-          if (document.activeElement === primerElemento) {
-            evento.preventDefault();
-            ultimoElemento.focus();
-          }
-        } else {
-          if (document.activeElement === ultimoElemento) {
-            evento.preventDefault();
-            primerElemento.focus();
-          }
-        }
-      }
-    };
-
-    if (isOpen) {
-      document.addEventListener('keydown', manejarTeclaEscape);
-      document.addEventListener('keydown', manejarTeclaTab);
-
-      const timeoutFocus = setTimeout(() => {
-        if (refCloseButton.current) {
-          refCloseButton.current.focus();
-        }
-      }, 100);
-
-      return () => {
-        clearTimeout(timeoutFocus);
-        document.removeEventListener('keydown', manejarTeclaEscape);
-        document.removeEventListener('keydown', manejarTeclaTab);
-      };
-    }
-  }, [isOpen, manejarCierre, cargandoPerfil]);
-
-  useEffect(() => {
-    return () => {
-      restaurarBodyStyles();
-    };
-  }, [restaurarBodyStyles]);
+    if (!cargandoPerfil) onClose();
+  }, [onClose, cargandoPerfil]);
 
   if (!isOpen) return null;
 
   return (
-    <div
+    <ModalShell owner="generales-componentes-modalperfil"
       className="modal-perfil-overlay"
       onClick={manejarCierre}
       role="dialog"
@@ -231,14 +136,14 @@ const ModalPerfil = React.memo(({
       aria-describedby="modal-descripcion-perfil"
     >
       <div
-        ref={refModal}
+
         className="modal-perfil-content"
         onClick={(e) => e.stopPropagation()}
         role="document"
         tabIndex={-1}
       >
         <button
-          ref={refCloseButton}
+
           onClick={manejarCierre}
           className="modal-perfil-close-btn"
           aria-label="Cerrar modal"
@@ -392,7 +297,7 @@ const ModalPerfil = React.memo(({
                 <div className="modal-perfil-info-content">
                   <p className="modal-perfil-label">Género</p>
                   {modoEdicion ? (
-                    <select
+                    <Select
                       value={datosEditados.genero}
                       onChange={(e) => manejarCambio('genero', e.target.value)}
                       className="modal-perfil-input"
@@ -402,7 +307,7 @@ const ModalPerfil = React.memo(({
                       <option value="Femenino">Femenino</option>
                       <option value="Otro">Otro</option>
                       <option value="Prefiero no decir">Prefiero no decir</option>
-                    </select>
+                    </Select>
                   ) : (
                     <p className="modal-perfil-value">{usuario.genero}</p>
                   )}
@@ -476,7 +381,7 @@ const ModalPerfil = React.memo(({
           )}
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 });
 

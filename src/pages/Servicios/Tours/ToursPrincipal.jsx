@@ -1,10 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import { lazyDialog } from "../../../components/ui/lazyDialog.jsx";
+import { useState, useEffect } from 'react';
 import axios from 'axios';
-import PrincipalComponente from '../../Generales/Componentes/PrincipalComponente';
+
 import TablaTours from './Componentes/TablaTours';
-import ModalAgregarTours from './ModalesTours/ModalAgregarTours';
-import ModalEditarTours from './ModalesTours/ModalEditarTours';
-import ModalVerTours from './ModalesTours/ModalVerTours';
+const ModalAgregarTours = lazyDialog(() => import("./ModalesTours/ModalAgregarTours"));
+const ModalEditarTours = lazyDialog(() => import("./ModalesTours/ModalEditarTours"));
+const ModalVerTours = lazyDialog(() => import("./ModalesTours/ModalVerTours"));
 import { modalEliminarTour } from './ModalesTours/ModalEliminarTours';
 import './ToursPrincipal.css';
 import { API_CONFIG } from "../../../config/api";
@@ -231,7 +232,7 @@ const ToursPrincipal = () => {
 
     if (error) {
         return (
-            <PrincipalComponente>
+            <>
                 <div className="tours-error-container">
                     <div className="tours-error-box">
                         <h2 className="tours-error-title">
@@ -248,12 +249,12 @@ const ToursPrincipal = () => {
                         </button>
                     </div>
                 </div>
-            </PrincipalComponente>
+            </>
         );
     }
 
     return (
-        <PrincipalComponente>
+        <>
             <div className="tours-principal">
                 <TablaTours
                     tours={tours}
@@ -290,7 +291,7 @@ const ToursPrincipal = () => {
                     />
                 )}
             </div>
-        </PrincipalComponente>
+        </>
     );
 };
 

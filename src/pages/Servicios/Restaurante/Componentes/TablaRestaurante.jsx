@@ -1,4 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import { useMemo } from 'react';
+import Select from "../../../../components/ui/Select.jsx";
+import DataTable from "../../../../components/ui/DataTable.jsx";
+import { useState } from 'react';
 import { Search, Edit, Eye, ChevronLeft, ChevronRight, Trash2, UtensilsCrossed, ChefHat, Plus, DollarSign } from 'lucide-react';
 import './TablaRestaurante.css';
 
@@ -15,26 +18,13 @@ const TablaRestaurante = ({
   const [paginaActual, setPaginaActual] = useState(1);
   const [registrosPorPagina, setRegistrosPorPagina] = useState(10);
   const [terminoBusqueda, setTerminoBusqueda] = useState('');
-  const [puntosCarga, setPuntosCarga] = useState('');
+
   const [rolUsuario] = useState(localStorage.getItem("rol") || "");
   const [permisos] = useState(localStorage.getItem("permisos") || "");
 
-  useEffect(() => {
-    if (cargando) {
-      const interval = setInterval(() => {
-        setPuntosCarga(prev => {
-          if (prev === '...') return '';
-          return prev + '.';
-        });
-      }, 500);
 
-      return () => clearInterval(interval);
-    } else {
-      setPuntosCarga('');
-    }
-  }, [cargando]);
 
-  const restaurantesFiltrados = restaurantes.filter(restaurante => {
+  const restaurantesFiltrados = useMemo(() => restaurantes.filter(restaurante => {
     const busqueda = terminoBusqueda.toLowerCase();
     return (
       restaurante.nombre_servicio.toLowerCase().includes(busqueda) ||
@@ -43,13 +33,13 @@ const TablaRestaurante = ({
       restaurante.nombre_proveedor.toLowerCase().includes(busqueda) ||
       restaurante.categoria.toLowerCase().includes(busqueda)
     );
-  });
+  }), [restaurantes, terminoBusqueda]);
 
   const totalRegistros = restaurantesFiltrados.length;
   const totalPaginas = Math.ceil(totalRegistros / registrosPorPagina);
   const indiceInicio = (paginaActual - 1) * registrosPorPagina;
   const indiceFin = indiceInicio + registrosPorPagina;
-  const restaurantesPaginados = restaurantesFiltrados.slice(indiceInicio, indiceFin);
+  const restaurantesPaginados = useMemo(() => restaurantesFiltrados.slice(indiceInicio, indiceFin), [restaurantesFiltrados, indiceInicio, indiceFin]);
   const totalRestaurantes = restaurantes.length;
   const restaurantesActivos = restaurantes.filter(r => r.disponibilidad && r.estado === 'Activo').length;
 
@@ -135,7 +125,7 @@ const TablaRestaurante = ({
       <div className="resto-controles">
         <div className="resto-control-registros">
           <label htmlFor="resto-registros">Mostrar</label>
-          <select
+          <Select
             id="resto-registros"
             value={registrosPorPagina}
             onChange={manejarCambioRegistros}
@@ -145,7 +135,7 @@ const TablaRestaurante = ({
             <option value={10}>10</option>
             <option value={25}>25</option>
             <option value={50}>50</option>
-          </select>
+          </Select>
           <span>registros</span>
         </div>
 
@@ -180,7 +170,7 @@ const TablaRestaurante = ({
 
       {cargando ? (
         <div className="resto-contenedor-tabla">
-          <table className="resto-tabla">
+          <DataTable className="resto-tabla">
             <thead>
               <tr className="resto-fila-encabezado">
                 <th>CÓDIGO</th>
@@ -197,11 +187,11 @@ const TablaRestaurante = ({
             <tbody>
               <tr>
                 <td colSpan="9" className="resto-mensaje-cargando">
-                  Cargando la información de los restaurantes{puntosCarga}
+                  Cargando la información de los restaurantes{'…'}
                 </td>
               </tr>
             </tbody>
-          </table>
+          </DataTable>
         </div>
       ) : restaurantesPaginados.length === 0 ? (
         <div className="resto-estado-vacio">
@@ -218,7 +208,7 @@ const TablaRestaurante = ({
       ) : (
         <>
           <div className="resto-contenedor-tabla">
-            <table className="resto-tabla">
+            <DataTable className="resto-tabla">
               <thead>
                 <tr className="resto-fila-encabezado">
                   <th>CÓDIGO</th>
@@ -336,7 +326,7 @@ const TablaRestaurante = ({
                   );
                 })}
               </tbody>
-            </table>
+            </DataTable>
           </div>
 
           <div className="resto-pie-tabla">

@@ -1,3 +1,6 @@
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
+import Form from "../../../../components/ui/Form.jsx";
+import Select from "../../../../components/ui/Select.jsx";
 import ContactCustomFields from '../ContactCustomFields';
 import { mergeClientContactFields } from '../contactFields';
 import { useEffect, useState } from 'react';
@@ -100,7 +103,7 @@ export default function ModalCrearClienteLead({ onClose, onSaved }) {
   };
 
   return (
-    <div className="nuevo-cliente-overlay" onClick={onClose}>
+    <ModalShell owner="ventas-clientes-modales-modalcrearclientelead" className="nuevo-cliente-overlay" onClick={onClose}>
       <section className="nuevo-cliente-modal" role="dialog" aria-modal="true" aria-labelledby="nuevo-cliente-title" onClick={(event) => event.stopPropagation()}>
         <header className="nuevo-cliente-header">
           <div>
@@ -109,7 +112,7 @@ export default function ModalCrearClienteLead({ onClose, onSaved }) {
           </div>
           <button type="button" className="nuevo-cliente-close" onClick={onClose} aria-label="Cerrar"><X size={20} /></button>
         </header>
-        <form onSubmit={save}>
+        <Form onSubmit={save}>
           <div className="nuevo-cliente-content">
             <fieldset>
               <legend>Cliente</legend>
@@ -127,9 +130,9 @@ export default function ModalCrearClienteLead({ onClose, onSaved }) {
               <div className="nuevo-cliente-grid">
                 <label>Nombre del lead *<input value={lead.nombre} onChange={(e) => setLeadValue('nombre', e.target.value)} required maxLength={255} /></label>
                 <label>Precio<input type="number" min="0" step="0.01" value={lead.precio} onChange={(e) => setLeadValue('precio', e.target.value)} /></label>
-                <label>Embudo *<select value={lead.pipeline_id} onChange={(e) => { const pipelineId = Number(e.target.value); setLead((current) => ({ ...current, pipeline_id: pipelineId, etapa_id: stages.find((item) => item.pipelineId === pipelineId)?.id })); }}>{pipelines.map((pipeline) => <option key={pipeline.id} value={pipeline.id}>{pipeline.name}</option>)}</select></label>
-                <label>Etapa *<select value={lead.etapa_id || ''} onChange={(e) => setLeadValue('etapa_id', Number(e.target.value))} required>{pipelineStages.map((stage) => <option key={stage.id} value={stage.id}>{stage.name}</option>)}</select></label>
-                <label>Responsable (usuario) *<select value={lead.assigned_user_id} onChange={(e) => setLeadValue('assigned_user_id', e.target.value)} required><option value="">Selecciona un usuario</option>{users.map((user) => <option key={user.id} value={user.id}>{[user.nombre, user.apellido_paterno, user.apellido_materno].filter(Boolean).join(' ')}</option>)}</select></label>
+                <label>Embudo *<Select value={lead.pipeline_id} onChange={(e) => { const pipelineId = Number(e.target.value); setLead((current) => ({ ...current, pipeline_id: pipelineId, etapa_id: stages.find((item) => item.pipelineId === pipelineId)?.id })); }}>{pipelines.map((pipeline) => <option key={pipeline.id} value={pipeline.id}>{pipeline.name}</option>)}</Select></label>
+                <label>Etapa *<Select value={lead.etapa_id || ''} onChange={(e) => setLeadValue('etapa_id', Number(e.target.value))} required>{pipelineStages.map((stage) => <option key={stage.id} value={stage.id}>{stage.name}</option>)}</Select></label>
+                <label>Responsable (usuario) *<Select value={lead.assigned_user_id} onChange={(e) => setLeadValue('assigned_user_id', e.target.value)} required><option value="">Selecciona un usuario</option>{users.map((user) => <option key={user.id} value={user.id}>{[user.nombre, user.apellido_paterno, user.apellido_materno].filter(Boolean).join(' ')}</option>)}</Select></label>
                 <label>Etiquetas<input value={tags} onChange={(e) => setTags(e.target.value)} placeholder="Separadas por comas" /></label>
                 <label className="nuevo-cliente-wide">Descripción<textarea rows={3} value={lead.descripcion} onChange={(e) => setLeadValue('descripcion', e.target.value)} /></label>
               </div>
@@ -138,10 +141,10 @@ export default function ModalCrearClienteLead({ onClose, onSaved }) {
               <legend>Campos personalizados</legend>
               <p className="nuevo-cliente-help">Agrega solo los campos que tengan un valor para este lead.</p>
               <div className="nuevo-cliente-add-field">
-                <select value={fieldToAdd} onChange={(e) => setFieldToAdd(e.target.value)} aria-label="Campo personalizado">
+                <Select value={fieldToAdd} onChange={(e) => setFieldToAdd(e.target.value)} aria-label="Campo personalizado">
                   <option value="">Selecciona un campo</option>
                   {availableFields.map((field) => <option key={field.id} value={field.id}>{field.name}</option>)}
-                </select>
+                </Select>
                 <button type="button" disabled={!fieldToAdd} onClick={() => { setSelectedFields((current) => [...current, Number(fieldToAdd)]); setFieldToAdd(''); }}><Plus size={16} /> Añadir campo</button>
               </div>
               {selectedFields.map((fieldId) => {
@@ -150,8 +153,8 @@ export default function ModalCrearClienteLead({ onClose, onSaved }) {
                 const raw = values[fieldId] ?? (field.type === 'multiselect' ? [] : '');
                 return <div className="nuevo-cliente-custom" key={fieldId}>
                   <label>{field.name}
-                    {field.type === 'multiselect' ? <select multiple value={raw} onChange={(e) => setValues((current) => ({ ...current, [fieldId]: Array.from(e.target.selectedOptions, (option) => option.value) }))}>{field.enums.map((option) => <option key={option.id} value={option.id}>{option.value}</option>)}</select>
-                      : field.type === 'select' ? <select value={raw} onChange={(e) => setValues((current) => ({ ...current, [fieldId]: e.target.value }))}><option value="">Selecciona</option>{field.enums.map((option) => <option key={option.id} value={option.id}>{option.value}</option>)}</select>
+                    {field.type === 'multiselect' ? <Select multiple value={raw} onChange={(e) => setValues((current) => ({ ...current, [fieldId]: Array.from(e.target.selectedOptions, (option) => option.value) }))}>{field.enums.map((option) => <option key={option.id} value={option.id}>{option.value}</option>)}</Select>
+                      : field.type === 'select' ? <Select value={raw} onChange={(e) => setValues((current) => ({ ...current, [fieldId]: e.target.value }))}><option value="">Selecciona</option>{field.enums.map((option) => <option key={option.id} value={option.id}>{option.value}</option>)}</Select>
                         : <input type={field.type === 'numeric' ? 'number' : field.type === 'date' ? 'date' : field.type === 'date_time' ? 'datetime-local' : field.type === 'url' ? 'url' : 'text'} value={raw} onChange={(e) => setValues((current) => ({ ...current, [fieldId]: e.target.value }))} />}
                   </label>
                   <button type="button" onClick={() => setSelectedFields((current) => current.filter((id) => id !== fieldId))} aria-label={`Quitar ${field.name}`}><Trash2 size={16} /></button>
@@ -165,8 +168,8 @@ export default function ModalCrearClienteLead({ onClose, onSaved }) {
             <button type="button" onClick={onClose}>Cancelar</button>
             <button type="submit" disabled={saving}>{saving ? 'Guardando...' : 'Guardar cliente y lead'}</button>
           </footer>
-        </form>
+        </Form>
       </section>
-    </div>
+    </ModalShell>
   );
 }

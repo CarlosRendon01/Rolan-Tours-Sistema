@@ -1,4 +1,7 @@
-import React, { useState, useEffect, useCallback } from "react";
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
+import Form from "../../../../components/ui/Form.jsx";
+import Select from "../../../../components/ui/Select.jsx";
+import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import Swal from "sweetalert2";
@@ -351,26 +354,26 @@ const ModalCrearCotizacion = ({ estaAbierto, cliente, alCerrar }) => {
   if (!estaAbierto) return null;
 
   return (
-    <div className="modal-overlay" onClick={alCerrar}>
+    <ModalShell owner="ventas-clientes-modales-modalcrearcotizacion" className="modal-overlay" onClick={alCerrar}>
       <div className="modal-contenido" onClick={(e) => e.stopPropagation()}>
         <div className="header-formulario">
           <h2>Crear Cotización — {cliente?.nombre}</h2>
         </div>
 
-        <form className="formulario-cotizacion" onSubmit={handleSubmit}>
+        <Form className="formulario-cotizacion" onSubmit={handleSubmit}>
           <div className="paso-contenido">
 
             {/* ── Lead asociado ── */}
             {cliente?.leads?.length > 0 && (
               <label>Lead asociado (opcional)
-                <select name="lead_id" value={formData.lead_id} onChange={handleLeadChange}>
+                <Select name="lead_id" value={formData.lead_id} onChange={handleLeadChange}>
                   <option value="">Sin lead asociado</option>
                   {cliente.leads.map((lead) => (
                     <option key={lead.id} value={lead.id}>
                       {lead.nombre} — Pipeline: {lead.pipeline_nombre || 'Sin dato'} — {lead.estado_lead}
                     </option>
                   ))}
-                </select>
+                </Select>
               </label>
             )}
 
@@ -490,12 +493,12 @@ const ModalCrearCotizacion = ({ estaAbierto, cliente, alCerrar }) => {
                         </label>
                       </div>
                       <label>Tipo de camino
-                        <select value={stop.tipo_camino} onChange={(e) => handleStopChange(index, "tipo_camino", e.target.value)}>
+                        <Select value={stop.tipo_camino} onChange={(e) => handleStopChange(index, "tipo_camino", e.target.value)}>
                           <option value="pavimento">Pavimento (Pista)</option>
                           <option value="revestido">Revestido</option>
                           <option value="ciudad">Ciudad</option>
                           <option value="terraceria">Terracería</option>
-                        </select>
+                        </Select>
                       </label>
                     </div>
                   ))}
@@ -555,20 +558,20 @@ const ModalCrearCotizacion = ({ estaAbierto, cliente, alCerrar }) => {
             {/* ── Tipo camino y tipo cliente ── */}
             <div className="fila">
               <label>Tipo de camino <span className="required">*</span>
-                <select name="tipo_camino" value={formData.tipo_camino} onChange={handleChange}>
+                <Select name="tipo_camino" value={formData.tipo_camino} onChange={handleChange}>
                   <option value="pavimento">Pavimento (Pista)</option>
                   <option value="revestido">Revestido</option>
                   <option value="ciudad">Ciudad</option>
                   <option value="terraceria">Terracería</option>
-                </select>
+                </Select>
               </label>
               <label>Tipo de cliente <span className="required">*</span>
-                <select name="tipo_cliente" value={formData.tipo_cliente} onChange={handleChange}>
+                <Select name="tipo_cliente" value={formData.tipo_cliente} onChange={handleChange}>
                   <option value="tipo_1">Tipo 1 — Sin descuento</option>
                   <option value="tipo_2">Tipo 2 — 10% descuento</option>
                   <option value="tipo_3">Tipo 3 — 20% descuento</option>
                   <option value="tipo_4">Tipo 4 — 30% descuento</option>
-                </select>
+                </Select>
               </label>
             </div>
 
@@ -611,12 +614,12 @@ const ModalCrearCotizacion = ({ estaAbierto, cliente, alCerrar }) => {
               {["transporte", "restaurante", "tour", "hospedaje"].map((tipo) => (
                 <label key={tipo}>
                   {tipo.charAt(0).toUpperCase() + tipo.slice(1)}:
-                  <select name={tipo} value={formData[tipo]} onChange={handleServicioChange}>
+                  <Select name={tipo} value={formData[tipo]} onChange={handleServicioChange}>
                     <option value="">Seleccionar...</option>
                     {opcionesExtras[tipo].map((s) => (
                       <option key={s.id} value={s.id}>{s.nombre} - ${s.precio} - ({s.proveedor})</option>
                     ))}
-                  </select>
+                  </Select>
                 </label>
               ))}
             </div>
@@ -663,9 +666,9 @@ const ModalCrearCotizacion = ({ estaAbierto, cliente, alCerrar }) => {
               )}
             </div>
           </div>
-        </form>
+        </Form>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 

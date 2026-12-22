@@ -1,8 +1,9 @@
-import { useEffect, useId, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
+import { useEffect, useId, useState } from 'react';
+import ModalShell from './ui/ModalShell';
 import { AlertCircle, ChevronDown, Download, FileText, LoaderCircle, RefreshCw, X } from 'lucide-react';
 import { descargarWordDocumento, obtenerDocumentoWord } from '../utils/wordDocuments';
 import './ModalDocumentoWord.css';
+import Select from './ui/Select';
 
 export default function ModalDocumentoWord({ recurso, documento, alCerrar }) {
   const esContrato = recurso === 'contratos';
@@ -13,33 +14,9 @@ export default function ModalDocumentoWord({ recurso, documento, alCerrar }) {
   const [error, setError] = useState('');
   const [errorDescarga, setErrorDescarga] = useState('');
   const [intento, setIntento] = useState(0);
-  const modalRef = useRef(null);
-  const cerrarRef = useRef(null);
   const tituloId = useId();
   const selectorId = useId();
   const id = documento.id;
-
-  useEffect(() => {
-    const focusAnterior = document.activeElement;
-    const overflowAnterior = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    cerrarRef.current?.focus();
-    const onKeyDown = (event) => {
-      if (event.key === 'Escape') alCerrar();
-      if (event.key !== 'Tab') return;
-      const elementos = [...modalRef.current.querySelectorAll('button:not(:disabled), select:not(:disabled), iframe')];
-      const primero = elementos[0];
-      const ultimo = elementos.at(-1);
-      if (event.shiftKey && document.activeElement === primero) { event.preventDefault(); ultimo?.focus(); }
-      else if (!event.shiftKey && document.activeElement === ultimo) { event.preventDefault(); primero?.focus(); }
-    };
-    document.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.body.style.overflow = overflowAnterior;
-      document.removeEventListener('keydown', onKeyDown);
-      focusAnterior?.focus();
-    };
-  }, [alCerrar]);
 
   useEffect(() => {
     if (esContrato && !plantilla) return;
@@ -72,9 +49,9 @@ export default function ModalDocumentoWord({ recurso, documento, alCerrar }) {
     finally { setDescargando(false); }
   };
 
-  return createPortal(
-    <div className="documento-word-overlay" onClick={alCerrar}>
-      <section className="documento-word-modal" ref={modalRef} role="dialog" aria-modal="true" aria-labelledby={tituloId} onClick={(event) => event.stopPropagation()}>
+  return (
+    <ModalShell owner="documento-word" dialogWidth={1200} className="documento-word-overlay" onClick={alCerrar}>
+      <section className="documento-word-modal" role="dialog" aria-modal="true" aria-labelledby={tituloId} onClick={(event) => event.stopPropagation()}>
         <header className="documento-word-header">
           <div>
             <h2 id={tituloId}><FileText size={23} aria-hidden="true" /> Previsualización de {esContrato ? 'contrato' : 'confirmación de servicios'}</h2>
@@ -84,17 +61,17 @@ export default function ModalDocumentoWord({ recurso, documento, alCerrar }) {
             <button type="button" className="documento-word-descargar" disabled={(esContrato && !plantilla) || descargando} onClick={descargar}>
               {descargando ? <LoaderCircle className="documento-word-spinner" size={18} /> : <Download size={18} />} {descargando ? 'Descargando…' : 'Descargar Word'}
             </button>
-            <button type="button" className="documento-word-cerrar" ref={cerrarRef} onClick={alCerrar} aria-label="Cerrar previsualización"><X size={22} /></button>
+            <button type="button" className="documento-word-cerrar" onClick={alCerrar} aria-label="Cerrar previsualización"><X size={22} /></button>
           </div>
         </header>
         {esContrato && <div className="documento-word-toolbar">
           <label htmlFor={selectorId}>Tipo de contrato</label>
           <div className="documento-word-select-wrap">
-            <select id={selectorId} className="documento-word-select" value={plantilla} disabled={descargando} onChange={(event) => { setPdfUrl(''); setError(''); setErrorDescarga(''); setPlantilla(event.target.value); }}>
+            <Select id={selectorId} className="documento-word-select" value={plantilla} disabled={descargando} onChange={(event) => { setPdfUrl(''); setError(''); setErrorDescarga(''); setPlantilla(event.target.value); }}>
               <option value="" disabled>Selecciona el tipo de contrato</option>
               <option value="transporte">Servicio de transporte</option>
               <option value="paquetes">Paquete turístico con confirmación de servicios</option>
-            </select>
+            </Select>
             <ChevronDown size={18} aria-hidden="true" />
           </div>
         </div>}
@@ -106,6 +83,6 @@ export default function ModalDocumentoWord({ recurso, documento, alCerrar }) {
                 : pdfUrl ? <iframe key={pdfUrl} src={pdfUrl} title="Previsualización del documento Word" className="documento-word-iframe" /> : null}
         </div>
       </section>
-    </div>, document.body,
+    </ModalShell>
   );
 }

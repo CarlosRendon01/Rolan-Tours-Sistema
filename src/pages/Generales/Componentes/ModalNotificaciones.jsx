@@ -1,4 +1,5 @@
-import React, { useState, useRef, useEffect, useCallback, useMemo } from "react";
+import ModalShell from "../../../components/ui/ModalShell.jsx";
+import { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import {
   Bell,
   X,
@@ -124,7 +125,7 @@ const ModalNotificaciones = ({
 
     if (isOpen) {
       document.addEventListener('keydown', handleEscape);
-      document.body.style.overflow = 'hidden';
+
 
       setTimeout(() => {
         if (modalRef.current) {
@@ -135,7 +136,7 @@ const ModalNotificaciones = ({
 
     return () => {
       document.removeEventListener('keydown', handleEscape);
-      document.body.style.overflow = 'unset';
+
     };
   }, [isOpen, onClose]);
 
@@ -155,7 +156,7 @@ const ModalNotificaciones = ({
   if (!isOpen) return null;
 
   return (
-    <div
+    <ModalShell owner="generales-componentes-modalnotificaciones"
       className="modal-notificaciones-overlay"
       onClick={onClose}
       role="dialog"
@@ -371,7 +372,7 @@ const ModalNotificaciones = ({
           </div>
         )}
       </div>
-    </div>
+    </ModalShell>
   );
 };
 

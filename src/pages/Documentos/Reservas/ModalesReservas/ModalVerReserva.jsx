@@ -1,3 +1,4 @@
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
 import { mostrarAviso } from '../../../../utils/dialogos.js';
 import { useState } from "react";
 import {
@@ -390,7 +391,7 @@ const ModalVerReserva = ({ reserva, onCerrar, estaAbierto }) => {
   );
 
   return (
-    <div className="meg-overlay" onClick={onCerrar}>
+    <ModalShell owner="documentos-reservas-modalesreservas-modalverreserva" className="meg-overlay" onClick={onCerrar}>
       <div
         className="meg-contenido modal-xl"
         onClick={(e) => e.stopPropagation()}
@@ -441,7 +442,7 @@ const ModalVerReserva = ({ reserva, onCerrar, estaAbierto }) => {
           </div>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 export default ModalVerReserva;

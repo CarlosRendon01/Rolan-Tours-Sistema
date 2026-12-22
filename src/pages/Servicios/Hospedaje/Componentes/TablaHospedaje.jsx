@@ -1,4 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import { useMemo } from 'react';
+import Select from "../../../../components/ui/Select.jsx";
+import DataTable from "../../../../components/ui/DataTable.jsx";
+import { useState } from 'react';
 import { Search, Edit, Eye, ChevronLeft, ChevronRight, Trash2, Home, Hotel, Plus, Users } from 'lucide-react';
 import './TablaHospedaje.css';
 
@@ -14,25 +17,12 @@ const TablaHospedaje = ({
   const [paginaActual, setPaginaActual] = useState(1);
   const [registrosPorPagina, setRegistrosPorPagina] = useState(10);
   const [terminoBusqueda, setTerminoBusqueda] = useState('');
-  const [puntosCarga, setPuntosCarga] = useState('');
+
 
   // Efecto para animar los puntos de carga
-  useEffect(() => {
-    if (cargando) {
-      const interval = setInterval(() => {
-        setPuntosCarga(prev => {
-          if (prev === '...') return '';
-          return prev + '.';
-        });
-      }, 500);
 
-      return () => clearInterval(interval);
-    } else {
-      setPuntosCarga('');
-    }
-  }, [cargando]);
 
-  const hospedajesFiltrados = hospedajes.filter(hospedaje => {
+  const hospedajesFiltrados = useMemo(() => hospedajes.filter(hospedaje => {
     const busqueda = terminoBusqueda.toLowerCase();
     return (
       hospedaje.nombre_servicio.toLowerCase().includes(busqueda) ||
@@ -40,13 +30,13 @@ const TablaHospedaje = ({
       hospedaje.tipo_hospedaje.toLowerCase().includes(busqueda) ||
       hospedaje.nombre_proveedor.toLowerCase().includes(busqueda)
     );
-  });
+  }), [hospedajes, terminoBusqueda]);
 
   const totalRegistros = hospedajesFiltrados.length;
   const totalPaginas = Math.ceil(totalRegistros / registrosPorPagina);
   const indiceInicio = (paginaActual - 1) * registrosPorPagina;
   const indiceFin = indiceInicio + registrosPorPagina;
-  const hospedajesPaginados = hospedajesFiltrados.slice(indiceInicio, indiceFin);
+  const hospedajesPaginados = useMemo(() => hospedajesFiltrados.slice(indiceInicio, indiceFin), [hospedajesFiltrados, indiceInicio, indiceFin]);
 
   const totalHospedajes = hospedajes.length;
   const hospedajesActivos = hospedajes.filter(h => h.estado === 'Activo').length;
@@ -165,7 +155,7 @@ const TablaHospedaje = ({
       <div className="hospedaje-controles">
         <div className="hospedaje-control-registros">
           <label htmlFor="registros">Mostrar</label>
-          <select
+          <Select
             id="registros"
             value={registrosPorPagina}
             onChange={manejarCambioRegistros}
@@ -175,7 +165,7 @@ const TablaHospedaje = ({
             <option value={10}>10</option>
             <option value={25}>25</option>
             <option value={50}>50</option>
-          </select>
+          </Select>
           <span>registros</span>
         </div>
 
@@ -211,7 +201,7 @@ const TablaHospedaje = ({
       {/* Tabla con estado de carga */}
       {cargando ? (
         <div className="hospedaje-contenedor-tabla">
-          <table className="hospedaje-tabla">
+          <DataTable className="hospedaje-tabla">
             <thead>
               <tr className="hospedaje-fila-encabezado">
                 <th>CÓDIGO</th>
@@ -228,11 +218,11 @@ const TablaHospedaje = ({
             <tbody>
               <tr>
                 <td colSpan="9" className="hospedaje-mensaje-cargando">
-                  Cargando la información de los hospedajes{puntosCarga}
+                  Cargando la información de los hospedajes{'…'}
                 </td>
               </tr>
             </tbody>
-          </table>
+          </DataTable>
         </div>
       ) : hospedajesPaginados.length === 0 ? (
         <div className="hospedaje-estado-vacio">
@@ -249,7 +239,7 @@ const TablaHospedaje = ({
       ) : (
         <>
           <div className="hospedaje-contenedor-tabla">
-            <table className="hospedaje-tabla">
+            <DataTable className="hospedaje-tabla">
               <thead>
                 <tr className="hospedaje-fila-encabezado">
                   <th>CÓDIGO</th>
@@ -366,7 +356,7 @@ const TablaHospedaje = ({
                   );
                 })}
               </tbody>
-            </table>
+            </DataTable>
           </div>
 
           <div className="hospedaje-pie-tabla">

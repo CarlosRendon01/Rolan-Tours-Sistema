@@ -1,5 +1,6 @@
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
 import { mostrarAviso } from '../../../../utils/dialogos.js';
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { RotateCcw, X, CheckCircle } from 'lucide-react';
 import './ModalRestaurarCliente.css';
 
@@ -85,7 +86,7 @@ const ModalRegenerarCliente = ({ cliente, alConfirmar, alCancelar }) => {
   if (!cliente) return null;
 
   return (
-    <div className="modal-regenerar-overlay" onClick={manejarCancelar}>
+    <ModalShell owner="ventas-clientes-modales-modalrestaurarcliente" className="modal-regenerar-overlay" onClick={manejarCancelar}>
       <div className="modal-regenerar-contenedor" onClick={(e) => e.stopPropagation()}>
         <div className="modal-regenerar-header">
           <div className="modal-regenerar-icono-header">
@@ -140,7 +141,7 @@ const ModalRegenerarCliente = ({ cliente, alConfirmar, alCancelar }) => {
           </button>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 

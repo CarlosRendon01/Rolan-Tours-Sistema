@@ -1,4 +1,5 @@
-import React from "react";
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
+
 import { X, Download } from "lucide-react";
 import "./ModalVisualizarPDF.css";
 
@@ -12,7 +13,7 @@ const ModalVisualizarPDF = ({
   if (!estaAbierto) return null;
 
   return (
-    <div className="modal-visualizar-pdf-overlay" onClick={alCerrar}>
+    <ModalShell owner="documentos-ordenservicio-modales-modalvisualizarpdf" className="modal-visualizar-pdf-overlay" onClick={alCerrar}>
       <div
         className="modal-visualizar-pdf-contenedor"
         onClick={(e) => e.stopPropagation()}
@@ -60,7 +61,7 @@ const ModalVisualizarPDF = ({
           )}
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 

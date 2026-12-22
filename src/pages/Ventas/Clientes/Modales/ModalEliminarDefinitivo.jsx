@@ -1,5 +1,6 @@
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
 import { mostrarAviso } from '../../../../utils/dialogos.js';
-import React, { useCallback, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { AlertTriangle, X, Trash2 } from 'lucide-react';
 import './ModalEliminarDefinitivo.css';
 
@@ -43,7 +44,7 @@ const ModalEliminarDefinitivo = ({ cliente, alConfirmar, alCancelar }) => {
 
   const mostrarNotificacionError = () => async () => {
     if (typeof window !== 'undefined' && window.Swal) {
-      awaitwindow.Swal.fire({
+      await window.Swal.fire({
         title: 'Error',
         text: 'Hubo un problema al eliminar el cliente permanentemente. Por favor, intenta nuevamente.',
         icon: 'error',
@@ -91,7 +92,7 @@ const ModalEliminarDefinitivo = ({ cliente, alConfirmar, alCancelar }) => {
   if (!cliente) return null;
 
   return (
-    <div className="modal-eliminar-overlay" onClick={manejarCancelar}>
+    <ModalShell owner="ventas-clientes-modales-modaleliminardefinitivo" className="modal-eliminar-overlay" onClick={manejarCancelar}>
       <div className="modal-eliminar-contenedor" onClick={(e) => e.stopPropagation()}>
         <div className="modal-eliminar-header">
           <div className="modal-eliminar-icono-header">
@@ -179,7 +180,7 @@ const ModalEliminarDefinitivo = ({ cliente, alConfirmar, alCancelar }) => {
           </button>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 

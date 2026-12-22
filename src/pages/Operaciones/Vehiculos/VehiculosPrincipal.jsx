@@ -1,10 +1,11 @@
+import { lazyDialog } from "../../../components/ui/lazyDialog.jsx";
 import { useState, useEffect } from 'react';
 import axios from 'axios';
-import PrincipalComponente from "../../Generales/Componentes/PrincipalComponente";
+
 import TablaVehiculos from './Componentes/TablaVehiculos';
-import ModalVehiculo from './ModalesVehiculos/ModalVehiculo';
-import ModalEditarVehiculo from './ModalesVehiculos/ModalEditarVehiculo';
-import ModalVerVehiculo from './ModalesVehiculos/ModalVerVehiculo';
+const ModalVehiculo = lazyDialog(() => import("./ModalesVehiculos/ModalVehiculo"));
+const ModalEditarVehiculo = lazyDialog(() => import("./ModalesVehiculos/ModalEditarVehiculo"));
+const ModalVerVehiculo = lazyDialog(() => import("./ModalesVehiculos/ModalVerVehiculo"));
 import { modalEliminarVehiculo } from './ModalesVehiculos/ModalEliminarVehiculo';
 import './VehiculosPrincipal.css';
 import { API_CONFIG } from "../../../config/api";
@@ -260,7 +261,7 @@ const VehiculosPrincipal = () => {
 
   if (error) {
     return (
-      <PrincipalComponente>
+      <>
         <div className="vehiculos-error-container">
           <div className="vehiculos-error-box">
             <h2 className="vehiculos-error-title">
@@ -277,12 +278,12 @@ const VehiculosPrincipal = () => {
             </button>
           </div>
         </div>
-      </PrincipalComponente>
+      </>
     );
   }
 
   return (
-    <PrincipalComponente>
+    <>
       <div className="vehiculos-principal">
         <TablaVehiculos
           vehiculos={vehiculos}
@@ -323,7 +324,7 @@ const VehiculosPrincipal = () => {
           />
         )}
       </div>
-    </PrincipalComponente>
+    </>
   );
 };
 

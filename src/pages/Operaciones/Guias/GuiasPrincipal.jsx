@@ -1,11 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import { lazyDialog } from "../../../components/ui/lazyDialog.jsx";
+import { useState, useEffect } from 'react';
 import axios from 'axios';
 import TablaGuias from './Componentes/TablaGuias';
-import PrincipalComponente from '../../Generales/Componentes/PrincipalComponente';
+
 import './GuiasPrincipal.css';
-import ModalAgregarGuia from './ModalesGuias/ModalAgregarGuia';
-import ModalVerGuia from './ModalesGuias/ModalVerGuia';
-import ModalEditarGuia from './ModalesGuias/ModalEditarGuia';
+const ModalAgregarGuia = lazyDialog(() => import("./ModalesGuias/ModalAgregarGuia"));
+const ModalVerGuia = lazyDialog(() => import("./ModalesGuias/ModalVerGuia"));
+const ModalEditarGuia = lazyDialog(() => import("./ModalesGuias/ModalEditarGuia"));
 import { modalEliminarGuia } from './ModalesGuias/ModalEliminarGuia';
 import { API_CONFIG } from "../../../config/api";
 
@@ -267,7 +268,7 @@ const GuiasPrincipal = () => {
 
     if (error) {
         return (
-            <PrincipalComponente>
+            <>
                 <div className="guias-error-container">
                     <div className="guias-error-box">
                         <h2 className="guias-error-title">
@@ -284,12 +285,12 @@ const GuiasPrincipal = () => {
                         </button>
                     </div>
                 </div>
-            </PrincipalComponente>
+            </>
         );
     }
 
     return (
-        <PrincipalComponente>
+        <>
             <div className="guias-principal">
                 <TablaGuias
                     guias={guias}
@@ -324,7 +325,7 @@ const GuiasPrincipal = () => {
                     />
                 )}
             </div>
-        </PrincipalComponente>
+        </>
     );
 };
 

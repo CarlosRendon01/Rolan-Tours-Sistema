@@ -1,4 +1,4 @@
-import React from 'react';
+
 import './SeccionMarca.css';
 
 const SeccionMarca = () => {
@@ -19,7 +19,6 @@ const SeccionMarca = () => {
           <img
             src="/assets/IconoRolanTours.png"
             alt="Rolan Tours Logo"
-            style={{ width: '250px', height: 'auto' }}
           />
         </div>
 

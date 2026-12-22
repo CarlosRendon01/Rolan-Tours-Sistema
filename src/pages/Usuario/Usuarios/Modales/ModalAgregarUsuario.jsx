@@ -1,3 +1,5 @@
+import Select from "../../../../components/ui/Select.jsx";
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
 import { useState, useCallback } from "react";
 import {
   X,
@@ -176,13 +178,13 @@ const ModalAgregarUsuario = ({ onGuardar, onCerrar, roles = [] }) => {
 
         <div className="modal-agregar-usuario-form-group modal-agregar-usuario-form-group-full">
           <label>Género</label>
-          <select name="genero" value={formData.genero} onChange={handleChange}>
+          <Select name="genero" value={formData.genero} onChange={handleChange}>
             <option value="">Seleccionar...</option>
             <option value="Masculino">Masculino</option>
             <option value="Femenino">Femenino</option>
             <option value="Otro">Otro</option>
             <option value="Prefiero no decir">Prefiero no decir</option>
-          </select>
+          </Select>
         </div>
 
         <div className="modal-agregar-usuario-form-group modal-agregar-usuario-form-group-full">
@@ -281,7 +283,7 @@ const ModalAgregarUsuario = ({ onGuardar, onCerrar, roles = [] }) => {
   );
 
   return (
-    <div className="modal-agregar-usuario-overlay" onClick={onCerrar}>
+    <ModalShell owner="usuario-usuarios-modales-modalagregarusuario" className="modal-agregar-usuario-overlay" onClick={onCerrar}>
       <div
         className="modal-agregar-usuario-contenido"
         onClick={(e) => e.stopPropagation()}
@@ -340,7 +342,7 @@ const ModalAgregarUsuario = ({ onGuardar, onCerrar, roles = [] }) => {
           </div>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 export default ModalAgregarUsuario;

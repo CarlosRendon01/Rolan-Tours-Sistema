@@ -1,11 +1,12 @@
+import { lazyDialog } from "../../../components/ui/lazyDialog.jsx";
 import React, { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import axios from "axios";
 import {
   Bell, ChevronDown, User, LogOut, Menu, X
 } from "lucide-react";
 import { useResponsive } from "../../../utils/useResponsive";
-import ModalNotificaciones from "./ModalNotificaciones";
-import ModalPerfil from "./ModalPerfil";
+const ModalNotificaciones = lazyDialog(() => import("./ModalNotificaciones"));
+const ModalPerfil = lazyDialog(() => import("./ModalPerfil"));
 import notificacionesService from "../../../services/notificacionesService";
 import "./Navbar.css";
 import {API_CONFIG} from "../../../config/api";
@@ -78,7 +79,10 @@ const Navbar = React.memo(({ sidebarAbierto, setSidebarAbierto, responsive }) =>
   }, [notificaciones]);
 
   // ⬇️ FUNCIÓN PARA CARGAR NOTIFICACIONES DESDE EL BACKEND
+  const solicitudNotificaciones = useRef(false);
   const cargarNotificaciones = useCallback(async () => {
+    if (solicitudNotificaciones.current || document.hidden) return;
+    solicitudNotificaciones.current = true;
     try {
       setCargandoNotificaciones(true);
       const data = await notificacionesService.obtenerNotificaciones();
@@ -87,6 +91,7 @@ const Navbar = React.memo(({ sidebarAbierto, setSidebarAbierto, responsive }) =>
       console.error('Error al cargar notificaciones:', error);
     } finally {
       setCargandoNotificaciones(false);
+      solicitudNotificaciones.current = false;
     }
   }, []);
 
@@ -96,7 +101,9 @@ const Navbar = React.memo(({ sidebarAbierto, setSidebarAbierto, responsive }) =>
 
     // Auto-refresh cada 30 segundos
     const intervalo = setInterval(cargarNotificaciones, 30000);
-    return () => clearInterval(intervalo);
+    const alMostrar = () => { if (!document.hidden) cargarNotificaciones(); };
+    document.addEventListener('visibilitychange', alMostrar);
+    return () => { clearInterval(intervalo); document.removeEventListener('visibilitychange', alMostrar); };
   }, [cargarNotificaciones]);
 
   const alternarSidebar = useCallback(() => {
@@ -119,6 +126,7 @@ const Navbar = React.memo(({ sidebarAbierto, setSidebarAbierto, responsive }) =>
       localStorage.removeItem('token');
       localStorage.removeItem('user');
       localStorage.removeItem('rol');
+      localStorage.removeItem('permisos');
       delete axios.defaults.headers.common['Authorization'];
       window.location.href = '/';
     }

@@ -1,3 +1,6 @@
+import Select from "../../../../components/ui/Select.jsx";
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
+import Form from "../../../../components/ui/Form.jsx";
 import { useState, useEffect, useCallback } from 'react';
 import { X, Save, Truck, Package, DollarSign, MapPin, FileText } from 'lucide-react';
 import Swal from 'sweetalert2';
@@ -241,7 +244,7 @@ const ModalEditarTransporte = ({ transporte, onGuardar, onCerrar, proveedores = 
       </div>
       <div className="modal-transporte-form-group">
         <label>Tipo de Transporte *</label>
-        <select
+        <Select
           name="tipo_transporte"
           value={formData.tipo_transporte}
           onChange={handleChange}
@@ -253,7 +256,7 @@ const ModalEditarTransporte = ({ transporte, onGuardar, onCerrar, proveedores = 
               {tipo}
             </option>
           ))}
-        </select>
+        </Select>
         <MensajeError nombreCampo="tipo_transporte" />
       </div>
       <div className="modal-transporte-form-group">
@@ -294,7 +297,7 @@ const ModalEditarTransporte = ({ transporte, onGuardar, onCerrar, proveedores = 
     <div className="modal-transporte-form-grid">
       <div className="modal-transporte-form-group">
         <label>Tipo de Paquete *</label>
-        <select
+        <Select
           name="tipo_paquete"
           value={formData.tipo_paquete}
           onChange={handleChange}
@@ -306,7 +309,7 @@ const ModalEditarTransporte = ({ transporte, onGuardar, onCerrar, proveedores = 
               {tipo}
             </option>
           ))}
-        </select>
+        </Select>
         <MensajeError nombreCampo="tipo_paquete" />
       </div>
       <div className="modal-transporte-form-group">
@@ -327,13 +330,13 @@ const ModalEditarTransporte = ({ transporte, onGuardar, onCerrar, proveedores = 
       </div>
       <div className="modal-transporte-form-group">
         <label>Moneda *</label>
-        <select name="moneda" value={formData.moneda} onChange={handleChange}>
+        <Select name="moneda" value={formData.moneda} onChange={handleChange}>
           {monedas.map((m) => (
             <option key={m} value={m}>
               {m}
             </option>
           ))}
-        </select>
+        </Select>
       </div>
       <div className="modal-transporte-form-group modal-transporte-form-group-full">
         <label>Incluye</label>
@@ -350,14 +353,14 @@ const ModalEditarTransporte = ({ transporte, onGuardar, onCerrar, proveedores = 
     <div className="modal-transporte-form-grid">
       <div className="modal-transporte-form-group">
         <label>Proveedor</label>
-        <select name="empresa_proveedora_id" value={formData.empresa_proveedora_id} onChange={handleChange}>
+        <Select name="empresa_proveedora_id" value={formData.empresa_proveedora_id} onChange={handleChange}>
           <option value="">Seleccionar proveedor...</option>
           {proveedores.map((p) => (
             <option key={p.id} value={p.id}>
               {p.nombre_razon_social || p.nombre}
             </option>
           ))}
-        </select>
+        </Select>
       </div>
 
       <div className="modal-transporte-form-group">
@@ -385,13 +388,13 @@ const ModalEditarTransporte = ({ transporte, onGuardar, onCerrar, proveedores = 
 
       <div className="modal-transporte-form-group">
         <label>Estado</label>
-        <select name="estado" value={formData.estado} onChange={handleChange}>
+        <Select name="estado" value={formData.estado} onChange={handleChange}>
           {estados.map((e) => (
             <option key={e} value={e}>
               {e}
             </option>
           ))}
-        </select>
+        </Select>
       </div>
 
       <div className="modal-transporte-form-group">
@@ -422,7 +425,7 @@ const ModalEditarTransporte = ({ transporte, onGuardar, onCerrar, proveedores = 
   );
 
   return (
-    <div className="modal-transporte-overlay" onClick={onCerrar}>
+    <ModalShell owner="servicios-transporte-modalestransporte-modaleditartransporte" className="modal-transporte-overlay" onClick={onCerrar}>
       <div className="modal-transporte-contenido modal-transporte-xl" onClick={(e) => e.stopPropagation()}>
         <div className="modal-transporte-header">
           <h2>Editar Servicio de Transporte</h2>
@@ -458,12 +461,12 @@ const ModalEditarTransporte = ({ transporte, onGuardar, onCerrar, proveedores = 
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="modal-transporte-form">
+        <Form onSubmit={handleSubmit} className="modal-transporte-form">
           {seccionActiva === 'generales' && renderSeccionGenerales()}
           {seccionActiva === 'paquete' && renderSeccionPaquete()}
           {seccionActiva === 'ubicacion' && renderSeccionUbicacion()}
           {seccionActiva === 'documentos' && renderSeccionDocumentos()}
-        </form>
+        </Form>
 
         <div className="modal-transporte-footer">
           <div className="modal-transporte-botones-izquierda">
@@ -484,7 +487,7 @@ const ModalEditarTransporte = ({ transporte, onGuardar, onCerrar, proveedores = 
           </div>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 export default ModalEditarTransporte;

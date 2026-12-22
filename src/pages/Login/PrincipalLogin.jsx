@@ -1,4 +1,4 @@
-import React from 'react';
+
 import SeccionMarca from './SeccionMarca';
 import FormularioLoginCard from './FormularioLoginCard';
 import './PrincipalLogin.css';

@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+import ModalShell from "../../../components/ui/ModalShell.jsx";
+import Select from "../../../components/ui/Select.jsx";
+import { useState } from 'react';
 import { X, Save, Wrench, Calendar, DollarSign, FileText, Plus } from 'lucide-react';
 import Swal from 'sweetalert2';
 import './ModalRegistrarMantenimiento.css';
@@ -196,7 +198,7 @@ const ModalRegistrarMantenimiento = ({ vehiculo, mantenimiento, onGuardar, onCer
   };
 
   return (
-    <div className="modal-reg-mant-overlay" onClick={onCerrar}>
+    <ModalShell owner="mantenimiento-modalesmantenimiento-modalregistrarmantenimiento" className="modal-reg-mant-overlay" onClick={onCerrar}>
       <div className="modal-reg-mant-contenido" onClick={(e) => e.stopPropagation()}>
         <div className="modal-reg-mant-header">
           <div className="modal-reg-mant-header-info">
@@ -219,7 +221,7 @@ const ModalRegistrarMantenimiento = ({ vehiculo, mantenimiento, onGuardar, onCer
               <Wrench size={18} />
               Tipo de Mantenimiento <span className="modal-reg-mant-required">*</span>
             </label>
-            <select
+            <Select
               id="tipo"
               name="tipo"
               value={formData.tipo}
@@ -230,7 +232,7 @@ const ModalRegistrarMantenimiento = ({ vehiculo, mantenimiento, onGuardar, onCer
               {tiposMantenimiento.map((tipo) => (
                 <option key={tipo} value={tipo}>{tipo}</option>
               ))}
-            </select>
+            </Select>
             {errores.tipo && (
               <span className="modal-reg-mant-error">{errores.tipo}</span>
             )}
@@ -394,7 +396,7 @@ const ModalRegistrarMantenimiento = ({ vehiculo, mantenimiento, onGuardar, onCer
           </button>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 export default ModalRegistrarMantenimiento;

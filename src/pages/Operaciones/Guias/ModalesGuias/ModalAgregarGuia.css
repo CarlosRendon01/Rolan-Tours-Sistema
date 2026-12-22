@@ -1,15 +1,4 @@
-.modal-guia-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 9999;
-  padding: 1rem;
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-overlay {
   animation: fadeInGuia 0.2s ease-out;
 }
 
@@ -18,7 +7,7 @@
   to { opacity: 1; }
 }
 
-.modal-guia-contenido {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-contenido {
   background: white;
   border-radius: 16px;
   width: 90%;
@@ -32,7 +21,7 @@
   transform: scale(0.8) !important;
 }
 
-.modal-guia-xl {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-xl {
   max-width: 1400px;
 }
 
@@ -47,7 +36,7 @@
   }
 }
 
-.modal-guia-header {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-header {
   padding: 2rem 2.5rem;
   border-bottom: 1px solid #e5e7eb;
   display: flex;
@@ -62,14 +51,14 @@
   margin: 0;
 }
 
-.modal-guia-header h2 {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-header h2 {
   margin: 0;
   font-size: 2rem;
   font-weight: 700;
   color: white;
 }
 
-.modal-guia-btn-cerrar {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-btn-cerrar {
   background: rgba(255, 255, 255, 0.2);
   border: none;
   border-radius: 10px;
@@ -85,12 +74,12 @@
   padding: 0;
 }
 
-.modal-guia-btn-cerrar:hover {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-btn-cerrar:hover {
   background: rgba(255, 255, 255, 0.3);
   transform: scale(1.05);
 }
 
-.modal-guia-tabs {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-tabs {
   display: flex;
   background: linear-gradient(to bottom, #f8fafc 0%, #ffffff 100%);
   border-bottom: 1px solid #e5e7eb;
@@ -99,7 +88,7 @@
   z-index: 9;
 }
 
-.modal-guia-tab-button {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-tab-button {
   flex: 1;
   display: flex;
   align-items: center;
@@ -116,17 +105,17 @@
   position: relative;
 }
 
-.modal-guia-tab-button:hover:not(.active) {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-tab-button:hover:not(.active) {
   background: rgba(59, 130, 246, 0.05);
   color: #475569;
 }
 
-.modal-guia-tab-button.active {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-tab-button.active {
   color: #2563eb;
   background: white;
 }
 
-.modal-guia-tab-button.active::after {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-tab-button.active::after {
   content: '';
   position: absolute;
   bottom: -1px;
@@ -137,13 +126,13 @@
   border-radius: 3px 3px 0 0;
 }
 
-.modal-guia-form {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-form {
   flex: 1;
   overflow-y: auto;
   padding: 2.5rem;
 }
 
-.modal-guia-seccion-titulo {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-seccion-titulo {
   margin: 0 0 2rem 0;
   font-size: 1.5rem;
   font-weight: 700;
@@ -153,7 +142,7 @@
   position: relative;
 }
 
-.modal-guia-seccion-titulo::after {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-seccion-titulo::after {
   content: "";
   position: absolute;
   bottom: -3px;
@@ -163,30 +152,30 @@
   background-color: #2563eb;
 }
 
-.modal-guia-form-grid {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-form-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1.5rem;
   margin-bottom: 2rem;
 }
 
-.modal-guia-form-grid-documentos {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-form-grid-documentos {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1.5rem;
   margin-bottom: 2rem;
 }
 
-.modal-guia-form-group {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-form-group {
   display: flex;
   flex-direction: column;
 }
 
-.modal-guia-form-group-full {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-form-group-full {
   grid-column: 1 / -1;
 }
 
-.modal-guia-form-group label {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-form-group label {
   display: block;
   margin-bottom: 0.625rem;
   font-size: 1rem;
@@ -197,15 +186,15 @@
   gap: 0.25rem;
 }
 
-.modal-guia-required {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-required {
   color: #ef4444;
   font-weight: 600;
   margin-left: 2px;
 }
 
-.modal-guia-form-group input,
-.modal-guia-form-group textarea,
-.modal-guia-form-group select {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-form-group input,
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-form-group textarea,
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-form-group select {
   width: 80%;
   padding: 0.875rem 1rem;
   border: 2px solid #d1d5db;
@@ -218,55 +207,55 @@
   font-family: inherit;
 }
 
-.modal-guia-form-group textarea {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-form-group textarea {
   resize: vertical;
   min-height: 100px;
 }
 
-.modal-guia-form-group input:hover,
-.modal-guia-form-group textarea:hover,
-.modal-guia-form-group select:hover {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-form-group input:hover,
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-form-group textarea:hover,
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-form-group select:hover {
   border-color: #9ca3af;
 }
 
-.modal-guia-form-group input:focus,
-.modal-guia-form-group textarea:focus,
-.modal-guia-form-group select:focus {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-form-group input:focus,
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-form-group textarea:focus,
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-form-group select:focus {
   border-color: #2563eb;
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
 
-.modal-guia-form-group input:read-only {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-form-group input:read-only {
   background-color: #f9fafb;
   color: #6b7280;
   cursor: not-allowed;
   border-color: #e5e7eb;
 }
 
-.modal-guia-form-group input:not(.modal-guia-input-error):valid:not(:placeholder-shown) {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-form-group input:not(.modal-guia-input-error):valid:not(:placeholder-shown) {
   border-color: #10b981;
 }
 
-.modal-guia-form-group input.modal-guia-input-error,
-.modal-guia-form-group select.modal-guia-input-error {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-form-group input.modal-guia-input-error,
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-form-group select.modal-guia-input-error {
   border-color: #ef4444;
 }
 
-.modal-guia-form-group input.modal-guia-input-error:focus,
-.modal-guia-form-group select.modal-guia-input-error:focus {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-form-group input.modal-guia-input-error:focus,
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-form-group select.modal-guia-input-error:focus {
   border-color: #ef4444;
   box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
 }
 
-.modal-guia-form-group label:has(.modal-guia-input-error) {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-form-group label:has(.modal-guia-input-error) {
   color: #ef4444;
 }
 
-.modal-guia-form-group label:has(.modal-guia-input-error) .modal-guia-required {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-form-group label:has(.modal-guia-input-error) .modal-guia-required {
   color: #ef4444;
 }
 
-.modal-guia-error-mensaje {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-error-mensaje {
   margin: 0.5rem 0 0 0;
   font-size: 0.875rem;
   color: #ef4444;
@@ -276,7 +265,7 @@
   font-weight: 500;
 }
 
-.modal-guia-icono-error {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-icono-error {
   font-size: 0.75rem;
   color: white;
   font-weight: bold;
@@ -290,12 +279,12 @@
   flex-shrink: 0;
 }
 
-.modal-guia-form-group-file {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-form-group-file {
   display: flex;
   flex-direction: column;
 }
 
-.modal-guia-form-group-file label {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-form-group-file label {
   display: flex;
   align-items: center;
   gap: 0.625rem;
@@ -306,7 +295,7 @@
   margin-bottom: 0.625rem;
 }
 
-.modal-guia-form-group-file input[type="file"] {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-form-group-file input[type="file"] {
   width: 100%;
   padding: 0.875rem 1rem;
   border: 2px dashed #d1d5db;
@@ -318,12 +307,12 @@
   color: #6b7280;
 }
 
-.modal-guia-form-group-file input[type="file"]:hover {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-form-group-file input[type="file"]:hover {
   border-color: #2563eb;
   background: #f9fafb;
 }
 
-.modal-guia-form-group-file input[type="file"]:focus {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-form-group-file input[type="file"]:focus {
   outline: none;
   border-color: #2563eb;
   border-style: solid;
@@ -331,7 +320,7 @@
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
 
-.modal-guia-file-name {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-file-name {
   font-size: 0.875rem;
   color: #059669;
   font-weight: 600;
@@ -346,7 +335,7 @@
   margin-top: 0.625rem;
 }
 
-.modal-guia-footer {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-footer {
   padding: 2rem 2.5rem;
   border-top: 1px solid #e5e7eb;
   display: flex;
@@ -362,17 +351,17 @@
   margin-top: auto;
 }
 
-.modal-guia-botones-izquierda {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-botones-izquierda {
   display: flex;
   gap: 1rem;
 }
 
-.modal-guia-botones-derecha {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-botones-derecha {
   display: flex;
   gap: 1rem;
 }
 
-.modal-guia-btn-anterior {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-btn-anterior {
   padding: 0.875rem 2rem;
   border: 2px solid #d1d5db;
   background: white;
@@ -384,12 +373,12 @@
   transition: all 0.2s;
 }
 
-.modal-guia-btn-anterior:hover {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-btn-anterior:hover {
   background: #f9fafb;
   border-color: #9ca3af;
 }
 
-.modal-guia-btn-cancelar {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-btn-cancelar {
   padding: 0.875rem 2rem;
   border: 2px solid #ffffff;
   background: white;
@@ -401,14 +390,14 @@
   transition: all 0.2s;
 }
 
-.modal-guia-btn-cancelar:hover {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-btn-cancelar:hover {
   background: #ef4444;
   border-color: #ef4444;
   color: white;
 }
 
-.modal-guia-btn-siguiente,
-.modal-guia-btn-guardar {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-btn-siguiente,
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-btn-guardar {
   display: flex;
   align-items: center;
   gap: 0.625rem;
@@ -424,24 +413,24 @@
   box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
 }
 
-.modal-guia-btn-siguiente:hover,
-.modal-guia-btn-guardar:hover {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-btn-siguiente:hover,
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-btn-guardar:hover {
   background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
   transform: translateY(-1px);
   box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
 }
 
-.modal-guia-btn-guardar:active {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-btn-guardar:active {
   transform: translateY(0);
 }
 
-.modal-guia-btn-guardar.loading {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-btn-guardar.loading {
   position: relative;
   color: transparent;
   pointer-events: none;
 }
 
-.modal-guia-btn-guardar.loading::after {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-btn-guardar.loading::after {
   content: "";
   position: absolute;
   width: 16px;
@@ -460,28 +449,28 @@
   to { transform: rotate(360deg); }
 }
 
-.modal-guia-contenido::-webkit-scrollbar,
-.modal-guia-form::-webkit-scrollbar {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-contenido::-webkit-scrollbar,
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-form::-webkit-scrollbar {
   width: 6px;
 }
 
-.modal-guia-contenido::-webkit-scrollbar-track,
-.modal-guia-form::-webkit-scrollbar-track {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-contenido::-webkit-scrollbar-track,
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-form::-webkit-scrollbar-track {
   background: #f1f5f9;
 }
 
-.modal-guia-contenido::-webkit-scrollbar-thumb,
-.modal-guia-form::-webkit-scrollbar-thumb {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-contenido::-webkit-scrollbar-thumb,
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-form::-webkit-scrollbar-thumb {
   background: #cbd5e1;
   border-radius: 3px;
 }
 
-.modal-guia-contenido::-webkit-scrollbar-thumb:hover,
-.modal-guia-form::-webkit-scrollbar-thumb:hover {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-contenido::-webkit-scrollbar-thumb:hover,
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-form::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
 
-.modal-guia-indicador-pasos {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-indicador-pasos {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -490,7 +479,7 @@
   gap: 0;
 }
 
-.modal-guia-paso {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-paso {
   width: 36px;
   height: 36px;
   border-radius: 50%;
@@ -508,24 +497,24 @@
   color: #3b82f6;
 }
 
-.modal-guia-paso.activo {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-paso.activo {
   background-color: white;
   color: #2563eb;
   transform: scale(1.1);
 }
 
-.modal-guia-paso.completado {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-paso.completado {
   background-color: rgba(255, 255, 255, 0.9);
   color: #2563eb;
 }
 
-.modal-guia-paso:not(.activo):not(.completado) {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-paso:not(.activo):not(.completado) {
   background-color: rgba(255, 255, 255, 0.2);
   color: rgba(255, 255, 255, 0.8);
   backdrop-filter: blur(10px);
 }
 
-.modal-guia-linea-paso {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-linea-paso {
   width: 60px;
   height: 2px;
   background-color: rgba(255, 255, 255, 0.3);
@@ -533,69 +522,69 @@
 }
 
 @media (max-width: 768px) {
-  .modal-guia-contenido {
+  :where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-contenido {
     max-height: 95vh;
     margin: 0.5rem;
   }
 
-  .modal-guia-header {
+  :where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-header {
     padding: 1rem 1.5rem;
   }
 
-  .modal-guia-header h2 {
+  :where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-header h2 {
     font-size: 1.25rem;
   }
 
-  .modal-guia-tabs {
+  :where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-tabs {
     top: 61px;
   }
 
-  .modal-guia-tab-button {
+  :where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-tab-button {
     flex-direction: column;
     padding: 0.75rem 0.5rem;
     font-size: 0.75rem;
     gap: 0.25rem;
   }
 
-  .modal-guia-tab-button svg {
+  :where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-tab-button svg {
     width: 16px;
     height: 16px;
   }
 
-  .modal-guia-form {
+  :where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-form {
     padding: 1.5rem;
   }
 
-  .modal-guia-form-grid,
-  .modal-guia-form-grid-documentos {
+  :where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-form-grid,
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-form-grid-documentos {
     grid-template-columns: 1fr;
     gap: 1rem;
   }
 
-  .modal-guia-footer {
+  :where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-footer {
     padding: 1rem 1.5rem;
     flex-direction: column-reverse;
   }
 
-  .modal-guia-botones-izquierda,
-  .modal-guia-botones-derecha {
+  :where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-botones-izquierda,
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-botones-derecha {
     width: 100%;
     justify-content: space-between;
   }
 
-  .modal-guia-btn-anterior,
-  .modal-guia-btn-cancelar,
-  .modal-guia-btn-siguiente,
-  .modal-guia-btn-guardar {
+  :where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-btn-anterior,
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-btn-cancelar,
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-btn-siguiente,
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-btn-guardar {
     flex: 1;
     justify-content: center;
   }
 
-  .modal-guia-error-mensaje {
+  :where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-error-mensaje {
     font-size: 0.7rem;
   }
 
-  .modal-guia-icono-error {
+  :where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-icono-error {
     width: 12px;
     height: 12px;
     font-size: 0.65rem;
@@ -603,28 +592,25 @@
 }
 
 @media (max-width: 480px) {
-  .modal-guia-overlay {
-    padding: 0;
-  }
 
-  .modal-guia-contenido {
+  :where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-contenido {
     max-height: 100vh;
     border-radius: 0;
     margin: 0;
   }
 
-  .modal-guia-header {
+  :where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-header {
     border-top-left-radius: 0;
     border-top-right-radius: 0;
   }
 
-  .modal-guia-footer {
+  :where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-footer {
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
   }
 }
 
-.alerta-guia-exito-overlay {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .alerta-guia-exito-overlay {
   position: fixed;
   top: 0;
   left: 0;
@@ -638,7 +624,7 @@
   animation: alertGuiaFadeIn 0.3s ease-out;
 }
 
-.alerta-guia-exito-contenido {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .alerta-guia-exito-contenido {
   background: white;
   border-radius: 20px;
   padding: 3rem 2.5rem;
@@ -651,7 +637,7 @@
   overflow: hidden;
 }
 
-.alerta-guia-exito-contenido::before {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .alerta-guia-exito-contenido::before {
   content: "";
   position: absolute;
   top: 0;
@@ -661,7 +647,7 @@
   background: linear-gradient(90deg, #10b981 0%, #059669 100%);
 }
 
-.alerta-guia-exito-icono {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .alerta-guia-exito-icono {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -674,7 +660,7 @@
   animation: alertGuiaIconPulse 0.6s ease-out;
 }
 
-.alerta-guia-exito-titulo {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .alerta-guia-exito-titulo {
   font-size: 2rem;
   font-weight: 700;
   color: #111827;
@@ -682,7 +668,7 @@
   animation: alertGuiaTextFadeIn 0.5s ease-out 0.2s backwards;
 }
 
-.alerta-guia-exito-mensaje {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .alerta-guia-exito-mensaje {
   font-size: 1.125rem;
   color: #6b7280;
   margin: 0;
@@ -730,47 +716,47 @@
 }
 
 @media (max-width: 480px) {
-  .alerta-guia-exito-contenido {
+  :where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .alerta-guia-exito-contenido {
     padding: 2rem 1.5rem;
   }
 
-  .alerta-guia-exito-icono {
+  :where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .alerta-guia-exito-icono {
     width: 80px;
     height: 80px;
   }
 
-  .alerta-guia-exito-icono svg {
+  :where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .alerta-guia-exito-icono svg {
     width: 48px;
     height: 48px;
   }
 
-  .alerta-guia-exito-titulo {
+  :where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .alerta-guia-exito-titulo {
     font-size: 1.5rem;
   }
 
-  .alerta-guia-exito-mensaje {
+  :where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .alerta-guia-exito-mensaje {
     font-size: 1rem;
   }
 }
 
-.swal-guia-popup-custom {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .swal-guia-popup-custom {
   border-radius: 20px;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
 }
 
-.swal-guia-title-custom {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .swal-guia-title-custom {
   font-size: 1.8rem;
   font-weight: 700;
   color: #111827;
   padding-top: 1rem;
 }
 
-.swal-guia-html-custom {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .swal-guia-html-custom {
   margin: 1.5rem 0;
   font-size: 1.1rem;
 }
 
-.swal-guia-confirm-custom {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .swal-guia-confirm-custom {
   font-size: 1.1rem;
   font-weight: 600;
   padding: 0.875rem 2.5rem;
@@ -779,24 +765,24 @@
   transition: all 0.2s ease;
 }
 
-.swal-guia-confirm-custom:hover {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .swal-guia-confirm-custom:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
 }
 
-.swal2-icon.swal2-success {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .swal2-icon.swal2-success {
   border-color: #10b981;
 }
 
-.swal2-icon.swal2-success [class^='swal2-success-line'] {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .swal2-icon.swal2-success [class^='swal2-success-line'] {
   background-color: #10b981;
 }
 
-.swal2-icon.swal2-success .swal2-success-ring {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .swal2-icon.swal2-success .swal2-success-ring {
   border-color: rgba(16, 185, 129, 0.3);
 }
 
-.swal2-show {
+:where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .swal2-show {
   animation: swal2GuiaShow 0.4s ease-out;
 }
 

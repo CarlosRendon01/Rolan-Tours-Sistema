@@ -1,3 +1,6 @@
+import Select from "../../../../components/ui/Select.jsx";
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
+import Form from "../../../../components/ui/Form.jsx";
 import { useState, useCallback } from 'react';
 import { X, Save, Building2, Phone, MapPin, FileText, Image, CreditCard } from 'lucide-react';
 import Swal from 'sweetalert2';
@@ -273,7 +276,7 @@ const ModalAgregarProveedor = ({ onGuardar, onCerrar }) => {
         <label htmlFor="tipo_proveedor">
           Tipo de Proveedor <span className="modal-proveedor-required">*</span>
         </label>
-        <select
+        <Select
           id="tipo_proveedor"
           name="tipo_proveedor"
           value={formData.tipo_proveedor}
@@ -286,7 +289,7 @@ const ModalAgregarProveedor = ({ onGuardar, onCerrar }) => {
           <option value="Restaurante">Restaurante</option>
           <option value="Tour">Tour</option>
           <option value="Otro">Otro</option>
-        </select>
+        </Select>
         <MensajeError nombreCampo="tipo_proveedor" />
       </div>
 
@@ -415,7 +418,7 @@ const ModalAgregarProveedor = ({ onGuardar, onCerrar }) => {
         <label htmlFor="entidad_federativa">
           Estado <span className="modal-proveedor-required">*</span>
         </label>
-        <select
+        <Select
           id="entidad_federativa"
           name="entidad_federativa"
           value={formData.entidad_federativa}
@@ -426,7 +429,7 @@ const ModalAgregarProveedor = ({ onGuardar, onCerrar }) => {
           {estadosMexico.map(estado => (
             <option key={estado} value={estado}>{estado}</option>
           ))}
-        </select>
+        </Select>
         <MensajeError nombreCampo="entidad_federativa" />
       </div>
 
@@ -450,7 +453,7 @@ const ModalAgregarProveedor = ({ onGuardar, onCerrar }) => {
         <label htmlFor="metodo_pago">
           Método de Pago <span className="modal-proveedor-required">*</span>
         </label>
-        <select
+        <Select
           id="metodo_pago"
           name="metodo_pago"
           value={formData.metodo_pago}
@@ -461,7 +464,7 @@ const ModalAgregarProveedor = ({ onGuardar, onCerrar }) => {
           <option value="Transferencia">Transferencia</option>
           <option value="Efectivo">Efectivo</option>
           <option value="Otro">Otro</option>
-        </select>
+        </Select>
         <MensajeError nombreCampo="metodo_pago" />
       </div>
     </div>
@@ -523,7 +526,7 @@ const ModalAgregarProveedor = ({ onGuardar, onCerrar }) => {
   );
 
   return (
-    <div className="modal-proveedor-overlay" onClick={onCerrar}>
+    <ModalShell owner="operaciones-proveedores-modalesproveedores-modalagregarproovedor" className="modal-proveedor-overlay" onClick={onCerrar}>
       <div className="modal-proveedor-contenido modal-proveedor-xl" onClick={(e) => e.stopPropagation()}>
         {/* Header */}
         <div className="modal-proveedor-header">
@@ -568,12 +571,12 @@ const ModalAgregarProveedor = ({ onGuardar, onCerrar }) => {
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="modal-proveedor-form">
+        <Form onSubmit={handleSubmit} className="modal-proveedor-form">
           {seccionActiva === 'generales' && renderSeccionGenerales()}
           {seccionActiva === 'contacto' && renderSeccionContacto()}
           {seccionActiva === 'ubicacion' && renderSeccionUbicacion()}
           {seccionActiva === 'documentos' && renderSeccionDocumentos()}
-        </form>
+        </Form>
 
         <div className="modal-proveedor-footer">
           <div className="modal-proveedor-botones-izquierda">
@@ -594,7 +597,7 @@ const ModalAgregarProveedor = ({ onGuardar, onCerrar }) => {
           </div>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 export default ModalAgregarProveedor;

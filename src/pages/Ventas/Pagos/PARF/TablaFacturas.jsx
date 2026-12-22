@@ -1,5 +1,8 @@
+import Select from "../../../../components/ui/Select.jsx";
+import DataTable from "../../../../components/ui/DataTable.jsx";
+import { lazyDialog } from "../../../../components/ui/lazyDialog.jsx";
 import { mostrarAviso } from '../../../../utils/dialogos.js';
-import React, { useState, useMemo, useCallback, useEffect } from "react";
+import { useState, useMemo, useCallback, useEffect } from 'react';
 import axios from "axios";
 import {
   Search,
@@ -21,8 +24,8 @@ import {
   imprimirFacturaTimbrada,
 } from "../ModalesFactura/generarPDFFacturaTimbrada";
 import { modalEliminarFactura } from "../ModalesFactura/ModalEliminarFactura";
-import ModalRegenerarFactura from "../ModalesFactura/ModalRegenerarFactura";
-import ModalEliminarDefinitivoFactura from "../ModalesFactura/ModalEliminarDefinitivoFactura";
+const ModalRegenerarFactura = lazyDialog(() => import("../ModalesFactura/ModalRegenerarFactura"));
+const ModalEliminarDefinitivoFactura = lazyDialog(() => import("../ModalesFactura/ModalEliminarDefinitivoFactura"));
 import { API_CONFIG } from "../../../../config/api";
 
 const ESTADOS_FACTURA = {
@@ -144,7 +147,7 @@ const TablaFacturas = ({
     indiceInicio + registrosPorPagina,
     totalRegistros
   );
-  const datosPaginados = datosFiltrados.slice(indiceInicio, indiceFinal);
+  const datosPaginados = useMemo(() => datosFiltrados.slice(indiceInicio, indiceFinal), [datosFiltrados, indiceInicio, indiceFinal]);
 
   const cambiarPagina = useCallback(
     (nuevaPagina) => {
@@ -394,7 +397,7 @@ const TablaFacturas = ({
         <div className="facturas-seccion-izquierda">
           <div className="facturas-control-registros">
             <label htmlFor="registros">Mostrar</label>
-            <select
+            <Select
               id="registros"
               value={registrosPorPagina}
               onChange={manejarCambioRegistros}
@@ -405,14 +408,14 @@ const TablaFacturas = ({
               <option value={25}>25</option>
               <option value={50}>50</option>
               <option value={100}>100</option>
-            </select>
+            </Select>
             <span>registros</span>
           </div>
 
           <div className="facturas-filtro-estado">
             <Filter size={16} />
             <label htmlFor="filtro-estado">Estado:</label>
-            <select
+            <Select
               id="filtro-estado"
               value={filtroEstado}
               onChange={manejarCambioFiltro}
@@ -421,13 +424,13 @@ const TablaFacturas = ({
               <option value="todos">Todas</option>
               <option value="timbrada">Activas</option>
               <option value="cancelada">Canceladas</option>
-            </select>
+            </Select>
           </div>
 
           <div className="facturas-filtro-estado">
             <Filter size={16} />
             <label htmlFor="filtro-vista">Vista:</label>
-            <select
+            <Select
               id="filtro-vista"
               value={vistaActual}
               onChange={onCambiarVista}
@@ -437,13 +440,13 @@ const TablaFacturas = ({
               <option value="abonos">Pagos por Abonos</option>
               <option value="recibos">Gestión de Recibos</option>
               <option value="facturas">Registro de Facturas</option>
-            </select>
+            </Select>
           </div>
           {rolUsuario === "admin" && (
             <div className="facturas-filtro-estado">
               <Filter size={16} />
               <label htmlFor="filtro-activo">Mostrar:</label>
-              <select
+              <Select
                 id="filtro-activo"
                 value={mostrarEliminados ? "eliminados" : "activos"}
                 onChange={(e) => {
@@ -455,7 +458,7 @@ const TablaFacturas = ({
                 <option value="todos">Todos</option>
                 <option value="activos">Activos</option>
                 <option value="eliminados">Eliminados</option>
-              </select>
+              </Select>
             </div>
           )}
         </div>
@@ -539,7 +542,7 @@ const TablaFacturas = ({
             </p>
           </div>
         ) : (
-          <table className="facturas-tabla">
+          <DataTable className="facturas-tabla">
             <thead>
               <tr className="facturas-fila-encabezado">
                 <th>Factura</th>
@@ -679,7 +682,7 @@ const TablaFacturas = ({
                 </tr>
               ))}
             </tbody>
-          </table>
+          </DataTable>
         )}
       </div>
 

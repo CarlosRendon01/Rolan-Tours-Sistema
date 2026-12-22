@@ -1,3 +1,4 @@
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
 import { mostrarAviso } from '../../../../utils/dialogos.js';
 import { useState, useEffect, useCallback } from "react";
 import {
@@ -739,7 +740,7 @@ const ModalEditarRol = ({ rol, onGuardar, onCerrar, permissions = [], recargarPe
   );
 
   return (
-    <div className="mep-overlay" onClick={onCerrar}>
+    <ModalShell owner="usuario-roles-modales-modaleditarrol" className="mep-overlay" onClick={onCerrar}>
       <div className="mep-contenido" onClick={(e) => e.stopPropagation()}>
         <div className="mep-header">
           <h2>Editar Rol</h2>
@@ -787,7 +788,7 @@ const ModalEditarRol = ({ rol, onGuardar, onCerrar, permissions = [], recargarPe
           </button>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 export default ModalEditarRol;

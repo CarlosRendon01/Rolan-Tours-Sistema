@@ -1,12 +1,13 @@
+import { lazyDialog } from "../../../components/ui/lazyDialog.jsx";
 import { mostrarAviso } from '../../../utils/dialogos.js';
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from 'react';
 import axios from "axios";
 import TablaUsuarios from "./TablaUsuarios";
-import PrincipalComponente from "../../Generales/Componentes/PrincipalComponente";
-import ModalAgregarUsuario from "./Modales/ModalAgregarUsuario";
-import ModalVerUsuario from "./Modales/ModalVerUsuarios";
-import ModalEditarUsuario from "./Modales/ModalEditarUsuario";
-import ModalEliminarUsuario from "./Modales/ModalEliminarUsuario";
+
+const ModalAgregarUsuario = lazyDialog(() => import("./Modales/ModalAgregarUsuario"));
+const ModalVerUsuario = lazyDialog(() => import("./Modales/ModalVerUsuarios"));
+const ModalEditarUsuario = lazyDialog(() => import("./Modales/ModalEditarUsuario"));
+const ModalEliminarUsuario = lazyDialog(() => import("./Modales/ModalEliminarUsuario"));
 import "./PrincipalUsuario.css";
 import { API_CONFIG } from "../../../config/api";
 
@@ -259,7 +260,7 @@ const UsuariosPrincipal = () => {
 
   if (error) {
     return (
-      <PrincipalComponente>
+      <>
         <div className="usuarios-error-container">
           <div className="usuarios-error-box">
             <h2 className="usuarios-error-title">
@@ -276,12 +277,12 @@ const UsuariosPrincipal = () => {
             </button>
           </div>
         </div>
-      </PrincipalComponente>
+      </>
     );
   }
 
   return (
-    <PrincipalComponente>
+    <>
       <div className="usuarios-principal">
         <TablaUsuarios
           usuarios={usuarios}
@@ -326,7 +327,7 @@ const UsuariosPrincipal = () => {
           />
         )}
       </div>
-    </PrincipalComponente>
+    </>
   );
 };
 export default UsuariosPrincipal;

@@ -1,3 +1,4 @@
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
 import { useState } from "react";
 import {
   X,
@@ -325,7 +326,7 @@ const ModalVerRoles = ({ rol, onCerrar }) => {
   );
 
   return (
-    <div className="mvr-overlay" onClick={onCerrar}>
+    <ModalShell owner="usuario-roles-modales-modalverroles" className="mvr-overlay" onClick={onCerrar}>
       <div className="mvr-contenido" onClick={(e) => e.stopPropagation()}>
         <div className="mvr-header">
           <h2>Detalles del Rol</h2>
@@ -363,7 +364,7 @@ const ModalVerRoles = ({ rol, onCerrar }) => {
           </button>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 

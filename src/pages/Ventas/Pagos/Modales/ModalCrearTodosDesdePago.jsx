@@ -1,4 +1,7 @@
-import React, { useState, useEffect } from "react";
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
+import Form from "../../../../components/ui/Form.jsx";
+import Select from "../../../../components/ui/Select.jsx";
+import { useState, useEffect } from 'react';
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import Swal from "sweetalert2";
@@ -345,7 +348,7 @@ const ModalCrearTodosDesdePago = ({ estaAbierto, pago, alCerrar }) => {
   if (!estaAbierto || !pago) return null;
 
   return (
-    <div className="modal-abono-overlay" onClick={alCerrar}>
+    <ModalShell owner="ventas-pagos-modales-modalcreartodosdesdepago" className="modal-abono-overlay" onClick={alCerrar}>
       <div
         className="modal-abono-contenedor modal-contenedor-todos"
         onClick={(e) => e.stopPropagation()}
@@ -396,7 +399,7 @@ const ModalCrearTodosDesdePago = ({ estaAbierto, pago, alCerrar }) => {
           ))}
         </div>
 
-        <form onSubmit={manejarEnviar} className="modal-abono-body">
+        <Form onSubmit={manejarEnviar} className="modal-abono-body">
           {seccionActiva === "orden" && (
             <div className="modal-abono-seccion">
               <div className="modal-abono-campo-grupo">
@@ -443,7 +446,7 @@ const ModalCrearTodosDesdePago = ({ estaAbierto, pago, alCerrar }) => {
                   <User size={16} className="label-icon" />
                   Conductor (Opcional)
                 </label>
-                <select
+                <Select
                   value={formulario.conductor_id}
                   onChange={(e) =>
                     manejarCambio("conductor_id", e.target.value)
@@ -459,7 +462,7 @@ const ModalCrearTodosDesdePago = ({ estaAbierto, pago, alCerrar }) => {
                       {conductor.apellido_materno_conductor}
                     </option>
                   ))}
-                </select>
+                </Select>
               </div>
 
               <div className="modal-abono-campo">
@@ -467,7 +470,7 @@ const ModalCrearTodosDesdePago = ({ estaAbierto, pago, alCerrar }) => {
                   <Car size={16} className="label-icon" />
                   Vehículo (Opcional)
                 </label>
-                <select
+                <Select
                   value={formulario.vehiculo_id}
                   onChange={(e) => manejarCambio("vehiculo_id", e.target.value)}
                   className="modal-abono-select"
@@ -480,7 +483,7 @@ const ModalCrearTodosDesdePago = ({ estaAbierto, pago, alCerrar }) => {
                       {vehiculo.marca} {vehiculo.modelo})
                     </option>
                   ))}
-                </select>
+                </Select>
               </div>
 
               <div className="modal-abono-campo">
@@ -488,7 +491,7 @@ const ModalCrearTodosDesdePago = ({ estaAbierto, pago, alCerrar }) => {
                   <Users size={16} className="label-icon" />
                   Coordinador (Opcional)
                 </label>
-                <select
+                <Select
                   value={formulario.coordinador_id}
                   onChange={(e) =>
                     manejarCambio("coordinador_id", e.target.value)
@@ -503,7 +506,7 @@ const ModalCrearTodosDesdePago = ({ estaAbierto, pago, alCerrar }) => {
                       {coord.apellido_materno}
                     </option>
                   ))}
-                </select>
+                </Select>
               </div>
 
               <div className="modal-abono-campo">
@@ -511,7 +514,7 @@ const ModalCrearTodosDesdePago = ({ estaAbierto, pago, alCerrar }) => {
                   <User size={16} className="label-icon" />
                   Guía Turístico (Opcional)
                 </label>
-                <select
+                <Select
                   value={formulario.guia_id}
                   onChange={(e) => manejarCambio("guia_id", e.target.value)}
                   className="modal-abono-select"
@@ -524,7 +527,7 @@ const ModalCrearTodosDesdePago = ({ estaAbierto, pago, alCerrar }) => {
                       {guia.apellido_materno}
                     </option>
                   ))}
-                </select>
+                </Select>
               </div>
             </div>
           )}
@@ -534,7 +537,7 @@ const ModalCrearTodosDesdePago = ({ estaAbierto, pago, alCerrar }) => {
               <div className="modal-abono-campo-grupo">
                 <div className="modal-abono-campo">
                   <label className="modal-abono-label">Tipo de Pasaje *</label>
-                  <select
+                  <Select
                     value={formulario.tipo_pasaje}
                     onChange={(e) =>
                       manejarCambio("tipo_pasaje", e.target.value)
@@ -549,7 +552,7 @@ const ModalCrearTodosDesdePago = ({ estaAbierto, pago, alCerrar }) => {
                     <option value="Nacional">Nacional</option>
                     <option value="Escolar">Escolar</option>
                     <option value="Otro">Otro</option>
-                  </select>
+                  </Select>
                 </div>
               </div>
 
@@ -641,7 +644,7 @@ const ModalCrearTodosDesdePago = ({ estaAbierto, pago, alCerrar }) => {
 
                 <div className="modal-abono-campo">
                   <label className="modal-abono-label">Forma de Pago *</label>
-                  <select
+                  <Select
                     value={formulario.forma_pago}
                     onChange={(e) =>
                       manejarCambio("forma_pago", e.target.value)
@@ -651,7 +654,7 @@ const ModalCrearTodosDesdePago = ({ estaAbierto, pago, alCerrar }) => {
                   >
                     <option value="efectivo">Efectivo</option>
                     <option value="transferencia">Transferencia</option>
-                  </select>
+                  </Select>
                 </div>
               </div>
 
@@ -677,7 +680,7 @@ const ModalCrearTodosDesdePago = ({ estaAbierto, pago, alCerrar }) => {
 
               <div className="modal-abono-campo">
                 <label className="modal-abono-label">Estado de Pago *</label>
-                <select
+                <Select
                   value={formulario.pagado}
                   onChange={(e) => manejarCambio("pagado", e.target.value)}
                   className="modal-abono-select"
@@ -685,11 +688,11 @@ const ModalCrearTodosDesdePago = ({ estaAbierto, pago, alCerrar }) => {
                 >
                   <option value="no pagado">No Pagado</option>
                   <option value="pagado">Pagado</option>
-                </select>
+                </Select>
               </div>
             </div>
           )}
-        </form>
+        </Form>
 
         <div className="modal-abono-footer">
           <button
@@ -720,7 +723,7 @@ const ModalCrearTodosDesdePago = ({ estaAbierto, pago, alCerrar }) => {
           </button>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 

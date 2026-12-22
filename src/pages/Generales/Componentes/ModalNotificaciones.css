@@ -1,13 +1,4 @@
-.modal-notificaciones-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(4px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1500;
-  padding: 1rem;
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .modal-notificaciones-overlay {
   animation: aparecerModal 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -23,7 +14,7 @@
   }
 }
 
-.modal-notificaciones-content {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .modal-notificaciones-content {
   background: white;
   border-radius: 16px;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
@@ -49,11 +40,11 @@
   }
 }
 
-.modal-notificaciones-content:focus {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .modal-notificaciones-content:focus {
   outline: none;
 }
 
-.modal-notificaciones-header {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .modal-notificaciones-header {
   padding: 24px 24px 16px;
   border-bottom: 1px solid #e2e8f0;
   background: white;
@@ -63,25 +54,25 @@
   gap: 1rem;
 }
 
-.header-info {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .header-info {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-.header-icon {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .header-icon {
   color: #e53e3e;
   filter: drop-shadow(0 1px 2px rgba(229, 62, 62, 0.3));
 }
 
-.modal-notificaciones-header h2 {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .modal-notificaciones-header h2 {
   margin: 0;
   font-size: 20px;
   font-weight: 600;
   color: #2d3748;
 }
 
-.contador-no-leidas {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .contador-no-leidas {
   font-size: 12px;
   background: linear-gradient(135deg, #e53e3e, #c53030);
   color: white;
@@ -92,13 +83,13 @@
   display: inline-block;
 }
 
-.header-acciones {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .header-acciones {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.btn-marcar-todas {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .btn-marcar-todas {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -113,13 +104,13 @@
   transition: all 0.3s ease;
 }
 
-.btn-marcar-todas:hover {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .btn-marcar-todas:hover {
   background: linear-gradient(135deg, #2f855a, #276749);
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(56, 161, 105, 0.3);
 }
 
-.btn-cerrar-modal {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .btn-cerrar-modal {
   background: none;
   border: none;
   cursor: pointer;
@@ -132,13 +123,13 @@
   justify-content: center;
 }
 
-.btn-cerrar-modal:hover {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .btn-cerrar-modal:hover {
   background: #f7fafc;
   color: #4a5568;
   transform: scale(1.1);
 }
 
-.modal-notificaciones-filtros {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .modal-notificaciones-filtros {
   padding: 16px 24px;
   border-bottom: 1px solid #e2e8f0;
   display: flex;
@@ -148,11 +139,11 @@
   -ms-overflow-style: none;
 }
 
-.modal-notificaciones-filtros::-webkit-scrollbar {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .modal-notificaciones-filtros::-webkit-scrollbar {
   display: none;
 }
 
-.filtro-btn {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .filtro-btn {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -169,20 +160,20 @@
   flex-shrink: 0;
 }
 
-.filtro-btn:hover {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .filtro-btn:hover {
   background: #edf2f7;
   border-color: #cbd5e0;
   transform: translateY(-1px);
 }
 
-.filtro-btn.activo {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .filtro-btn.activo {
   background: linear-gradient(135deg, #3182ce, #2c5aa0);
   color: white;
   border-color: #3182ce;
   box-shadow: 0 4px 8px rgba(49, 130, 206, 0.3);
 }
 
-.filtro-contador {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .filtro-contador {
   background: rgba(255, 255, 255, 0.9);
   color: #2d3748;
   padding: 2px 6px;
@@ -193,36 +184,36 @@
   text-align: center;
 }
 
-.filtro-btn.activo .filtro-contador {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .filtro-btn.activo .filtro-contador {
   background: rgba(255, 255, 255, 0.2);
   color: white;
 }
 
-.modal-notificaciones-lista {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .modal-notificaciones-lista {
   flex: 1;
   overflow-y: auto;
   padding: 0;
   max-height: 400px;
 }
 
-.modal-notificaciones-lista::-webkit-scrollbar {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .modal-notificaciones-lista::-webkit-scrollbar {
   width: 6px;
 }
 
-.modal-notificaciones-lista::-webkit-scrollbar-track {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .modal-notificaciones-lista::-webkit-scrollbar-track {
   background: #f1f5f9;
 }
 
-.modal-notificaciones-lista::-webkit-scrollbar-thumb {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .modal-notificaciones-lista::-webkit-scrollbar-thumb {
   background: #cbd5e1;
   border-radius: 3px;
 }
 
-.modal-notificaciones-lista::-webkit-scrollbar-thumb:hover {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .modal-notificaciones-lista::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
 
-.lista-vacia {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .lista-vacia {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -232,26 +223,26 @@
   color: #718096;
 }
 
-.icono-vacio {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .icono-vacio {
   margin-bottom: 16px;
   opacity: 0.5;
 }
 
-.lista-vacia h3 {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .lista-vacia h3 {
   margin: 0 0 8px;
   font-size: 18px;
   font-weight: 600;
   color: #4a5568;
 }
 
-.lista-vacia p {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .lista-vacia p {
   margin: 0;
   font-size: 14px;
   line-height: 1.5;
   max-width: 280px;
 }
 
-.notificacion-item {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .notificacion-item {
   position: relative;
   padding: 16px 24px;
   border-bottom: 1px solid #f7fafc;
@@ -260,31 +251,31 @@
   background: white;
 }
 
-.notificacion-item:hover {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .notificacion-item:hover {
   background: #f8fafc;
 }
 
-.notificacion-item:last-child {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .notificacion-item:last-child {
   border-bottom: none;
 }
 
-.notificacion-item.no-leida {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .notificacion-item.no-leida {
   background: linear-gradient(90deg, rgba(229, 62, 62, 0.02), transparent);
   border-left: 3px solid #e53e3e;
 }
 
-.notificacion-item.no-leida:hover {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .notificacion-item.no-leida:hover {
   background: linear-gradient(90deg, rgba(229, 62, 62, 0.05), rgba(248, 250, 252, 0.8));
 }
 
-.notificacion-contenido {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .notificacion-contenido {
   display: flex;
   gap: 12px;
   align-items: flex-start;
   position: relative;
 }
 
-.notificacion-icono {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .notificacion-icono {
   width: 36px;
   height: 36px;
   border-radius: 50%;
@@ -296,12 +287,12 @@
   margin-top: 2px;
 }
 
-.notificacion-info {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .notificacion-info {
   flex: 1;
   min-width: 0;
 }
 
-.notificacion-header-info {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .notificacion-header-info {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
@@ -309,7 +300,7 @@
   margin-bottom: 6px;
 }
 
-.notificacion-titulo {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .notificacion-titulo {
   margin: 0;
   font-size: 14px;
   font-weight: 600;
@@ -318,7 +309,7 @@
   flex: 1;
 }
 
-.notificacion-meta {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .notificacion-meta {
   display: flex;
   align-items: center;
   gap: 4px;
@@ -327,18 +318,18 @@
   flex-shrink: 0;
 }
 
-.notificacion-tipo {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .notificacion-tipo {
   background: #edf2f7;
   padding: 2px 6px;
   border-radius: 8px;
   font-weight: 500;
 }
 
-.notificacion-tiempo {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .notificacion-tiempo {
   white-space: nowrap;
 }
 
-.notificacion-mensaje {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .notificacion-mensaje {
   margin: 0;
   font-size: 13px;
   color: #4a5568;
@@ -348,14 +339,14 @@
   overflow: hidden;
 }
 
-.notificacion-datos {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .notificacion-datos {
   margin-top: 8px;
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
 
-.dato-adicional {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .dato-adicional {
   font-size: 11px;
   background: #f7fafc;
   color: #4a5568;
@@ -364,16 +355,16 @@
   border: 1px solid #e2e8f0;
 }
 
-.dato-adicional strong {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .dato-adicional strong {
   color: #2d3748;
 }
 
-.notificacion-acciones {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .notificacion-acciones {
   position: relative;
   flex-shrink: 0;
 }
 
-.btn-menu-notificacion {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .btn-menu-notificacion {
   background: none;
   border: none;
   cursor: pointer;
@@ -384,17 +375,17 @@
   opacity: 0;
 }
 
-.notificacion-item:hover .btn-menu-notificacion {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .notificacion-item:hover .btn-menu-notificacion {
   opacity: 1;
 }
 
-.btn-menu-notificacion:hover {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .btn-menu-notificacion:hover {
   background: #edf2f7;
   color: #4a5568;
   transform: scale(1.1);
 }
 
-.menu-notificacion {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .menu-notificacion {
   position: absolute;
   top: 100%;
   right: 0;
@@ -420,7 +411,7 @@
   }
 }
 
-.menu-item {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .menu-item {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -436,21 +427,21 @@
   font-weight: 500;
 }
 
-.menu-item:hover {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .menu-item:hover {
   background: #f8fafc;
   color: #2d3748;
 }
 
-.menu-item.eliminar {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .menu-item.eliminar {
   color: #e53e3e;
 }
 
-.menu-item.eliminar:hover {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .menu-item.eliminar:hover {
   background: #fed7d7;
   color: #c53030;
 }
 
-.indicador-no-leida {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .indicador-no-leida {
   position: absolute;
   top: 20px;
   right: 12px;
@@ -475,7 +466,7 @@
   }
 }
 
-.modal-notificaciones-footer {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .modal-notificaciones-footer {
   padding: 16px 24px;
   border-top: 1px solid #e2e8f0;
   background: #f8fafc;
@@ -484,7 +475,7 @@
   justify-content: space-between;
 }
 
-.btn-eliminar-todas {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .btn-eliminar-todas {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -499,162 +490,157 @@
   transition: all 0.3s ease;
 }
 
-.btn-eliminar-todas:hover:not(:disabled) {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .btn-eliminar-todas:hover:not(:disabled) {
   background: #fed7d7;
   color: #c53030;
   transform: translateY(-1px);
 }
 
-.btn-eliminar-todas:disabled {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .btn-eliminar-todas:disabled {
   opacity: 0.5;
   cursor: not-allowed;
   transform: none;
 }
 
-.total-notificaciones {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .total-notificaciones {
   font-size: 12px;
   color: #718096;
   font-weight: 500;
 }
 
 @media (max-width: 768px) {
-  .modal-notificaciones-content {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .modal-notificaciones-content {
     max-width: 90vw;
     max-height: 85vh;
   }
 
-  .modal-notificaciones-header {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .modal-notificaciones-header {
     padding: 20px 16px 12px;
   }
 
-  .modal-notificaciones-header h2 {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .modal-notificaciones-header h2 {
     font-size: 18px;
   }
 
-  .modal-notificaciones-filtros {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .modal-notificaciones-filtros {
     padding: 12px 16px;
   }
 
-  .filtro-btn {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .filtro-btn {
     font-size: 11px;
     padding: 6px 10px;
   }
 
-  .notificacion-item {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .notificacion-item {
     padding: 12px 16px;
   }
 
-  .notificacion-contenido {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .notificacion-contenido {
     gap: 10px;
   }
 
-  .notificacion-icono {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .notificacion-icono {
     width: 32px;
     height: 32px;
   }
 
-  .notificacion-titulo {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .notificacion-titulo {
     font-size: 13px;
   }
 
-  .notificacion-mensaje {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .notificacion-mensaje {
     font-size: 12px;
   }
 
-  .modal-notificaciones-footer {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .modal-notificaciones-footer {
     padding: 12px 16px;
   }
 
-  .btn-marcar-todas span {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .btn-marcar-todas span {
     display: none;
   }
 }
 
 @media (max-width: 480px) {
-  .modal-notificaciones-overlay {
-    padding: 0.5rem;
-    align-items: flex-start;
-    padding-top: 2rem;
-  }
 
-  .modal-notificaciones-content {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .modal-notificaciones-content {
     max-width: 100%;
     max-height: 90vh;
     border-radius: 12px;
   }
 
-  .modal-notificaciones-header {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .modal-notificaciones-header {
     padding: 16px 12px 10px;
   }
 
-  .modal-notificaciones-header h2 {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .modal-notificaciones-header h2 {
     font-size: 16px;
   }
 
-  .header-info {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .header-info {
     gap: 8px;
   }
 
-  .btn-marcar-todas {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .btn-marcar-todas {
     padding: 6px 8px;
     font-size: 11px;
   }
 
-  .btn-marcar-todas span {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .btn-marcar-todas span {
     display: none;
   }
 
-  .modal-notificaciones-filtros {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .modal-notificaciones-filtros {
     padding: 10px 12px;
     gap: 6px;
   }
 
-  .filtro-btn {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .filtro-btn {
     font-size: 10px;
     padding: 6px 8px;
     gap: 4px;
   }
 
-  .filtro-contador {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .filtro-contador {
     font-size: 9px;
     min-width: 16px;
     padding: 1px 4px;
   }
 
-  .modal-notificaciones-lista {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .modal-notificaciones-lista {
     max-height: 350px;
   }
 
-  .notificacion-item {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .notificacion-item {
     padding: 10px 12px;
   }
 
-  .notificacion-contenido {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .notificacion-contenido {
     gap: 8px;
   }
 
-  .notificacion-icono {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .notificacion-icono {
     width: 28px;
     height: 28px;
   }
 
-  .notificacion-header-info {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .notificacion-header-info {
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
   }
 
-  .notificacion-titulo {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .notificacion-titulo {
     font-size: 12px;
     line-height: 1.4;
   }
 
-  .notificacion-meta {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .notificacion-meta {
     font-size: 10px;
     gap: 3px;
   }
 
-  .notificacion-mensaje {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .notificacion-mensaje {
     font-size: 11px;
     display: -webkit-box;
     -webkit-box-orient: vertical;
@@ -662,216 +648,208 @@
     max-height: 3.3em;
   }
 
-  .notificacion-datos {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .notificacion-datos {
     margin-top: 6px;
     gap: 4px;
   }
 
-  .dato-adicional {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .dato-adicional {
     font-size: 10px;
     padding: 2px 4px;
   }
 
-  .indicador-no-leida {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .indicador-no-leida {
     top: 14px;
     right: 8px;
     width: 6px;
     height: 6px;
   }
 
-  .menu-notificacion {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .menu-notificacion {
     right: -8px;
     min-width: 120px;
   }
 
-  .menu-item {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .menu-item {
     padding: 8px 10px;
     font-size: 11px;
     gap: 6px;
   }
 
-  .modal-notificaciones-footer {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .modal-notificaciones-footer {
     padding: 10px 12px;
   }
 
-  .btn-eliminar-todas {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .btn-eliminar-todas {
     font-size: 11px;
     padding: 6px 8px;
   }
 
-  .total-notificaciones {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .total-notificaciones {
     font-size: 11px;
   }
 
-  .lista-vacia {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .lista-vacia {
     padding: 40px 12px;
   }
 
-  .lista-vacia h3 {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .lista-vacia h3 {
     font-size: 16px;
   }
 
-  .lista-vacia p {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .lista-vacia p {
     font-size: 13px;
     max-width: 240px;
   }
 }
 
 @media (max-width: 320px) {
-  .modal-notificaciones-content {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .modal-notificaciones-content {
     border-radius: 8px;
   }
 
-  .modal-notificaciones-header {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .modal-notificaciones-header {
     padding: 12px 8px 8px;
   }
 
-  .modal-notificaciones-header h2 {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .modal-notificaciones-header h2 {
     font-size: 14px;
   }
 
-  .btn-cerrar-modal {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .btn-cerrar-modal {
     padding: 6px;
   }
 
-  .modal-notificaciones-filtros {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .modal-notificaciones-filtros {
     padding: 8px;
     gap: 4px;
   }
 
-  .filtro-btn {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .filtro-btn {
     font-size: 9px;
     padding: 4px 6px;
   }
 
-  .notificacion-item {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .notificacion-item {
     padding: 8px;
   }
 
-  .notificacion-icono {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .notificacion-icono {
     width: 24px;
     height: 24px;
   }
 
-  .notificacion-titulo {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .notificacion-titulo {
     font-size: 11px;
   }
 
-  .notificacion-mensaje {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .notificacion-mensaje {
     font-size: 10px;
   }
 
-  .modal-notificaciones-footer {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .modal-notificaciones-footer {
     padding: 8px;
   }
 
-  .menu-notificacion {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .menu-notificacion {
     min-width: 100px;
   }
 }
 
 @media (max-height: 500px) and (orientation: landscape) {
-  .modal-notificaciones-content {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .modal-notificaciones-content {
     max-height: 95vh;
   }
 
-  .modal-notificaciones-lista {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .modal-notificaciones-lista {
     max-height: 250px;
-  }
-
-  .modal-notificaciones-overlay {
-    padding: 0.25rem;
-    align-items: center;
-    padding-top: 0.25rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) * {
     animation-duration: 0.01ms;
     animation-iteration-count: 1;
     transition-duration: 0.01ms;
   }
 
-  .indicador-no-leida {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .indicador-no-leida {
     animation: none;
   }
 
-  .modal-notificaciones-content,
-  .modal-notificaciones-overlay,
-  .menu-notificacion {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .modal-notificaciones-content,
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .modal-notificaciones-overlay,
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .menu-notificacion {
     animation: none;
   }
 }
 
 @media (prefers-contrast: high) {
-  .modal-notificaciones-content {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .modal-notificaciones-content {
     border: 3px solid #000;
   }
 
-  .filtro-btn {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .filtro-btn {
     border-width: 3px;
   }
 
-  .filtro-btn.activo {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .filtro-btn.activo {
     border-color: #000;
     background: #000;
   }
 
-  .notificacion-item {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .notificacion-item {
     border-bottom: 2px solid #000;
   }
 
-  .notificacion-item.no-leida {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .notificacion-item.no-leida {
     border-left: 5px solid #000;
   }
 
-  .menu-notificacion {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .menu-notificacion {
     border: 2px solid #000;
   }
 }
 
-.modal-notificaciones-overlay,
-.modal-notificaciones-content,
-.menu-notificacion {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .modal-notificaciones-overlay,
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .modal-notificaciones-content,
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .menu-notificacion {
   transform: translateZ(0);
   backface-visibility: hidden;
 }
 
-.filtro-btn:focus-visible,
-.btn-menu-notificacion:focus-visible,
-.menu-item:focus-visible,
-.notificacion-item:focus-visible {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .filtro-btn:focus-visible,
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .btn-menu-notificacion:focus-visible,
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .menu-item:focus-visible,
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .notificacion-item:focus-visible {
   outline: 2px solid #3182ce;
   outline-offset: 2px;
 }
 
-.btn-marcar-todas:focus-visible,
-.btn-eliminar-todas:focus-visible {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .btn-marcar-todas:focus-visible,
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .btn-eliminar-todas:focus-visible {
   outline: 2px solid #ffffff;
   outline-offset: 2px;
 }
 
-.btn-cerrar-modal:focus-visible {
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .btn-cerrar-modal:focus-visible {
   outline: 2px solid #e53e3e;
   outline-offset: 2px;
 }
 
-@media (hover: hover) {}
-
 @media (hover: none) {
-  .notificacion-item:active {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .notificacion-item:active {
     background: #edf2f7;
     transform: scale(0.98);
   }
 
-  .filtro-btn:active {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .filtro-btn:active {
     transform: scale(0.95);
   }
 
-  .btn-marcar-todas:active,
-  .btn-eliminar-todas:active,
-  .btn-cerrar-modal:active {
+  :where([data-ui-component="generales-componentes-modalnotificaciones"]) .btn-marcar-todas:active,
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .btn-eliminar-todas:active,
+:where([data-ui-component="generales-componentes-modalnotificaciones"]) .btn-cerrar-modal:active {
     transform: scale(0.95);
   }
 }

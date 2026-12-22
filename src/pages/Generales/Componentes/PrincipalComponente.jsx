@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from 'react';
 import Sidebar from "./Sidebar";
 import Navbar from "./Navbar";
 import { useResponsive } from "../../../utils/useResponsive";
 import "./PrincipalComponente.css";
+import "../../../styles/ApplicationTheme.css";
 
 const PrincipalComponente = ({ children }) => {
   const [sidebarAbierto, setSidebarAbierto] = useState(false);

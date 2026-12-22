@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import ModalShell from "../../../components/ui/ModalShell.jsx";
+import { useState, useEffect } from 'react';
 import {
   X,
   Truck,
@@ -99,7 +100,7 @@ const ModalMantenimiento = ({
   const porcentajeUso = calcularPorcentajeUso();
 
   return (
-    <div className="modal-mant-overlay" onClick={onCerrar}>
+    <ModalShell owner="mantenimiento-modalesmantenimiento-modalmantenimiento" className="modal-mant-overlay" onClick={onCerrar}>
       <div className="modal-mant-contenido" onClick={(e) => e.stopPropagation()}>
         <div className="modal-mant-header">
           <div className="modal-mant-header-info">
@@ -346,7 +347,7 @@ const ModalMantenimiento = ({
           </button>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 export default ModalMantenimiento;

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from 'react';
 import { X, Download, FileText, Loader2, CheckCircle } from "lucide-react";
 
 const ModalGenerarCotizacion = ({

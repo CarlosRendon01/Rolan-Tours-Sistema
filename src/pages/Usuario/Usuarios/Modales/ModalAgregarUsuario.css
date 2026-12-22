@@ -1,15 +1,4 @@
-.modal-agregar-usuario-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 9999;
-  padding: 1rem;
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-overlay {
   animation: fadeIn 0.2s ease-out;
 }
 
@@ -22,7 +11,7 @@
   }
 }
 
-.modal-agregar-usuario-contenido {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-contenido {
   background: white;
   border-radius: 16px;
   width: 90%;
@@ -47,7 +36,7 @@
   }
 }
 
-.modal-agregar-usuario-header {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-header {
   padding: 2rem 2.5rem;
   border-bottom: 1px solid #e5e7eb;
   display: flex;
@@ -61,14 +50,14 @@
   z-index: 10;
 }
 
-.modal-agregar-usuario-header h2 {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-header h2 {
   margin: 0;
   font-size: 2rem;
   font-weight: 700;
   color: white;
 }
 
-.modal-agregar-usuario-btn-cerrar {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-btn-cerrar {
   background: rgba(255, 255, 255, 0.2);
   border: none;
   border-radius: 10px;
@@ -82,18 +71,18 @@
   transition: all 0.2s;
 }
 
-.modal-agregar-usuario-btn-cerrar:hover {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-btn-cerrar:hover {
   background: rgba(255, 255, 255, 0.3);
   transform: scale(1.05);
 }
 
-.modal-agregar-usuario-tabs {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-tabs {
   display: flex;
   border-bottom: 2px solid #e5e7eb;
   background: #f9fafb;
 }
 
-.modal-agregar-usuario-tab-button {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-tab-button {
   flex: 1;
   display: flex;
   align-items: center;
@@ -110,39 +99,39 @@
   border-bottom: 3px solid transparent;
 }
 
-.modal-agregar-usuario-tab-button:hover {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-tab-button:hover {
   background: rgba(16, 185, 129, 0.05);
   color: #080bd8;
 }
 
-.modal-agregar-usuario-tab-button.active {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-tab-button.active {
   color: #080bd8;
   background: white;
   border-bottom-color: #080bd8;
 }
 
-.modal-agregar-usuario-form {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-form {
   flex: 1;
   overflow-y: auto;
   padding: 2.5rem;
 }
 
-.modal-agregar-usuario-form-grid {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-form-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1.5rem;
 }
 
-.modal-agregar-usuario-form-group {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-form-group {
   display: flex;
   flex-direction: column;
 }
 
-.modal-agregar-usuario-form-group-full {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-form-group-full {
   grid-column: 1 / -1;
 }
 
-.modal-agregar-usuario-form-group label {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-form-group label {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -152,12 +141,12 @@
   color: #374151;
 }
 
-.modal-agregar-usuario-required {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-required {
   color: #080bd8;
   font-weight: 600;
 }
 
-.modal-agregar-usuario-form-group input {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-form-group input {
   width: 100%;
   padding: 0.875rem 1rem;
   border: 2px solid #d1d5db;
@@ -169,32 +158,32 @@
   font-family: inherit;
 }
 
-.modal-agregar-usuario-form-group input:hover {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-form-group input:hover {
   border-color: #9ca3af;
 }
 
-.modal-agregar-usuario-form-group input:focus {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-form-group input:focus {
   border-color: #080bd8;
   box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
 }
 
-.modal-agregar-usuario-input-error {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-input-error {
   border-color: #ef4444;
 }
 
-.modal-agregar-usuario-input-error:focus {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-input-error:focus {
   border-color: #ef4444;
   box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
 }
 
-.modal-agregar-usuario-error-mensaje {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-error-mensaje {
   margin: 0.5rem 0 0 0;
   font-size: 0.875rem;
   color: #ef4444;
   font-weight: 500;
 }
 
-.modal-agregar-usuario-roles-header {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-roles-header {
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -205,25 +194,25 @@
   border-left: 4px solid #080bd8;
 }
 
-.modal-agregar-usuario-roles-header svg {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-roles-header svg {
   color: #080bd8;
   flex-shrink: 0;
 }
 
-.modal-agregar-usuario-roles-header h3 {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-roles-header h3 {
   margin: 0;
   font-size: 1.25rem;
   font-weight: 700;
   color: #06165f;
 }
 
-.modal-agregar-usuario-roles-header p {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-roles-header p {
   margin: 0.25rem 0 0 0;
   font-size: 0.875rem;
   color: #080bd8;
 }
 
-.modal-agregar-usuario-sin-roles {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-sin-roles {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -233,19 +222,19 @@
   color: #9ca3af;
 }
 
-.modal-agregar-usuario-sin-roles svg {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-sin-roles svg {
   margin-bottom: 1rem;
   opacity: 0.5;
 }
 
-.modal-agregar-usuario-roles-grid {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-roles-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 1rem;
   margin-top: 1rem;
 }
 
-.modal-agregar-usuario-rol-card {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-rol-card {
   display: flex;
   gap: 1rem;
   padding: 1.25rem;
@@ -256,48 +245,48 @@
   transition: all 0.2s;
 }
 
-.modal-agregar-usuario-rol-card:hover {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-rol-card:hover {
   border-color: #080bd8;
   background: #d1fae5;
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
 }
 
-.modal-agregar-usuario-rol-card.seleccionado {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-rol-card.seleccionado {
   border-color: #080bd8;
   background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
   box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
 }
 
-.modal-agregar-usuario-rol-checkbox {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-rol-checkbox {
   flex-shrink: 0;
   color: #9ca3af;
   transition: color 0.2s;
 }
 
-.modal-agregar-usuario-rol-card.seleccionado .modal-agregar-usuario-rol-checkbox {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-rol-card.seleccionado .modal-agregar-usuario-rol-checkbox {
   color: #080bd8;
 }
 
-.modal-agregar-usuario-rol-info {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-rol-info {
   flex: 1;
 }
 
-.modal-agregar-usuario-rol-info h4 {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-rol-info h4 {
   margin: 0 0 0.5rem 0;
   font-size: 1rem;
   font-weight: 700;
   color: #1f2937;
 }
 
-.modal-agregar-usuario-rol-info p {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-rol-info p {
   margin: 0 0 0.75rem 0;
   font-size: 0.875rem;
   color: #6b7280;
   line-height: 1.4;
 }
 
-.modal-agregar-usuario-rol-permisos {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-rol-permisos {
   display: inline-block;
   padding: 0.25rem 0.75rem;
   background: #f3f4f6;
@@ -307,12 +296,12 @@
   border-radius: 6px;
 }
 
-.modal-agregar-usuario-rol-card.seleccionado .modal-agregar-usuario-rol-permisos {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-rol-card.seleccionado .modal-agregar-usuario-rol-permisos {
   background: #080bd8;
   color: white;
 }
 
-.modal-agregar-usuario-footer {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-footer {
   padding: 2rem 2.5rem;
   border-top: 1px solid #e5e7eb;
   display: flex;
@@ -323,13 +312,13 @@
   border-bottom-right-radius: 16px;
 }
 
-.modal-agregar-usuario-botones-izquierda,
-.modal-agregar-usuario-botones-derecha {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-botones-izquierda,
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-botones-derecha {
   display: flex;
   gap: 1rem;
 }
 
-.modal-agregar-usuario-btn-cancelar {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-btn-cancelar {
   padding: 0.875rem 2rem;
   border: 2px solid #ffffff;
   background: white;
@@ -341,13 +330,13 @@
   transition: all 0.2s;
 }
 
-.modal-agregar-usuario-btn-cancelar:hover {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-btn-cancelar:hover {
   background: #ef4444;
   border-color: #ef4444;
   color: white;
 }
 
-.modal-agregar-usuario-btn-guardar {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-btn-guardar {
   display: flex;
   align-items: center;
   gap: 0.625rem;
@@ -363,19 +352,19 @@
   box-shadow: 0 4px 12px rgba(16, 27, 185, 0.25);
 }
 
-.modal-agregar-usuario-btn-guardar:hover {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-btn-guardar:hover {
   background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
   transform: translateY(-1px);
   box-shadow: 0 6px 20px rgba(16, 19, 185, 0.35);
 }
 
-.modal-agregar-usuario-btn-guardar.loading {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-btn-guardar.loading {
   position: relative;
   color: transparent;
   pointer-events: none;
 }
 
-.modal-agregar-usuario-btn-guardar.loading::after {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-btn-guardar.loading::after {
   content: "";
   position: absolute;
   width: 16px;
@@ -396,34 +385,34 @@
   }
 }
 
-.modal-agregar-usuario-form::-webkit-scrollbar {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-form::-webkit-scrollbar {
   width: 6px;
 }
 
-.modal-agregar-usuario-form::-webkit-scrollbar-track {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-form::-webkit-scrollbar-track {
   background: #f1f5f9;
 }
 
-.modal-agregar-usuario-form::-webkit-scrollbar-thumb {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-form::-webkit-scrollbar-thumb {
   background: #cbd5e1;
   border-radius: 3px;
 }
 
-.modal-agregar-usuario-form::-webkit-scrollbar-thumb:hover {
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-form::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
 
 @media (max-width: 768px) {
-  .modal-agregar-usuario-form-grid {
+  :where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-form-grid {
     grid-template-columns: 1fr;
   }
 
-  .modal-agregar-usuario-footer {
+  :where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-footer {
     flex-direction: column-reverse;
   }
 
-  .modal-agregar-usuario-botones-izquierda,
-  .modal-agregar-usuario-botones-derecha {
+  :where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-botones-izquierda,
+:where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-botones-derecha {
     width: 100%;
   }
 }

@@ -1,3 +1,5 @@
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
+import Form from "../../../../components/ui/Form.jsx";
 import { useState, useCallback } from 'react';
 import { X, Save, Car, FileText, Image } from 'lucide-react';
 import Swal from 'sweetalert2';
@@ -608,7 +610,7 @@ const ModalVehiculo = ({ onGuardar, onCerrar }) => {
   );
 
   return (
-    <div className="modal-agregar-overlay" onClick={onCerrar}>
+    <ModalShell owner="operaciones-vehiculos-modalesvehiculos-modalvehiculo" className="modal-agregar-overlay" onClick={onCerrar}>
       <div className="modal-agregar-contenido modal-agregar-xl" onClick={(e) => e.stopPropagation()}>
         <div className="modal-agregar-header">
           <h2>Agregar Nuevo Vehículo</h2>
@@ -644,11 +646,11 @@ const ModalVehiculo = ({ onGuardar, onCerrar }) => {
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="modal-agregar-form">
+        <Form onSubmit={handleSubmit} className="modal-agregar-form">
           {seccionActiva === 'basicos' && renderSeccionBasicos()}
           {seccionActiva === 'adicionales' && renderSeccionAdicionales()}
           {seccionActiva === 'documentos' && renderSeccionDocumentos()}
-        </form>
+        </Form>
 
         <div className="modal-agregar-footer">
           <div className="modal-agregar-botones-izquierda">
@@ -669,7 +671,7 @@ const ModalVehiculo = ({ onGuardar, onCerrar }) => {
           </div>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 export default ModalVehiculo;

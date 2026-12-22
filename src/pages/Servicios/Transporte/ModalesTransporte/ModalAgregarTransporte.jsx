@@ -1,3 +1,6 @@
+import Select from "../../../../components/ui/Select.jsx";
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
+import Form from "../../../../components/ui/Form.jsx";
 import { useState, useCallback } from 'react';
 import { X, Save, Truck, Package, DollarSign, MapPin, FileText } from 'lucide-react';
 import Swal from 'sweetalert2';
@@ -267,7 +270,7 @@ const ModalAgregarTransporte = ({ onGuardar, onCerrar, proveedores = [] }) => {
         <label htmlFor="tipo_transporte">
           Tipo de Transporte <span className="modal-transporte-required">*</span>
         </label>
-        <select
+        <Select
           id="tipo_transporte"
           name="tipo_transporte"
           value={formData.tipo_transporte}
@@ -278,7 +281,7 @@ const ModalAgregarTransporte = ({ onGuardar, onCerrar, proveedores = [] }) => {
           {tiposTransporte.map(tipo => (
             <option key={tipo} value={tipo}>{tipo}</option>
           ))}
-        </select>
+        </Select>
         <MensajeError nombreCampo="tipo_transporte" />
       </div>
 
@@ -339,7 +342,7 @@ const ModalAgregarTransporte = ({ onGuardar, onCerrar, proveedores = [] }) => {
         <label htmlFor="tipo_paquete">
           Tipo de Paquete <span className="modal-transporte-required">*</span>
         </label>
-        <select
+        <Select
           id="tipo_paquete"
           name="tipo_paquete"
           value={formData.tipo_paquete}
@@ -350,7 +353,7 @@ const ModalAgregarTransporte = ({ onGuardar, onCerrar, proveedores = [] }) => {
           {tiposPaquete.map(tipo => (
             <option key={tipo} value={tipo}>{tipo}</option>
           ))}
-        </select>
+        </Select>
         <MensajeError nombreCampo="tipo_paquete" />
       </div>
 
@@ -390,7 +393,7 @@ const ModalAgregarTransporte = ({ onGuardar, onCerrar, proveedores = [] }) => {
         <label htmlFor="moneda">
           Moneda <span className="modal-transporte-required">*</span>
         </label>
-        <select
+        <Select
           id="moneda"
           name="moneda"
           value={formData.moneda}
@@ -400,7 +403,7 @@ const ModalAgregarTransporte = ({ onGuardar, onCerrar, proveedores = [] }) => {
           {monedas.map(moneda => (
             <option key={moneda} value={moneda}>{moneda}</option>
           ))}
-        </select>
+        </Select>
         <MensajeError nombreCampo="moneda" />
       </div>
 
@@ -440,7 +443,7 @@ const ModalAgregarTransporte = ({ onGuardar, onCerrar, proveedores = [] }) => {
         <label htmlFor="empresa_proveedora_id">
           Proveedor
         </label>
-        <select
+        <Select
           id="empresa_proveedora_id"
           name="empresa_proveedora_id"
           value={formData.empresa_proveedora_id}
@@ -452,7 +455,7 @@ const ModalAgregarTransporte = ({ onGuardar, onCerrar, proveedores = [] }) => {
               {proveedor.nombre_razon_social || proveedor.nombre}
             </option>
           ))}
-        </select>
+        </Select>
       </div>
 
       <div className="modal-transporte-form-group">
@@ -509,7 +512,7 @@ const ModalAgregarTransporte = ({ onGuardar, onCerrar, proveedores = [] }) => {
         <label htmlFor="estado">
           Estado
         </label>
-        <select
+        <Select
           id="estado"
           name="estado"
           value={formData.estado}
@@ -518,7 +521,7 @@ const ModalAgregarTransporte = ({ onGuardar, onCerrar, proveedores = [] }) => {
           {estados.map(estado => (
             <option key={estado} value={estado}>{estado}</option>
           ))}
-        </select>
+        </Select>
       </div>
 
       <div className="modal-transporte-form-group">
@@ -559,7 +562,7 @@ const ModalAgregarTransporte = ({ onGuardar, onCerrar, proveedores = [] }) => {
   );
 
   return (
-    <div className="modal-transporte-overlay" onClick={onCerrar}>
+    <ModalShell owner="servicios-transporte-modalestransporte-modalagregartransporte" className="modal-transporte-overlay" onClick={onCerrar}>
       <div className="modal-transporte-contenido modal-transporte-xl" onClick={(e) => e.stopPropagation()}>
         <div className="modal-transporte-header">
           <h2>Agregar Nuevo Servicio de Transporte</h2>
@@ -603,12 +606,12 @@ const ModalAgregarTransporte = ({ onGuardar, onCerrar, proveedores = [] }) => {
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="modal-transporte-form">
+        <Form onSubmit={handleSubmit} className="modal-transporte-form">
           {seccionActiva === 'generales' && renderSeccionGenerales()}
           {seccionActiva === 'paquete' && renderSeccionPaquete()}
           {seccionActiva === 'ubicacion' && renderSeccionUbicacion()}
           {seccionActiva === 'documentos' && renderSeccionDocumentos()}
-        </form>
+        </Form>
 
         <div className="modal-transporte-footer">
           <div className="modal-transporte-botones-izquierda">
@@ -629,7 +632,7 @@ const ModalAgregarTransporte = ({ onGuardar, onCerrar, proveedores = [] }) => {
           </div>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 export default ModalAgregarTransporte;

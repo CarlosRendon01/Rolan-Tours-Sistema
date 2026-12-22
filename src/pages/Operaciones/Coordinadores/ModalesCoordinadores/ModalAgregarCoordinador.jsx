@@ -1,3 +1,6 @@
+import Select from "../../../../components/ui/Select.jsx";
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
+import Form from "../../../../components/ui/Form.jsx";
 import { useState, useCallback } from 'react';
 import { X, Save, User, Phone, Mail, Briefcase, FileText, Image } from 'lucide-react';
 import Swal from 'sweetalert2';
@@ -433,7 +436,7 @@ const ModalAgregarCoordinador = ({ onGuardar, onCerrar }) => {
         <label htmlFor="coord-institucion_seguro">
           Institución de Seguro <span className="modal-coord-required">*</span>
         </label>
-        <select
+        <Select
           id="coord-institucion_seguro"
           name="institucion_seguro"
           value={formData.institucion_seguro}
@@ -446,7 +449,7 @@ const ModalAgregarCoordinador = ({ onGuardar, onCerrar }) => {
           <option value="Seguro Popular">Seguro Popular</option>
           <option value="Privado">Privado</option>
           <option value="Otro">Otro</option>
-        </select>
+        </Select>
         <MensajeError nombreCampo="institucion_seguro" />
       </div>
 
@@ -554,7 +557,7 @@ const ModalAgregarCoordinador = ({ onGuardar, onCerrar }) => {
         <label htmlFor="coord-certificacion_oficial">
           Certificación Oficial <span className="modal-coord-required">*</span>
         </label>
-        <select
+        <Select
           id="coord-certificacion_oficial"
           name="certificacion_oficial"
           value={formData.certificacion_oficial ? 'si' : 'no'}
@@ -569,7 +572,7 @@ const ModalAgregarCoordinador = ({ onGuardar, onCerrar }) => {
         >
           <option value="no">No</option>
           <option value="si">Sí</option>
-        </select>
+        </Select>
         <MensajeError nombreCampo="certificacion_oficial" />
       </div>
 
@@ -677,7 +680,7 @@ const ModalAgregarCoordinador = ({ onGuardar, onCerrar }) => {
   );
 
   return (
-    <div className="modal-coord-overlay" onClick={onCerrar}>
+    <ModalShell owner="operaciones-coordinadores-modalescoordinadores-modalagregarcoordinador" className="modal-coord-overlay" onClick={onCerrar}>
       <div className="modal-coord-contenido modal-coord-xl" onClick={(e) => e.stopPropagation()}>
         <div className="modal-coord-header">
           <h2>Agregar Nuevo Coordinador</h2>
@@ -713,11 +716,11 @@ const ModalAgregarCoordinador = ({ onGuardar, onCerrar }) => {
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="modal-coord-form">
+        <Form onSubmit={handleSubmit} className="modal-coord-form">
           {seccionActiva === 'principal' && renderSeccionPrincipal()}
           {seccionActiva === 'laboral' && renderSeccionLaboral()}
           {seccionActiva === 'documentos' && renderSeccionDocumentos()}
-        </form>
+        </Form>
 
         <div className="modal-coord-footer">
           <div className="modal-coord-botones-izquierda">
@@ -738,7 +741,7 @@ const ModalAgregarCoordinador = ({ onGuardar, onCerrar }) => {
           </div>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 export default ModalAgregarCoordinador;

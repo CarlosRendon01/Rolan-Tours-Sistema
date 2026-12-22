@@ -1,17 +1,3 @@
-.modal-eliminar-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.7);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-  backdrop-filter: blur(6px);
-}
-
 @keyframes modalEliminarFadeIn {
   from {
     opacity: 0;
@@ -21,7 +7,7 @@
   }
 }
 
-.modal-eliminar-contenedor {
+:where([data-ui-component="documentos-contratos-modales-modaleliminardefinitivo"]) .modal-eliminar-contenedor {
   background: white;
   border-radius: 16px;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
@@ -46,7 +32,7 @@
   }
 }
 
-.modal-eliminar-header {
+:where([data-ui-component="documentos-contratos-modales-modaleliminardefinitivo"]) .modal-eliminar-header {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -55,7 +41,7 @@
   background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
 }
 
-.modal-eliminar-icono-header {
+:where([data-ui-component="documentos-contratos-modales-modaleliminardefinitivo"]) .modal-eliminar-icono-header {
   width: 48px;
   height: 48px;
   border-radius: 12px;
@@ -78,11 +64,11 @@
   }
 }
 
-.modal-eliminar-titulo-seccion {
+:where([data-ui-component="documentos-contratos-modales-modaleliminardefinitivo"]) .modal-eliminar-titulo-seccion {
   flex: 1;
 }
 
-.modal-eliminar-titulo {
+:where([data-ui-component="documentos-contratos-modales-modaleliminardefinitivo"]) .modal-eliminar-titulo {
   font-size: 20px;
   font-weight: 700;
   color: #7f1d1d;
@@ -90,14 +76,14 @@
   line-height: 1.3;
 }
 
-.modal-eliminar-subtitulo {
+:where([data-ui-component="documentos-contratos-modales-modaleliminardefinitivo"]) .modal-eliminar-subtitulo {
   font-size: 13px;
   color: #991b1b;
   margin: 4px 0 0 0;
   font-weight: 500;
 }
 
-.modal-eliminar-boton-cerrar {
+:where([data-ui-component="documentos-contratos-modales-modaleliminardefinitivo"]) .modal-eliminar-boton-cerrar {
   width: 36px;
   height: 36px;
   border-radius: 8px;
@@ -112,18 +98,18 @@
   flex-shrink: 0;
 }
 
-.modal-eliminar-boton-cerrar:hover {
+:where([data-ui-component="documentos-contratos-modales-modaleliminardefinitivo"]) .modal-eliminar-boton-cerrar:hover {
   background: #fef2f2;
   color: #dc2626;
 }
 
-.modal-eliminar-contenido {
+:where([data-ui-component="documentos-contratos-modales-modaleliminardefinitivo"]) .modal-eliminar-contenido {
   flex: 1;
   overflow-y: auto;
   padding: 24px;
 }
 
-.modal-eliminar-alerta {
+:where([data-ui-component="documentos-contratos-modales-modaleliminardefinitivo"]) .modal-eliminar-alerta {
   display: flex;
   gap: 12px;
   padding: 16px;
@@ -146,36 +132,36 @@
   }
 }
 
-.modal-eliminar-alerta svg {
+:where([data-ui-component="documentos-contratos-modales-modaleliminardefinitivo"]) .modal-eliminar-alerta svg {
   color: #dc2626;
   flex-shrink: 0;
   margin-top: 2px;
 }
 
-.modal-eliminar-alerta-content {
+:where([data-ui-component="documentos-contratos-modales-modaleliminardefinitivo"]) .modal-eliminar-alerta-content {
   flex: 1;
 }
 
-.modal-eliminar-alerta-titulo {
+:where([data-ui-component="documentos-contratos-modales-modaleliminardefinitivo"]) .modal-eliminar-alerta-titulo {
   font-size: 14px;
   font-weight: 700;
   color: #991b1b;
   margin: 0 0 6px 0;
 }
 
-.modal-eliminar-alerta-texto {
+:where([data-ui-component="documentos-contratos-modales-modaleliminardefinitivo"]) .modal-eliminar-alerta-texto {
   font-size: 13px;
   color: #7f1d1d;
   margin: 0;
   line-height: 1.6;
 }
 
-.modal-eliminar-alerta-texto strong {
+:where([data-ui-component="documentos-contratos-modales-modaleliminardefinitivo"]) .modal-eliminar-alerta-texto strong {
   font-weight: 700;
   text-decoration: underline;
 }
 
-.modal-eliminar-alerta-cerrar {
+:where([data-ui-component="documentos-contratos-modales-modaleliminardefinitivo"]) .modal-eliminar-alerta-cerrar {
   position: absolute;
   top: 12px;
   right: 12px;
@@ -192,12 +178,12 @@
   transition: all 0.2s ease;
 }
 
-.modal-eliminar-alerta-cerrar:hover {
+:where([data-ui-component="documentos-contratos-modales-modaleliminardefinitivo"]) .modal-eliminar-alerta-cerrar:hover {
   background: #fecaca;
   color: #7f1d1d;
 }
 
-.modal-eliminar-recibo-info {
+:where([data-ui-component="documentos-contratos-modales-modaleliminardefinitivo"]) .modal-eliminar-recibo-info {
   background: #fef2f2;
   border: 2px solid #fecaca;
   border-radius: 12px;
@@ -205,7 +191,7 @@
   margin-bottom: 24px;
 }
 
-.modal-eliminar-info-item {
+:where([data-ui-component="documentos-contratos-modales-modaleliminardefinitivo"]) .modal-eliminar-info-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -213,30 +199,30 @@
   border-bottom: 1px solid #fecaca;
 }
 
-.modal-eliminar-info-item:last-child {
+:where([data-ui-component="documentos-contratos-modales-modaleliminardefinitivo"]) .modal-eliminar-info-item:last-child {
   border-bottom: none;
 }
 
-.modal-eliminar-info-label {
+:where([data-ui-component="documentos-contratos-modales-modaleliminardefinitivo"]) .modal-eliminar-info-label {
   font-size: 13px;
   font-weight: 500;
   color: #991b1b;
 }
 
-.modal-eliminar-info-value {
+:where([data-ui-component="documentos-contratos-modales-modaleliminardefinitivo"]) .modal-eliminar-info-value {
   font-size: 14px;
   font-weight: 600;
   color: #7f1d1d;
   text-align: right;
 }
 
-.modal-eliminar-info-value.modal-eliminar-destacado {
+:where([data-ui-component="documentos-contratos-modales-modaleliminardefinitivo"]) .modal-eliminar-info-value.modal-eliminar-destacado {
   color: #dc2626;
   font-size: 16px;
   font-weight: 700;
 }
 
-.modal-eliminar-footer {
+:where([data-ui-component="documentos-contratos-modales-modaleliminardefinitivo"]) .modal-eliminar-footer {
   display: flex;
   gap: 12px;
   padding: 20px 24px;
@@ -244,8 +230,8 @@
   background: #fef2f2;
 }
 
-.modal-eliminar-boton-secundario,
-.modal-eliminar-boton-peligro {
+:where([data-ui-component="documentos-contratos-modales-modaleliminardefinitivo"]) .modal-eliminar-boton-secundario,
+:where([data-ui-component="documentos-contratos-modales-modaleliminardefinitivo"]) .modal-eliminar-boton-peligro {
   flex: 1;
   padding: 12px 20px;
   border-radius: 8px;
@@ -260,31 +246,31 @@
   border: none;
 }
 
-.modal-eliminar-boton-secundario {
+:where([data-ui-component="documentos-contratos-modales-modaleliminardefinitivo"]) .modal-eliminar-boton-secundario {
   background: white;
   color: #64748b;
   border: 1px solid #d1d5db;
 }
 
-.modal-eliminar-boton-secundario:hover:not(:disabled) {
+:where([data-ui-component="documentos-contratos-modales-modaleliminardefinitivo"]) .modal-eliminar-boton-secundario:hover:not(:disabled) {
   background: #f9fafb;
   border-color: #9ca3af;
   color: #1e293b;
 }
 
-.modal-eliminar-boton-peligro {
+:where([data-ui-component="documentos-contratos-modales-modaleliminardefinitivo"]) .modal-eliminar-boton-peligro {
   background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
   color: white;
   box-shadow: 0 4px 6px -1px rgba(239, 68, 68, 0.3);
 }
 
-.modal-eliminar-boton-peligro:hover:not(:disabled) {
+:where([data-ui-component="documentos-contratos-modales-modaleliminardefinitivo"]) .modal-eliminar-boton-peligro:hover:not(:disabled) {
   transform: translateY(-2px);
   box-shadow: 0 8px 16px rgba(239, 68, 68, 0.4);
 }
 
-.modal-eliminar-boton-secundario:disabled,
-.modal-eliminar-boton-peligro:disabled {
+:where([data-ui-component="documentos-contratos-modales-modaleliminardefinitivo"]) .modal-eliminar-boton-secundario:disabled,
+:where([data-ui-component="documentos-contratos-modales-modaleliminardefinitivo"]) .modal-eliminar-boton-peligro:disabled {
   opacity: 0.5;
   cursor: not-allowed;
   transform: none !important;
@@ -303,39 +289,39 @@
 }
 
 @media (max-width: 640px) {
-  .modal-eliminar-contenedor {
+  :where([data-ui-component="documentos-contratos-modales-modaleliminardefinitivo"]) .modal-eliminar-contenedor {
     width: 95%;
     max-height: 95vh;
   }
 
-  .modal-eliminar-header {
+  :where([data-ui-component="documentos-contratos-modales-modaleliminardefinitivo"]) .modal-eliminar-header {
     padding: 20px;
   }
 
-  .modal-eliminar-contenido {
+  :where([data-ui-component="documentos-contratos-modales-modaleliminardefinitivo"]) .modal-eliminar-contenido {
     padding: 20px;
   }
 
-  .modal-eliminar-titulo {
+  :where([data-ui-component="documentos-contratos-modales-modaleliminardefinitivo"]) .modal-eliminar-titulo {
     font-size: 18px;
   }
 
-  .modal-eliminar-info-item {
+  :where([data-ui-component="documentos-contratos-modales-modaleliminardefinitivo"]) .modal-eliminar-info-item {
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
   }
 
-  .modal-eliminar-info-value {
+  :where([data-ui-component="documentos-contratos-modales-modaleliminardefinitivo"]) .modal-eliminar-info-value {
     text-align: left;
   }
 
-  .modal-eliminar-footer {
+  :where([data-ui-component="documentos-contratos-modales-modaleliminardefinitivo"]) .modal-eliminar-footer {
     flex-direction: column;
     padding: 16px 20px;
   }
 
-  .modal-eliminar-alerta {
+  :where([data-ui-component="documentos-contratos-modales-modaleliminardefinitivo"]) .modal-eliminar-alerta {
     padding: 14px;
   }
 }

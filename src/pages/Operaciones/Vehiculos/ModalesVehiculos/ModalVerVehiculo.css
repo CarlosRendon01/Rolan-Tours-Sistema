@@ -1,15 +1,4 @@
-.mvv-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(4px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-overlay {
   animation: mvvFadeIn 0.2s ease;
 }
 
@@ -23,7 +12,7 @@
   }
 }
 
-.mvv-contenido {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-contenido {
   background: white;
   border-radius: 16px;
   max-width: 1200px;
@@ -50,7 +39,7 @@
   }
 }
 
-.mvv-header {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-header {
   padding: 2rem;
   border-bottom: 1px solid #006eff;
   display: flex;
@@ -64,34 +53,34 @@
 }
 
 
-.mvv-header-contenido {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-header-contenido {
   display: flex;
   align-items: center;
   gap: 1rem;
 }
 
-.mvv-icono-header {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-icono-header {
   color: #ffffff !important;
   background: rgba(255, 255, 255, 0.2) !important;
   padding: 12px;
   border-radius: 12px;
 }
 
-.mvv-header-contenido h2 {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-header-contenido h2 {
   margin: 0;
   font-size: 1.5rem;
   color: #ffffff !important;
   font-weight: 700;
 }
 
-.mvv-subtitulo {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-subtitulo {
   color: #e2e8f0 !important;
   font-size: 0.9rem;
   margin: 0.25rem 0 0 0;
   font-weight: 500;
 }
 
-.mvv-btn-cerrar {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-btn-cerrar {
   background: #f1f5f9;
   border: none;
   width: 40px;
@@ -105,48 +94,48 @@
   color: #64748b;
 }
 
-.mvv-btn-cerrar:hover {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-btn-cerrar:hover {
   background: #e2e8f0;
   color: #1e293b;
 }
 
-.mvv-body {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-body {
   padding: 2rem;
   overflow-y: auto;
   flex: 1;
 }
 
-.mvv-body::-webkit-scrollbar {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-body::-webkit-scrollbar {
   width: 8px;
 }
 
-.mvv-body::-webkit-scrollbar-track {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-body::-webkit-scrollbar-track {
   background: #f1f5f9;
 }
 
-.mvv-body::-webkit-scrollbar-thumb {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-body::-webkit-scrollbar-thumb {
   background: #cbd5e1;
   border-radius: 4px;
 }
 
-.mvv-body::-webkit-scrollbar-thumb:hover {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-body::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
 
-.mvv-contenido-principal {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-contenido-principal {
   display: grid;
   grid-template-columns: 1fr 380px;
   gap: 2rem;
   margin-bottom: 2rem;
 }
 
-.mvv-columna-izquierda {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-columna-izquierda {
   display: flex;
   flex-direction: column;
   gap: 2rem;
 }
 
-.mvv-vehiculo-hero {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-vehiculo-hero {
   background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
   border-radius: 16px;
   padding: 2rem;
@@ -161,7 +150,7 @@
 }
 
 
-.mvv-vehiculo-hero::before {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-vehiculo-hero::before {
   content: '';
   position: absolute;
   top: -50%;
@@ -171,12 +160,12 @@
   border-radius: 50%;
 }
 
-.mvv-vehiculo-hero-content {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-vehiculo-hero-content {
   position: relative;
   z-index: 1;
 }
 
-.mvv-vehiculo-titulo {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-vehiculo-titulo {
   font-size: 1.75rem;
   font-weight: 700;
   margin: 0 0 0.5rem 0;
@@ -184,19 +173,19 @@
 }
 
 
-.mvv-vehiculo-subtitulo {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-vehiculo-subtitulo {
   color: #313233;
   font-size: 1rem;
   margin: 0 0 2rem 0;
 }
 
-.mvv-specs-grid {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-specs-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
 }
 
-.mvv-vehiculo-imagen-container {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-vehiculo-imagen-container {
   position: relative;
   z-index: 1;
   display: flex;
@@ -208,7 +197,7 @@
   border: 2px solid rgba(59, 57, 57, 0.1);
 }
 
-.mvv-vehiculo-imagen {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-vehiculo-imagen {
   width: 100%;
   height: auto;
   max-height: 180px;
@@ -216,7 +205,7 @@
   filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
 }
 
-.mvv-vehiculo-sin-imagen {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-vehiculo-sin-imagen {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -228,17 +217,17 @@
   padding: 2rem;
 }
 
-.mvv-vehiculo-sin-imagen svg {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-vehiculo-sin-imagen svg {
   opacity: 0.5;
 }
 
-.mvv-spec-item {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-spec-item {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
 }
 
-.mvv-spec-label {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-spec-label {
   color: #696a6d;
   font-size: 0.75rem;
   text-transform: uppercase;
@@ -246,17 +235,17 @@
   font-weight: 600;
 }
 
-.mvv-spec-valor {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-spec-valor {
   color: rgb(56, 52, 52);
   font-size: 1.25rem;
   font-weight: 700;
 }
 
-.mvv-seccion-detalles {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-seccion-detalles {
   margin-bottom: 2rem;
 }
 
-.mvv-titulo-seccion {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-titulo-seccion {
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -268,17 +257,17 @@
   border-bottom: 2px solid #e2e8f0;
 }
 
-.mvv-titulo-seccion svg {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-titulo-seccion svg {
   color: #3b82f6;
 }
 
-.mvv-detalles-grid {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-detalles-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
 }
 
-.mvv-detalle-item {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-detalle-item {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 12px;
@@ -286,20 +275,20 @@
   transition: all 0.2s;
 }
 
-.mvv-detalle-item:hover {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-detalle-item:hover {
   background: white;
   border-color: #cbd5e1;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
 }
 
-.mvv-detalle-header {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-detalle-header {
   display: flex;
   align-items: center;
   gap: 0.75rem;
   margin-bottom: 0.5rem;
 }
 
-.mvv-detalle-icono {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-detalle-icono {
   width: 36px;
   height: 36px;
   background: white;
@@ -311,7 +300,7 @@
   flex-shrink: 0;
 }
 
-.mvv-detalle-label {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-detalle-label {
   font-size: 0.8rem;
   color: #64748b;
   font-weight: 600;
@@ -319,7 +308,7 @@
   letter-spacing: 0.3px;
 }
 
-.mvv-detalle-valor {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-detalle-valor {
   font-size: 1.1rem;
   color: #1e293b;
   font-weight: 700;
@@ -327,17 +316,17 @@
   margin-top: 0.25rem;
 }
 
-.mvv-detalle-valor.destacado {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-detalle-valor.destacado {
   color: #3b82f6;
 }
 
-.mvv-columna-derecha {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-columna-derecha {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
 }
 
-.mvv-card-estadistica {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-card-estadistica {
   background: white;
   border: 1px solid #e2e8f0;
   border-radius: 16px;
@@ -345,7 +334,7 @@
   box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
 }
 
-.mvv-card-header {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-card-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -354,7 +343,7 @@
   border-bottom: 1px solid #f1f5f9;
 }
 
-.mvv-card-titulo {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-card-titulo {
   font-size: 0.85rem;
   font-weight: 700;
   color: #64748b;
@@ -363,17 +352,17 @@
   margin: 0;
 }
 
-.mvv-card-icono {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-card-icono {
   color: #94a3b8;
 }
 
-.mvv-costos-lista {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-costos-lista {
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
 
-.mvv-costo-item {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-costo-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -382,78 +371,78 @@
   border-radius: 10px;
 }
 
-.mvv-costo-label {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-costo-label {
   font-size: 0.9rem;
   color: #64748b;
   font-weight: 600;
 }
 
-.mvv-costo-valor {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-costo-valor {
   font-size: 1.1rem;
   color: #1e293b;
   font-weight: 700;
 }
 
-.mvv-costo-total {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-costo-total {
   background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
   color: white;
   margin-top: 0.5rem;
 }
 
-.mvv-costo-total .mvv-costo-label {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-costo-total .mvv-costo-label {
   color: white;
   font-size: 0.95rem;
 }
 
-.mvv-costo-total .mvv-costo-valor {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-costo-total .mvv-costo-valor {
   color: white;
   font-size: 1.5rem;
 }
 
-.mvv-stat-bar-container {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-stat-bar-container {
   margin-top: 1rem;
 }
 
-.mvv-stat-bar-header {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-stat-bar-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 0.5rem;
 }
 
-.mvv-stat-bar-label {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-stat-bar-label {
   font-size: 0.85rem;
   color: #64748b;
   font-weight: 600;
 }
 
-.mvv-stat-bar-valor {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-stat-bar-valor {
   font-size: 0.9rem;
   color: #1e293b;
   font-weight: 700;
 }
 
-.mvv-stat-bar {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-stat-bar {
   height: 8px;
   background: #e2e8f0;
   border-radius: 4px;
   overflow: hidden;
 }
 
-.mvv-stat-bar-fill {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-stat-bar-fill {
   height: 100%;
   background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);
   border-radius: 4px;
   transition: width 0.5s ease;
 }
 
-.mvv-documentos-grid {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-documentos-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
 }
 
-.mvv-documento-item {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-documento-item {
   background: #f8fafc;
   border: 2px dashed #cbd5e1;
   border-radius: 12px;
@@ -466,23 +455,23 @@
   transition: all 0.2s;
 }
 
-.mvv-documento-item:hover {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-documento-item:hover {
   background: white;
   border-color: #3b82f6;
   border-style: solid;
 }
 
-.mvv-documento-item svg {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-documento-item svg {
   color: #64748b;
 }
 
-.mvv-documento-item span {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-documento-item span {
   font-size: 0.9rem;
   color: #475569;
   font-weight: 600;
 }
 
-.mvv-btn-descargar {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-btn-descargar {
   background: #3b82f6;
   color: white;
   border: none;
@@ -497,13 +486,13 @@
   transition: all 0.2s;
 }
 
-.mvv-btn-descargar:hover {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-btn-descargar:hover {
   background: #2563eb;
   transform: translateY(-1px);
   box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.3);
 }
 
-.mvv-sin-documentos {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-sin-documentos {
   grid-column: 1 / -1;
   text-align: center;
   color: #94a3b8;
@@ -511,7 +500,7 @@
   padding: 2rem;
 }
 
-.mvv-comentarios-box {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-comentarios-box {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 12px;
@@ -521,7 +510,7 @@
   font-size: 0.95rem;
 }
 
-.mvv-footer {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-footer {
   padding: 1.5rem 2rem;
   border-top: 1px solid #e2e8f0;
   display: flex;
@@ -529,7 +518,7 @@
   background: #f8fafc;
 }
 
-.mvv-btn-cerrar-footer {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-btn-cerrar-footer {
   padding: 0.75rem 2rem;
   background: white;
   color: #475569;
@@ -541,140 +530,96 @@
   transition: all 0.2s;
 }
 
-.mvv-btn-cerrar-footer:hover {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-btn-cerrar-footer:hover {
   background: #ec150d;
   border-color: #cbd5e1;
   color: #ffffff;
 }
 
 @media (max-width: 1024px) {
-  .mvv-contenido-principal {
+  :where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-contenido-principal {
     grid-template-columns: 1fr;
   }
 
-  .mvv-vehiculo-hero {
+  :where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-vehiculo-hero {
     grid-template-columns: 1fr 250px;
   }
 
-  .mvv-columna-derecha {
+  :where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-columna-derecha {
     grid-template-columns: repeat(2, 1fr);
     display: grid;
   }
 }
 
 @media (max-width: 768px) {
-  .mvv-contenido {
+  :where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-contenido {
     width: 100%;
     max-height: 100vh;
     border-radius: 0;
   }
 
-  .mvv-header {
+  :where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-header {
     padding: 1.5rem;
   }
 
-  .mvv-body {
+  :where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-body {
     padding: 1.5rem;
   }
 
-  .mvv-vehiculo-hero {
+  :where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-vehiculo-hero {
     grid-template-columns: 1fr;
   }
 
-  .mvv-vehiculo-imagen-container {
+  :where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-vehiculo-imagen-container {
     order: -1;
   }
 
-  .mvv-specs-grid {
+  :where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-specs-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .mvv-detalles-grid {
+  :where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-detalles-grid {
     grid-template-columns: 1fr;
   }
 
-  .mvv-columna-derecha {
+  :where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-columna-derecha {
     grid-template-columns: 1fr;
   }
 
-  .mvv-documentos-grid {
+  :where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-documentos-grid {
     grid-template-columns: 1fr;
   }
 }
-
-.mvv-botones-documento {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-botones-documento {
   display: flex;
   gap: 8px;
   width: 100%;
   margin-top: 8px;
 }
 
-.mvv-btn-descargar {
-  padding: 8px 14px;
-  border: none;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  transition: all 0.2s;
-  flex: 1;
-}
-
-.mvv-btn-ver {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-btn-ver {
   background: #3b82f6;
   color: white;
 }
 
-.mvv-btn-ver:hover {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-btn-ver:hover {
   background: #2563eb;
   transform: translateY(-2px);
   box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
 }
 
-.mvv-btn-download {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-btn-download {
   background: #10b981;
   color: white;
 }
 
-.mvv-btn-download:hover {
-  background: #059669;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(16, 185, 129, 0.3);
-}
-.mvv-botones-documento {
-  display: flex;
-  gap: 8px;
-  width: 100%;
-  margin-top: 8px;
-}
-
-.mvv-btn-ver {
-  background: #3b82f6;
-  color: white;
-}
-
-.mvv-btn-ver:hover {
-  background: #2563eb;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
-}
-
-.mvv-btn-download {
-  background: #10b981;
-  color: white;
-}
-
-.mvv-btn-download:hover {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-btn-download:hover {
   background: #059669;
   transform: translateY(-2px);
   box-shadow: 0 4px 8px rgba(16, 185, 129, 0.3);
 }
 
-.mvv-btn-descargar {
+:where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-btn-descargar {
   padding: 8px 14px;
   border: none;
   border-radius: 8px;

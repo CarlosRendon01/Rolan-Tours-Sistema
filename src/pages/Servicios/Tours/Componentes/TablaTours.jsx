@@ -1,4 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import { useMemo } from 'react';
+import Select from "../../../../components/ui/Select.jsx";
+import DataTable from "../../../../components/ui/DataTable.jsx";
+import { useState } from 'react';
 import { Search, Edit, Eye, ChevronLeft, ChevronRight, Trash2, MapPin, Map, Plus, Clock, Users, DollarSign } from 'lucide-react';
 import './TablaTours.css';
 
@@ -15,37 +18,24 @@ const TablaTours = ({
   const [paginaActual, setPaginaActual] = useState(1);
   const [registrosPorPagina, setRegistrosPorPagina] = useState(10);
   const [terminoBusqueda, setTerminoBusqueda] = useState('');
-  const [puntosCarga, setPuntosCarga] = useState('');
 
-  useEffect(() => {
-    if (cargando) {
-      const interval = setInterval(() => {
-        setPuntosCarga(prev => {
-          if (prev === '...') return '';
-          return prev + '.';
-        });
-      }, 500);
 
-      return () => clearInterval(interval);
-    } else {
-      setPuntosCarga('');
-    }
-  }, [cargando]);
 
-  const toursFiltrados = tours.filter(tour => {
+
+  const toursFiltrados = useMemo(() => tours.filter(tour => {
     const busqueda = terminoBusqueda.toLowerCase();
     return (
       tour.nombre_tour.toLowerCase().includes(busqueda) ||
       tour.codigo_tour.toLowerCase().includes(busqueda) ||
       tour.tipo_tour.toLowerCase().includes(busqueda)
     );
-  });
+  }), [tours, terminoBusqueda]);
 
   const totalRegistros = toursFiltrados.length;
   const totalPaginas = Math.ceil(totalRegistros / registrosPorPagina);
   const indiceInicio = (paginaActual - 1) * registrosPorPagina;
   const indiceFin = indiceInicio + registrosPorPagina;
-  const toursPaginados = toursFiltrados.slice(indiceInicio, indiceFin);
+  const toursPaginados = useMemo(() => toursFiltrados.slice(indiceInicio, indiceFin), [toursFiltrados, indiceInicio, indiceFin]);
 
   const totalTours = tours.length;
   const toursActivos = tours.filter(tour => tour.estado === 'activo').length;
@@ -154,7 +144,7 @@ const TablaTours = ({
       <div className="tours-controles">
         <div className="tours-control-registros">
           <label htmlFor="registros">Mostrar</label>
-          <select
+          <Select
             id="registros"
             value={registrosPorPagina}
             onChange={manejarCambioRegistros}
@@ -164,7 +154,7 @@ const TablaTours = ({
             <option value={10}>10</option>
             <option value={25}>25</option>
             <option value={50}>50</option>
-          </select>
+          </Select>
           <span>registros</span>
         </div>
 
@@ -199,7 +189,7 @@ const TablaTours = ({
 
       {cargando ? (
         <div className="tours-contenedor-tabla">
-          <table className="tours-tabla">
+          <DataTable className="tours-tabla">
             <thead>
               <tr className="tours-fila-encabezado">
                 <th>CÓDIGO</th>
@@ -215,11 +205,11 @@ const TablaTours = ({
             <tbody>
               <tr>
                 <td colSpan="8" className="tours-mensaje-cargando">
-                  Cargando la información de los tours{puntosCarga}
+                  Cargando la información de los tours{'…'}
                 </td>
               </tr>
             </tbody>
-          </table>
+          </DataTable>
         </div>
       ) : toursPaginados.length === 0 ? (
         <div className="tours-estado-vacio">
@@ -236,7 +226,7 @@ const TablaTours = ({
       ) : (
         <>
           <div className="tours-contenedor-tabla">
-            <table className="tours-tabla">
+            <DataTable className="tours-tabla">
               <thead>
                 <tr className="tours-fila-encabezado">
                   <th>CÓDIGO</th>
@@ -345,7 +335,7 @@ const TablaTours = ({
                   );
                 })}
               </tbody>
-            </table>
+            </DataTable>
           </div>
 
           <div className="tours-pie-tabla">

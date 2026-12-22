@@ -1,3 +1,6 @@
+import Select from "../../../../components/ui/Select.jsx";
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
+import Form from "../../../../components/ui/Form.jsx";
 import { useEffect, useRef, useState } from 'react';
 import axios from 'axios';
 import { Save, X, Trash2 } from 'lucide-react';
@@ -23,8 +26,8 @@ export default function ModalEditarLead({ lead, onClose, onSaved }) {
 
   useEffect(() => {
     const previous = document.activeElement;
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+
+
     dialog.current?.querySelector('button')?.focus();
     const controller = new AbortController();
     axios.get(`${API_CONFIG.BASE_URL}/leads/${lead.id}/kommo`, { headers: headers(), signal: controller.signal })
@@ -34,7 +37,7 @@ export default function ModalEditarLead({ lead, onClose, onSaved }) {
         setContactName(data.contact?.name || '');
       })
       .catch((cause) => { if (!axios.isCancel(cause)) setError(cause.response?.data?.message || 'No se pudo cargar el lead local.'); });
-    return () => { controller.abort(); document.body.style.overflow = overflow; previous?.focus(); };
+    return () => { controller.abort();  previous?.focus(); };
   }, [lead.id]);
 
   const definitions = (metadata?.fields || []).filter(visibleField);
@@ -86,9 +89,9 @@ export default function ModalEditarLead({ lead, onClose, onSaved }) {
     if (['select', 'multiselect', 'radiobutton'].includes(field.type)) {
       const multiple = field.type === 'multiselect';
       const ids = values.map((entry) => String(entry.enum_id ?? field.enums?.find((option) => option.value === entry.value)?.id ?? ''));
-      return <select multiple={multiple} value={multiple ? ids : ids[0] || ''} onChange={(event) => changeValue(field.id, Array.from(event.target.selectedOptions).filter((option) => option.value).map((option) => ({ enum_id: Number(option.value), value: option.text })))}>
+      return <Select multiple={multiple} value={multiple ? ids : ids[0] || ''} onChange={(event) => changeValue(field.id, Array.from(event.target.selectedOptions).filter((option) => option.value).map((option) => ({ enum_id: Number(option.value), value: option.text })))}>
         {!multiple && <option value="">Sin especificar</option>}{(field.enums || []).map((option) => <option key={option.id} value={option.id}>{option.value}</option>)}
-      </select>;
+      </Select>;
     }
     if (field.type === 'checkbox') return <input type="checkbox" checked={Boolean(value)} onChange={(event) => changeValue(field.id, [{ value: event.target.checked }])} />;
     if (field.type === 'multitext') return <input type={field.code === 'EMAIL' ? 'email' : 'tel'} value={value} onChange={(event) => changeValue(field.id, event.target.value ? [{ ...values[0], value: event.target.value, enum_id: values[0]?.enum_id || field.enums?.[0]?.id }, ...values.slice(1)] : [])} />;
@@ -115,7 +118,7 @@ export default function ModalEditarLead({ lead, onClose, onSaved }) {
     return <div key={field.id}>{body}</div>;
   };
 
-  return <div className="nuevo-cliente-overlay" onClick={close} onKeyDown={(event) => {
+  return <ModalShell owner="ventas-clientes-modales-modaleditarlead" className="nuevo-cliente-overlay" onClick={close} onKeyDown={(event) => {
     if (event.key === 'Escape') close();
     if (event.key === 'Tab') {
       const controls = [...dialog.current.querySelectorAll('button,input,select,textarea')].filter((element) => !element.matches(':disabled') && element.getClientRects().length > 0);
@@ -124,13 +127,13 @@ export default function ModalEditarLead({ lead, onClose, onSaved }) {
     }
   }}><section ref={dialog} className="nuevo-cliente-modal" role="dialog" aria-modal="true" aria-labelledby="editar-lead-title" onClick={(event) => event.stopPropagation()}>
     <header className="nuevo-cliente-header"><div><h2 id="editar-lead-title">Editar lead</h2><p>{lead.nombre}</p></div><button type="button" className="nuevo-cliente-close" aria-label="Cerrar" onClick={close} disabled={saving}><X size={20}/></button></header>
-    <form onSubmit={save}><div className="nuevo-cliente-content">
+    <Form onSubmit={save}><div className="nuevo-cliente-content">
       {!form ? !error && <p>Cargando datos locales…</p> : <>
         <fieldset disabled={saving}><legend>Datos y etapa</legend><div className="nuevo-cliente-grid">
           <label>Nombre<input required maxLength={255} value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })}/></label>
           <label>Precio<input required type="number" min="0" step="any" value={form.price} onChange={(event) => setForm({ ...form, price: event.target.value })}/></label>
-          <label>Embudo<select required value={form.pipeline_id} onChange={(event) => { const pipeline = pipelines.find((item) => Number(item.id) === Number(event.target.value)); setForm({ ...form, pipeline_id: Number(event.target.value), status_id: pipeline?._embedded?.statuses?.[0]?.id || '' }); }}>{pipelines.map((pipeline) => <option key={pipeline.id} value={pipeline.id}>{pipeline.name}</option>)}</select></label>
-          <label>Etapa<select required value={form.status_id} onChange={(event) => setForm({ ...form, status_id: Number(event.target.value) })}>{stages.map((stage) => <option key={stage.id} value={stage.id}>{stage.name}</option>)}</select></label>
+          <label>Embudo<Select required value={form.pipeline_id} onChange={(event) => { const pipeline = pipelines.find((item) => Number(item.id) === Number(event.target.value)); setForm({ ...form, pipeline_id: Number(event.target.value), status_id: pipeline?._embedded?.statuses?.[0]?.id || '' }); }}>{pipelines.map((pipeline) => <option key={pipeline.id} value={pipeline.id}>{pipeline.name}</option>)}</Select></label>
+          <label>Etapa<Select required value={form.status_id} onChange={(event) => setForm({ ...form, status_id: Number(event.target.value) })}>{stages.map((stage) => <option key={stage.id} value={stage.id}>{stage.name}</option>)}</Select></label>
         </div></fieldset>
         <fieldset disabled={saving}><legend>Campos del lead</legend>
           <div className="nuevo-cliente-grid editar-lead-grid">
@@ -148,6 +151,6 @@ export default function ModalEditarLead({ lead, onClose, onSaved }) {
       </>}
       {form && (missing.length > 0 || missingContact.length > 0) && <p role="status" className="nuevo-cliente-error">Para esta etapa faltan: {[...missing.map((field) => field.name), ...missingContact.map((field) => `${field.name} (cliente)`)].join(', ')}.</p>}
       {error && <p role="alert" className="nuevo-cliente-error">{error}</p>}
-    </div><footer className="nuevo-cliente-footer"><button type="button" onClick={close} disabled={saving}>Cancelar</button><button disabled={!form || saving || missing.length > 0 || missingContact.length > 0}><Save size={16}/>{saving ? 'Guardando…' : 'Guardar en Kommo'}</button></footer></form>
-  </section></div>;
+    </div><footer className="nuevo-cliente-footer"><button type="button" onClick={close} disabled={saving}>Cancelar</button><button disabled={!form || saving || missing.length > 0 || missingContact.length > 0}><Save size={16}/>{saving ? 'Guardando…' : 'Guardar en Kommo'}</button></footer></Form>
+  </section></ModalShell>;
 }

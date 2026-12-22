@@ -1,10 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import { lazyDialog } from "../../../components/ui/lazyDialog.jsx";
+import { useState, useEffect } from 'react';
 import axios from 'axios';
 import TablaProveedores from './Componentes/TablaProveedores';
-import PrincipalComponente from '../../Generales/Componentes/PrincipalComponente';
-import ModalAgregarProveedor from './ModalesProveedores/ModalAgregarProovedor';
-import ModalVerProveedor from './ModalesProveedores/ModalVerProveedor';
-import ModalEditarProveedor from './ModalesProveedores/ModalEditarProveedor';
+
+const ModalAgregarProveedor = lazyDialog(() => import("./ModalesProveedores/ModalAgregarProovedor"));
+const ModalVerProveedor = lazyDialog(() => import("./ModalesProveedores/ModalVerProveedor"));
+const ModalEditarProveedor = lazyDialog(() => import("./ModalesProveedores/ModalEditarProveedor"));
 import { modalEliminarProveedor } from './ModalesProveedores/ModalEliminarProveedor';
 import './ProveedoresPrincipal.css';
 import { API_CONFIG } from '../../../config/api';
@@ -225,7 +226,7 @@ const ProveedoresPrincipal = () => {
 
     if (error) {
         return (
-            <PrincipalComponente>
+            <>
                 <div className="proveedores-error-container">
                     <div className="proveedores-error-box">
                         <h2 className="proveedores-error-title">
@@ -242,12 +243,12 @@ const ProveedoresPrincipal = () => {
                         </button>
                     </div>
                 </div>
-            </PrincipalComponente>
+            </>
         );
     }
 
     return (
-        <PrincipalComponente>
+        <>
             <div className="proveedores-principal">
                 <TablaProveedores
                     proveedores={proveedores}
@@ -282,7 +283,7 @@ const ProveedoresPrincipal = () => {
                     />
                 )}
             </div>
-        </PrincipalComponente>
+        </>
     );
 };
 

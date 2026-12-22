@@ -1,3 +1,4 @@
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
 import {
   X, Car, Gauge, Fuel, TrendingDown, CreditCard,
   UserCircle, FileText, Calendar, Hash, Tag,
@@ -97,7 +98,7 @@ const ModalVerVehiculo = ({ vehiculo, onCerrar }) => {
     documentos.some(doc => vehiculo.documentos[doc.key]);
 
   return (
-    <div className="mvv-overlay" onClick={onCerrar}>
+    <ModalShell owner="operaciones-vehiculos-modalesvehiculos-modalvervehiculo" className="mvv-overlay" onClick={onCerrar}>
       <div className="mvv-contenido" onClick={(e) => e.stopPropagation()}>
         <div className="mvv-header">
           <div className="mvv-header-contenido">
@@ -494,7 +495,7 @@ const ModalVerVehiculo = ({ vehiculo, onCerrar }) => {
           </button>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 export default ModalVerVehiculo;

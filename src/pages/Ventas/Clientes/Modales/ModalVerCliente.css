@@ -1,4 +1,4 @@
-div.superposicion-modal-ver {
+:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) div.superposicion-modal-ver {
   position: fixed;
   top: 0;
   left: 0;
@@ -13,7 +13,7 @@ div.superposicion-modal-ver {
   animation: mvoFadeIn 0.2s ease;
 }
 
-div.superposicion-modal-ver div.contenido-modal-ver {
+:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) div.superposicion-modal-ver div.contenido-modal-ver {
   background: white;
   border-radius: 16px;
   max-width: 1200px;
@@ -26,7 +26,7 @@ div.superposicion-modal-ver div.contenido-modal-ver {
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
 }
 
-div.contenido-modal-ver div.encabezado-modal-ver {
+:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) div.contenido-modal-ver div.encabezado-modal-ver {
   padding: 2rem;
   border-bottom: 1px solid #006eff;
   display: flex;
@@ -39,7 +39,7 @@ div.contenido-modal-ver div.encabezado-modal-ver {
   position: relative;
 }
 
-div.encabezado-modal-ver h2.titulo-modal-ver {
+:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) div.encabezado-modal-ver h2.titulo-modal-ver {
   margin: 0;
   color: white;
   font-size: 22px;
@@ -51,14 +51,14 @@ div.encabezado-modal-ver h2.titulo-modal-ver {
   gap: 10px;
 }
 
-h2.titulo-modal-ver svg {
+:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) h2.titulo-modal-ver svg {
   color: white;
   opacity: 0.9;
   width: 24px;
   height: 24px;
 }
 
-div.encabezado-modal-ver button.boton-cerrar-modal-ver {
+:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) div.encabezado-modal-ver button.boton-cerrar-modal-ver {
   background: rgba(255, 255, 255, 0.2);
   border: 1px solid rgba(255, 255, 255, 0.3);
   color: white;
@@ -75,59 +75,59 @@ div.encabezado-modal-ver button.boton-cerrar-modal-ver {
   backdrop-filter: blur(10px);
 }
 
-button.boton-cerrar-modal-ver svg {
+:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) button.boton-cerrar-modal-ver svg {
   width: 20px;
   height: 20px;
 }
 
-button.boton-cerrar-modal-ver:hover {
+:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) button.boton-cerrar-modal-ver:hover {
   background: rgba(255, 255, 255, 0.3);
   border-color: rgba(255, 255, 255, 0.5);
   transform: scale(1.05);
 }
 
-button.boton-cerrar-modal-ver:active {
+:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) button.boton-cerrar-modal-ver:active {
   transform: scale(0.95);
 }
 
-button.boton-cerrar-modal-ver:focus {
+:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) button.boton-cerrar-modal-ver:focus {
   outline: 2px solid rgba(255, 255, 255, 0.5);
   outline-offset: 2px;
 }
 
-div.contenido-modal-ver div.cuerpo-modal-ver {
+:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) div.contenido-modal-ver div.cuerpo-modal-ver {
   padding: 25px;
   background: #fff;
   max-height: calc(80vh - 100px);
   overflow-y: auto;
 }
 
-div.cuerpo-modal-ver::-webkit-scrollbar {
+:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) div.cuerpo-modal-ver::-webkit-scrollbar {
   width: 6px;
 }
 
-div.cuerpo-modal-ver::-webkit-scrollbar-track {
+:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) div.cuerpo-modal-ver::-webkit-scrollbar-track {
   background: #f1f3f4;
   border-radius: 3px;
 }
 
-div.cuerpo-modal-ver::-webkit-scrollbar-thumb {
+:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) div.cuerpo-modal-ver::-webkit-scrollbar-thumb {
   background: #cbd5e1;
   border-radius: 3px;
 }
 
-div.cuerpo-modal-ver::-webkit-scrollbar-thumb:hover {
+:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) div.cuerpo-modal-ver::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
 
-div.cuerpo-modal-ver div.lista-informacion-cliente-ver {
+:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) div.cuerpo-modal-ver div.lista-informacion-cliente-ver {
   display: flex;
   flex-direction: column;
   gap: 18px;
   margin-bottom: 25px;
 }
 
-div.lista-informacion-cliente-ver div.elemento-informacion-ver {
+:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) div.lista-informacion-cliente-ver div.elemento-informacion-ver {
   background: #fafbfc;
   border: 1px solid #e5e7eb;
   border-radius: 8px;
@@ -135,19 +135,19 @@ div.lista-informacion-cliente-ver div.elemento-informacion-ver {
   transition: all 0.3s ease;
 }
 
-div.elemento-informacion-ver:hover {
+:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) div.elemento-informacion-ver:hover {
   border-color: #1e40af;
   box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
   background: white;
 }
 
-div.elemento-informacion-ver:focus-within {
+:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) div.elemento-informacion-ver:focus-within {
   border-color: #1e40af;
   box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
   background: white;
 }
 
-div.elemento-informacion-ver div.etiqueta-informacion-ver {
+:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) div.elemento-informacion-ver div.etiqueta-informacion-ver {
   font-weight: 500;
   font-size: 13px;
   color: #475569;
@@ -157,13 +157,13 @@ div.elemento-informacion-ver div.etiqueta-informacion-ver {
   gap: 8px;
 }
 
-div.etiqueta-informacion-ver svg {
+:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) div.etiqueta-informacion-ver svg {
   color: #1e40af;
   width: 16px;
   height: 16px;
 }
 
-div.elemento-informacion-ver div.valor-informacion-ver {
+:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) div.elemento-informacion-ver div.valor-informacion-ver {
   font-size: 14px;
   font-weight: 500;
   color: #1e293b;
@@ -172,7 +172,7 @@ div.elemento-informacion-ver div.valor-informacion-ver {
   min-height: 1.4rem;
 }
 
-div.cuerpo-modal-ver div.contenedor-boton-inferior-ver {
+:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) div.cuerpo-modal-ver div.contenedor-boton-inferior-ver {
   display: flex;
   justify-content: center;
   padding-top: 20px;
@@ -180,7 +180,7 @@ div.cuerpo-modal-ver div.contenedor-boton-inferior-ver {
   margin-top: 25px;
 }
 
-div.contenedor-boton-inferior-ver button.boton-cerrar-inferior-ver {
+:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) div.contenedor-boton-inferior-ver button.boton-cerrar-inferior-ver {
   background-color: white;
   color: #d6dbd6;
   border: 2px solid #d6dbd6;
@@ -195,7 +195,7 @@ div.contenedor-boton-inferior-ver button.boton-cerrar-inferior-ver {
   overflow: hidden;
 }
 
-button.boton-cerrar-inferior-ver::before {
+:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) button.boton-cerrar-inferior-ver::before {
   content: "";
   position: absolute;
   top: 50%;
@@ -208,12 +208,12 @@ button.boton-cerrar-inferior-ver::before {
   transition: width 0.4s, height 0.4s;
 }
 
-button.boton-cerrar-inferior-ver:hover::before {
+:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) button.boton-cerrar-inferior-ver:hover::before {
   width: 300px;
   height: 300px;
 }
 
-button.boton-cerrar-inferior-ver:hover {
+:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) button.boton-cerrar-inferior-ver:hover {
   background-color: #dc2626;
   color: white;
   border-color: #dc2626;
@@ -221,11 +221,11 @@ button.boton-cerrar-inferior-ver:hover {
   box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
 }
 
-button.boton-cerrar-inferior-ver:active {
+:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) button.boton-cerrar-inferior-ver:active {
   transform: translateY(0);
 }
 
-button.boton-cerrar-inferior-ver:focus {
+:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) button.boton-cerrar-inferior-ver:focus {
   outline: 2px solid #dc2626;
   outline-offset: 2px;
 }
@@ -253,59 +253,59 @@ button.boton-cerrar-inferior-ver:focus {
 }
 
 @media screen and (max-width: 768px) {
-  div.superposicion-modal-ver {
+  :where([data-ui-component="ventas-clientes-modales-modalvercliente"]) div.superposicion-modal-ver {
     padding: 20px;
   }
 
-  div.contenido-modal-ver {
+  :where([data-ui-component="ventas-clientes-modales-modalvercliente"]) div.contenido-modal-ver {
     max-width: 95%;
   }
 
-  div.encabezado-modal-ver {
+  :where([data-ui-component="ventas-clientes-modales-modalvercliente"]) div.encabezado-modal-ver {
     padding: 1.5rem;
   }
 
-  h2.titulo-modal-ver {
+  :where([data-ui-component="ventas-clientes-modales-modalvercliente"]) h2.titulo-modal-ver {
     font-size: 20px;
   }
 
-  div.cuerpo-modal-ver {
+  :where([data-ui-component="ventas-clientes-modales-modalvercliente"]) div.cuerpo-modal-ver {
     padding: 20px;
   }
 }
 
 @media screen and (max-width: 480px) {
-  div.contenido-modal-ver {
+  :where([data-ui-component="ventas-clientes-modales-modalvercliente"]) div.contenido-modal-ver {
     width: 100%;
     margin: 10px;
   }
 
-  div.encabezado-modal-ver {
+  :where([data-ui-component="ventas-clientes-modales-modalvercliente"]) div.encabezado-modal-ver {
     padding: 20px;
   }
 
-  h2.titulo-modal-ver {
+  :where([data-ui-component="ventas-clientes-modales-modalvercliente"]) h2.titulo-modal-ver {
     font-size: 18px;
     gap: 8px;
   }
 
-  h2.titulo-modal-ver svg {
+  :where([data-ui-component="ventas-clientes-modales-modalvercliente"]) h2.titulo-modal-ver svg {
     width: 20px;
     height: 20px;
   }
 
-  button.boton-cerrar-modal-ver {
+  :where([data-ui-component="ventas-clientes-modales-modalvercliente"]) button.boton-cerrar-modal-ver {
     right: 10px;
     top: 10px;
     padding: 6px;
   }
 
-  button.boton-cerrar-modal-ver svg {
+  :where([data-ui-component="ventas-clientes-modales-modalvercliente"]) button.boton-cerrar-modal-ver svg {
     width: 18px;
     height: 18px;
   }
 }
-.cliente-leads-detalle{margin:20px 0}.cliente-leads-detalle h3{margin:0 0 12px;color:#991b1b}.cliente-lead-card{border:1px solid #e5e7eb;border-radius:10px;padding:14px;margin-bottom:12px;background:#fff}.cliente-lead-card h4{margin:0 0 8px}.cliente-lead-card p{margin:5px 0;overflow-wrap:anywhere}.cliente-lead-card summary{cursor:pointer;font-weight:600;margin:8px 0}.cliente-lead-card dl>div{display:grid;grid-template-columns:minmax(120px,1fr) 2fr;gap:8px;border-bottom:1px solid #f1f5f9;padding:5px 0}.cliente-lead-card dt{font-weight:600}.cliente-lead-card dd{margin:0;overflow-wrap:anywhere}.cliente-lead-card pre{overflow:auto;max-height:280px;background:#f8fafc;padding:10px;border-radius:8px;font-size:.75rem}.cliente-lead-tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.cliente-lead-tags span{border-radius:999px;padding:4px 8px;background:#fee2e2;color:#991b1b;font-size:.8rem}
+:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) .cliente-leads-detalle{margin:20px 0}:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) .cliente-leads-detalle h3{margin:0 0 12px;color:#991b1b}:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) .cliente-lead-card{border:1px solid #e5e7eb;border-radius:10px;padding:14px;margin-bottom:12px;background:#fff}:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) .cliente-lead-card h4{margin:0 0 8px}:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) .cliente-lead-card p{margin:5px 0;overflow-wrap:anywhere}:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) .cliente-lead-card summary{cursor:pointer;font-weight:600;margin:8px 0}:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) .cliente-lead-card dl>div{display:grid;grid-template-columns:minmax(120px,1fr) 2fr;gap:8px;border-bottom:1px solid #f1f5f9;padding:5px 0}:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) .cliente-lead-card dt{font-weight:600}:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) .cliente-lead-card dd{margin:0;overflow-wrap:anywhere}:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) .cliente-lead-card pre{overflow:auto;max-height:280px;background:#f8fafc;padding:10px;border-radius:8px;font-size:.75rem}:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) .cliente-lead-tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) .cliente-lead-tags span{border-radius:999px;padding:4px 8px;background:#fee2e2;color:#991b1b;font-size:.8rem}
 
-.cliente-lead-asignacion{display:flex;gap:8px;margin:10px 0}.cliente-lead-asignacion select{flex:1;min-width:0;padding:8px;border:1px solid #cbd5e1;border-radius:7px;background:#fff}.cliente-lead-asignacion button{padding:8px 10px;border:0;border-radius:7px;background:#b91c1c;color:#fff;cursor:pointer}.cliente-lead-asignacion button:disabled{opacity:.6}.cliente-asignacion-error{color:#b91c1c}
-@media(max-width:640px){.cliente-lead-asignacion{flex-direction:column}}
+:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) .cliente-lead-asignacion{display:flex;gap:8px;margin:10px 0}:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) .cliente-lead-asignacion select{flex:1;min-width:0;padding:8px;border:1px solid #cbd5e1;border-radius:7px;background:#fff}:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) .cliente-lead-asignacion button{padding:8px 10px;border:0;border-radius:7px;background:#b91c1c;color:#fff;cursor:pointer}:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) .cliente-lead-asignacion button:disabled{opacity:.6}:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) .cliente-asignacion-error{color:#b91c1c}
+@media(max-width:640px){:where([data-ui-component="ventas-clientes-modales-modalvercliente"]) .cliente-lead-asignacion{flex-direction:column}}

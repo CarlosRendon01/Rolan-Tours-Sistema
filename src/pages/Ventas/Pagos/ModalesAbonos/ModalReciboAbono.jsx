@@ -1,10 +1,12 @@
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
+import { lazyDialog } from "../../../../components/ui/lazyDialog.jsx";
 import { mostrarAviso } from '../../../../utils/dialogos.js';
-import React, { useState, useRef } from "react";
+import { useState, useRef } from 'react';
 import { X, Receipt, FileText, CheckCircle, AlertCircle } from "lucide-react";
 import "./ModalReciboAbono.css";
 import writtenNumber from "written-number";
 import { PDFDocument, rgb, StandardFonts } from "pdf-lib";
-import ModalVisualizarPDF from "../Modales/ModalVisualizarPDF";
+const ModalVisualizarPDF = lazyDialog(() => import("../Modales/ModalVisualizarPDF"));
 import { API_CONFIG } from "../../../../config/api";
 
 const formatearFecha = (fecha) => {
@@ -219,7 +221,7 @@ const ModalReciboAbono = ({ abierto, onCerrar, pagoSeleccionado }) => {
 
   return (
     <>
-      <div className="modal-recibo-overlay" onClick={manejarClickOverlay}>
+      <ModalShell owner="ventas-pagos-modalesabonos-modalreciboabono" className="modal-recibo-overlay" onClick={manejarClickOverlay}>
         <div
           className="modal-recibo-contenedor"
           onClick={(e) => e.stopPropagation()}
@@ -318,7 +320,7 @@ const ModalReciboAbono = ({ abierto, onCerrar, pagoSeleccionado }) => {
             </button>
           </div>
         </div>
-      </div>
+      </ModalShell>
 
       <ModalVisualizarPDF
         estaAbierto={modalPDFAbierto}

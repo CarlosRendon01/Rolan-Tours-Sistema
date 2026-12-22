@@ -1,5 +1,5 @@
 import { mostrarAviso } from '../../../../utils/dialogos.js';
-import React, { useState } from "react";
+import { useState } from 'react';
 import { AlertTriangle, X, Trash2 } from "lucide-react";
 import "./ModalEliminarCotizacion.css";
 

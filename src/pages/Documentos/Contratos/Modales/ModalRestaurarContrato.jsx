@@ -1,5 +1,6 @@
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
 import { mostrarAviso } from '../../../../utils/dialogos.js';
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { X, RotateCcw, CheckCircle } from 'lucide-react';
 import './ModalRestaurarContrato.css';
 
@@ -31,7 +32,7 @@ const ModalRestaurarContrato = ({ contrato, alConfirmar, alCancelar }) => {
   };
 
   return (
-    <div className="modal-restaurar-overlay" onClick={manejarCancelar}>
+    <ModalShell owner="documentos-contratos-modales-modalrestaurarcontrato" className="modal-restaurar-overlay" onClick={manejarCancelar}>
       <div className="modal-restaurar-contenedor" onClick={(e) => e.stopPropagation()}>
         <div className="modal-restaurar-header">
           <div className="modal-restaurar-icono-header">
@@ -104,7 +105,7 @@ const ModalRestaurarContrato = ({ contrato, alConfirmar, alCancelar }) => {
           </button>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 export default ModalRestaurarContrato;

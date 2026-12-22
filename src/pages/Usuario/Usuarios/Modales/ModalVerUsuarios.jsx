@@ -1,3 +1,4 @@
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
 import {
   X,
   User,
@@ -67,7 +68,7 @@ const ModalVerUsuario = ({ usuario, onCerrar, roles = [] }) => {
   };
 
   return (
-    <div className="modal-ver-usuario-overlay" onClick={onCerrar}>
+    <ModalShell owner="usuario-usuarios-modales-modalverusuarios" className="modal-ver-usuario-overlay" onClick={onCerrar}>
       <div
         className="modal-ver-usuario-contenido"
         onClick={(e) => e.stopPropagation()}
@@ -222,7 +223,7 @@ const ModalVerUsuario = ({ usuario, onCerrar, roles = [] }) => {
           </button>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 export default ModalVerUsuario;

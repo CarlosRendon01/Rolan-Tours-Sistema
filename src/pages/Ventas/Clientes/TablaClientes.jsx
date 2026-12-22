@@ -1,17 +1,21 @@
+import { useMemo } from 'react';
+import Select from "../../../components/ui/Select.jsx";
+import DataTable from "../../../components/ui/DataTable.jsx";
+import { lazyDialog } from "../../../components/ui/lazyDialog.jsx";
 import { mostrarAviso } from '../../../utils/dialogos.js';
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
-import ModalServicio from '../Servicios/ModalServicio';
+const ModalServicio = lazyDialog(() => import("../Servicios/ModalServicio"));
 import '../Servicios/ServiciosCliente.css';
 import { Search, Edit, Eye, ChevronLeft, ChevronRight, Trash2, Users, BarChart3, RotateCcw, Filter, Plus } from 'lucide-react';
-import ModalVerCliente from './Modales/ModalVerCliente';
-import ModalCrearClienteLead from './Modales/ModalCrearClienteLead';
-import ModalEditarCliente from './Modales/ModalEditarCliente';
-import ModalEditarLead from './Modales/ModalEditarLead';
-import ModalEliminarCliente from './Modales/ModalEliminarCliente';
-import ModalRestaurarCliente from './Modales/ModalRestaurarCliente';
-import ModalEliminarDefinitivo from './Modales/ModalEliminarDefinitivo';
+const ModalVerCliente = lazyDialog(() => import("./Modales/ModalVerCliente"));
+const ModalCrearClienteLead = lazyDialog(() => import("./Modales/ModalCrearClienteLead"));
+const ModalEditarCliente = lazyDialog(() => import("./Modales/ModalEditarCliente"));
+const ModalEditarLead = lazyDialog(() => import("./Modales/ModalEditarLead"));
+const ModalEliminarCliente = lazyDialog(() => import("./Modales/ModalEliminarCliente"));
+const ModalRestaurarCliente = lazyDialog(() => import("./Modales/ModalRestaurarCliente"));
+const ModalEliminarDefinitivo = lazyDialog(() => import("./Modales/ModalEliminarDefinitivo"));
 import './TablaClientes.css';
 import { API_CONFIG } from '../../../config/api';
 import { useResponsive } from '../../../utils/useResponsive';
@@ -23,7 +27,7 @@ const TablaClientes = () => {
   const [roles, setRoles] = useState([]);
   const [datosClientes, setDatosClientes] = useState([]);
   const [pipelines, setPipelines] = useState([]);
-  const [puntosCarga, setPuntosCarga] = useState('');
+
 
   const [filtroActivo, setFiltroActivo] = useState({
     pipeline_id: null,
@@ -72,20 +76,7 @@ const TablaClientes = () => {
     }
   }, [filtroActivo, mostrarTodos, pipelines]);
 
-  useEffect(() => {
-    if (cargando) {
-      const interval = setInterval(() => {
-        setPuntosCarga(prev => {
-          if (prev === '...') return '';
-          return prev + '.';
-        });
-      }, 500);
 
-      return () => clearInterval(interval);
-    } else {
-      setPuntosCarga('');
-    }
-  }, [cargando]);
 
   const esAdministrador = roles.includes('admin');
 
@@ -106,7 +97,13 @@ const TablaClientes = () => {
     }
   };
 
+  const solicitudClientes = useRef(null);
+  useEffect(() => () => solicitudClientes.current?.abort(), []);
+
   const cargarClientes = async () => {
+    solicitudClientes.current?.abort();
+    const controller = new AbortController();
+    solicitudClientes.current = controller;
     try {
       setCargando(true);
       const token = localStorage.getItem('token');
@@ -131,16 +128,19 @@ const TablaClientes = () => {
       const urlConParams = params.toString() ? `${url}?${params}` : url;
 
       const response = await axios.get(urlConParams, {
+        signal: controller.signal,
         headers: {
           'Authorization': `Bearer ${token}`,
           'Accept': 'application/json'
         }
       });
 
+      if (controller.signal.aborted) return;
       const clientes = response.data.clientes || response.data;
       const clientesOrdenados = [...clientes].sort((a, b) => b.id - a.id); // ← agregar
       setDatosClientes(clientesOrdenados);
     } catch (error) {
+      if (controller.signal.aborted || axios.isCancel(error)) return;
       if (error.response?.status === 401) {
         localStorage.removeItem('token');
         localStorage.removeItem('user');
@@ -149,7 +149,7 @@ const TablaClientes = () => {
         await mostrarAviso('Error al cargar clientes: ' + (error.response?.data?.error || error.message));
       }
     } finally {
-      setCargando(false);
+      if (solicitudClientes.current === controller) setCargando(false);
     }
   };
 
@@ -256,7 +256,7 @@ const TablaClientes = () => {
     }
   };
 
-  const clientesFiltrados = datosClientes.filter(cliente => {
+  const clientesFiltrados = useMemo(() => datosClientes.filter(cliente => {
     if (!cliente || !cliente.nombre) return false;
 
     if (!esAdministrador && !cliente.activo) {
@@ -274,13 +274,13 @@ const TablaClientes = () => {
       (cliente.numero_lead && cliente.numero_lead.toLowerCase().includes(busqueda)) ||
       (clientContactChannel(cliente) && clientContactChannel(cliente).toLowerCase().includes(busqueda))
     );
-  });
+  }), [datosClientes, esAdministrador, terminoBusqueda]);
 
   const totalRegistros = clientesFiltrados.length;
   const totalPaginas = Math.ceil(totalRegistros / registrosPorPagina);
   const indiceInicio = (paginaActual - 1) * registrosPorPagina;
   const indiceFin = indiceInicio + registrosPorPagina;
-  const clientesPaginados = clientesFiltrados.slice(indiceInicio, indiceFin);
+  const clientesPaginados = useMemo(() => clientesFiltrados.slice(indiceInicio, indiceFin), [clientesFiltrados, indiceInicio, indiceFin]);
 
   const clientesActivos = datosClientes.filter(c => c.activo).length;
   const clientesInactivos = datosClientes.filter(c => !c.activo).length;
@@ -436,7 +436,7 @@ const TablaClientes = () => {
       <div className="clientes-controles">
         <div className="clientes-control-registros">
           <label htmlFor="registros">Mostrar</label>
-          <select
+          <Select
             id="registros"
             value={registrosPorPagina}
             onChange={manejarCambioRegistros}
@@ -446,7 +446,7 @@ const TablaClientes = () => {
             <option value={10}>10</option>
             <option value={25}>25</option>
             <option value={50}>50</option>
-          </select>
+          </Select>
           <span>registros</span>
         </div>
 
@@ -474,7 +474,7 @@ const TablaClientes = () => {
       </div>
 
       <div className="clientes-contenedor-tabla">
-        <table className="clientes-tabla">
+        <DataTable className="clientes-tabla">
           <thead>
             <tr className="clientes-fila-encabezado">
               <th>ID</th>
@@ -490,7 +490,7 @@ const TablaClientes = () => {
             {cargando ? (
               <tr>
                 <td colSpan="7" className="clientes-mensaje-cargando">
-                  Cargando la información de los clientes{puntosCarga}
+                  Cargando la información de los clientes{'…'}
                 </td>
               </tr>
             ) : clientesPaginados.length === 0 ? (
@@ -626,7 +626,7 @@ const TablaClientes = () => {
             )
             }
           </tbody>
-        </table>
+        </DataTable>
       </div>
 
       <div className="clientes-pie-tabla">

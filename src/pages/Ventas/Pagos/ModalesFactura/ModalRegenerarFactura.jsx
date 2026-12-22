@@ -1,5 +1,6 @@
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
 import { mostrarAviso } from '../../../../utils/dialogos.js';
-import React, { useState } from "react";
+import { useState } from 'react';
 import axios from "axios";
 import { X, RefreshCw, Info } from "lucide-react";
 import "./ModalRegenerarFactura.css";
@@ -52,7 +53,7 @@ const ModalRegenerarFactura = ({ factura, onConfirmar, onCerrar, isOpen }) => {
   };
 
   return (
-    <div className="modal-regenerar-fact-overlay" onClick={onCerrar}>
+    <ModalShell owner="ventas-pagos-modalesfactura-modalregenerarfactura" className="modal-regenerar-fact-overlay" onClick={onCerrar}>
       <div
         className="modal-regenerar-fact-contenedor"
         onClick={(e) => e.stopPropagation()}
@@ -200,7 +201,7 @@ const ModalRegenerarFactura = ({ factura, onConfirmar, onCerrar, isOpen }) => {
           </button>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 

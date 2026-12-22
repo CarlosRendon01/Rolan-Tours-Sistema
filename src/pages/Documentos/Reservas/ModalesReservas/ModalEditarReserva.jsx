@@ -1,3 +1,6 @@
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
+import Form from "../../../../components/ui/Form.jsx";
+import Select from "../../../../components/ui/Select.jsx";
 import { dateForInput } from '../../../../utils/documentFormatting';
 import { useState, useEffect, useCallback } from "react";
 import { X, Save, Upload } from "lucide-react";
@@ -173,7 +176,7 @@ const ModalEditarReserva = ({ reserva, onGuardar, onCerrar }) => {
   };
 
   return (
-    <div className="meg-overlay" onClick={onCerrar}>
+    <ModalShell owner="documentos-reservas-modalesreservas-modaleditarreserva" className="meg-overlay" onClick={onCerrar}>
       <div className="meg-contenido modal-xl" onClick={(e) => e.stopPropagation()}>
         <div className="meg-header">
           <h2>Editar Reserva</h2>
@@ -182,7 +185,7 @@ const ModalEditarReserva = ({ reserva, onGuardar, onCerrar }) => {
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="meg-form">
+        <Form onSubmit={handleSubmit} className="meg-form">
 
           {/* Folio - solo lectura */}
           <div className="meg-form-grid" style={{ gridTemplateColumns: "1fr" }}>
@@ -332,7 +335,7 @@ const ModalEditarReserva = ({ reserva, onGuardar, onCerrar }) => {
               <label htmlFor="formaPago">
                 Forma de Pago <span className="meg-required">*</span>
               </label>
-              <select
+              <Select
                 id="formaPago"
                 name="formaPago"
                 value={formData.formaPago}
@@ -343,13 +346,13 @@ const ModalEditarReserva = ({ reserva, onGuardar, onCerrar }) => {
                 <option value="">Seleccionar</option>
                 <option value="transferencia">Transferencia</option>
                 <option value="efectivo">Efectivo</option>
-              </select>
+              </Select>
               <MensajeError nombreCampo="formaPago" />
             </div>
 
             <div className="meg-form-group">
               <label htmlFor="pagado">Estado de Pago</label>
-              <select
+              <Select
                 id="pagado"
                 name="pagado"
                 value={formData.pagado}
@@ -358,7 +361,7 @@ const ModalEditarReserva = ({ reserva, onGuardar, onCerrar }) => {
               >
                 <option value="pagado">Pagado</option>
                 <option value="no pagado">No Pagado</option>
-              </select>
+              </Select>
             </div>
           </div>
 
@@ -390,7 +393,7 @@ const ModalEditarReserva = ({ reserva, onGuardar, onCerrar }) => {
             </div>
           )}
 
-        </form>
+        </Form>
 
         <div className="meg-footer">
           <div className="meg-botones-izquierda">
@@ -411,7 +414,7 @@ const ModalEditarReserva = ({ reserva, onGuardar, onCerrar }) => {
           </div>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 

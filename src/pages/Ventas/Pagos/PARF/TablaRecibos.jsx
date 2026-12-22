@@ -1,5 +1,8 @@
+import Select from "../../../../components/ui/Select.jsx";
+import DataTable from "../../../../components/ui/DataTable.jsx";
+import { lazyDialog } from "../../../../components/ui/lazyDialog.jsx";
 import { mostrarAviso } from '../../../../utils/dialogos.js';
-import React, { useState, useMemo, useCallback, useEffect } from "react";
+import { useState, useMemo, useCallback, useEffect } from 'react';
 import axios from "axios";
 import {
   Search,
@@ -24,9 +27,9 @@ import {
 import writtenNumber from "written-number";
 import { PDFDocument, rgb, StandardFonts } from "pdf-lib";
 import { modalEliminarRecibo } from "../ModalesRecibos/ModalEliminarRecibo";
-import ModalRegenerarRecibo from "../ModalesRecibos/ModalRegenerarRecibo";
-import ModalEliminarDefinitivo from "../ModalesRecibos/ModalEliminarDefinitivo";
-import ModalVisualizarPDF from "../Modales/ModalVisualizarPDF";
+const ModalRegenerarRecibo = lazyDialog(() => import("../ModalesRecibos/ModalRegenerarRecibo"));
+const ModalEliminarDefinitivo = lazyDialog(() => import("../ModalesRecibos/ModalEliminarDefinitivo"));
+const ModalVisualizarPDF = lazyDialog(() => import("../Modales/ModalVisualizarPDF"));
 import { API_CONFIG } from "../../../../config/api";
 
 const TablaRecibos = ({
@@ -189,7 +192,7 @@ const TablaRecibos = ({
     indiceInicio + registrosPorPagina,
     totalRegistros
   );
-  const datosPaginados = datosFiltrados.slice(indiceInicio, indiceFinal);
+  const datosPaginados = useMemo(() => datosFiltrados.slice(indiceInicio, indiceFinal), [datosFiltrados, indiceInicio, indiceFinal]);
   const cambiarPagina = useCallback(
     (nuevaPagina) => {
       if (nuevaPagina >= 1 && nuevaPagina <= totalPaginas) {
@@ -591,7 +594,7 @@ const TablaRecibos = ({
         <div className="recibos-seccion-izquierda">
           <div className="recibos-control-registros">
             <label htmlFor="registros">Mostrar</label>
-            <select
+            <Select
               id="registros"
               value={registrosPorPagina}
               onChange={manejarCambioRegistros}
@@ -603,13 +606,13 @@ const TablaRecibos = ({
               <option value={25}>25</option>
               <option value={50}>50</option>
               <option value={100}>100</option>
-            </select>
+            </Select>
             <span>registros</span>
           </div>
 
           <div className="recibos-filtro-estado">
             <label htmlFor="filtro-vista">Vista:</label>
-            <select
+            <Select
               id="filtro-vista"
               value={vistaActual}
               onChange={onCambiarVista}
@@ -620,13 +623,13 @@ const TablaRecibos = ({
               <option value="abonos">Pagos por Abonos</option>
               <option value="recibos">Gestión de Recibos</option>
               <option value="facturas">Gestión de Facturas</option>
-            </select>
+            </Select>
           </div>
 
           {rolUsuario === "admin" && (
             <div className="recibos-filtro-estado-eliminados">
               <label>Mostrar:</label>
-              <select
+              <Select
                 id="filtro-eliminados"
                 value={filtroEstado}
                 onChange={(e) => {
@@ -638,7 +641,7 @@ const TablaRecibos = ({
                 <option value="todos">Todos</option>
                 <option value="activos">Activos</option>
                 <option value="eliminados">Eliminados</option>
-              </select>
+              </Select>
             </div>
           )}
         </div>
@@ -742,7 +745,7 @@ const TablaRecibos = ({
             </p>
           </div>
         ) : (
-          <table className="recibos-tabla">
+          <DataTable className="recibos-tabla">
             <thead>
               <tr className="recibos-fila-encabezado">
                 <th>Recibo</th>
@@ -872,7 +875,7 @@ const TablaRecibos = ({
                 </tr>
               ))}
             </tbody>
-          </table>
+          </DataTable>
         )}
       </div>
       {datosPaginados.length > 0 && !cargando && (

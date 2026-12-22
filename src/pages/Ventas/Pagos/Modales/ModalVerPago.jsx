@@ -1,3 +1,4 @@
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
 import React from "react";
 import {
   X,
@@ -26,7 +27,7 @@ const ModalVerPago = ({ estaAbierto, alCerrar, pago }) => {
   React.useEffect(() => {
     if (!estaAbierto) return;
 
-    document.body.style.overflow = "hidden";
+
 
     const manejarTeclaEscape = (evento) => {
       if (evento.key === "Escape") {
@@ -37,7 +38,7 @@ const ModalVerPago = ({ estaAbierto, alCerrar, pago }) => {
     document.addEventListener("keydown", manejarTeclaEscape);
 
     return () => {
-      document.body.style.overflow = "";
+
       document.removeEventListener("keydown", manejarTeclaEscape);
     };
   }, [estaAbierto, alCerrar]);
@@ -47,7 +48,7 @@ const ModalVerPago = ({ estaAbierto, alCerrar, pago }) => {
   }
 
   return (
-    <div className="superposicion-modal-pago" onClick={alCerrar}>
+    <ModalShell owner="ventas-pagos-modales-modalverpago" className="superposicion-modal-pago" onClick={alCerrar}>
       <div
         className="contenido-modal-pago"
         onClick={(e) => e.stopPropagation()}
@@ -176,7 +177,7 @@ const ModalVerPago = ({ estaAbierto, alCerrar, pago }) => {
           </div>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 

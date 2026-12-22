@@ -1,16 +1,4 @@
-.mec-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(4px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 9999;
-  padding: 1rem;
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-overlay {
   animation: mecFadeIn 0.2s ease-out;
 }
 
@@ -19,7 +7,7 @@
   to { opacity: 1; }
 }
 
-.mec-contenido {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-contenido {
   background: white ;
   border-radius: 16px ;
   width: 90% ;
@@ -33,7 +21,7 @@
   transform: scale(0.85) !important;
 }
 
-.mec-contenido.modal-xl {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-contenido.modal-xl {
   max-width: 1400px;
 }
 
@@ -48,7 +36,7 @@
   }
 }
 
-.mec-header {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-header {
   padding: 2rem 2.5rem;
   border-bottom: 1px solid #e5e7eb;
   display: flex;
@@ -62,14 +50,14 @@
   z-index: 10;
 }
 
-.mec-header h2 {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-header h2 {
   margin: 0;
   font-size: 2rem;
   font-weight: 700;
   color: white;
 }
 
-.mec-btn-cerrar {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-btn-cerrar {
   background: rgba(255, 255, 255, 0.2);
   border: none;
   border-radius: 10px;
@@ -85,12 +73,12 @@
   padding: 0;
 }
 
-.mec-btn-cerrar:hover {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-btn-cerrar:hover {
   background: rgba(255, 255, 255, 0.3);
   transform: scale(1.05);
 }
 
-.mec-tabs {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-tabs {
   display: flex;
   background: linear-gradient(to bottom, #f8fafc 0%, #ffffff 100%);
   border-bottom: 1px solid #e5e7eb;
@@ -99,7 +87,7 @@
   z-index: 9;
 }
 
-.mec-tab-button {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-tab-button {
   flex: 1;
   display: flex;
   align-items: center;
@@ -116,17 +104,17 @@
   position: relative;
 }
 
-.mec-tab-button:hover:not(.active) {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-tab-button:hover:not(.active) {
   background: rgba(59, 130, 246, 0.05);
   color: #475569;
 }
 
-.mec-tab-button.active {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-tab-button.active {
   color: #2563eb;
   background: white;
 }
 
-.mec-tab-button.active::after {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-tab-button.active::after {
   content: '';
   position: absolute;
   bottom: -1px;
@@ -137,30 +125,30 @@
   border-radius: 3px 3px 0 0;
 }
 
-.mec-form {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-form {
   flex: 1;
   overflow-y: auto;
   padding: 2.5rem;
 }
 
-.mec-form::-webkit-scrollbar {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-form::-webkit-scrollbar {
   width: 6px;
 }
 
-.mec-form::-webkit-scrollbar-track {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-form::-webkit-scrollbar-track {
   background: #f1f5f9;
 }
 
-.mec-form::-webkit-scrollbar-thumb {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-form::-webkit-scrollbar-thumb {
   background: #cbd5e1;
   border-radius: 3px;
 }
 
-.mec-form::-webkit-scrollbar-thumb:hover {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-form::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
 
-.mec-seccion-titulo {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-seccion-titulo {
   margin: 0 0 2rem 0;
   font-size: 1.5rem;
   font-weight: 700;
@@ -170,7 +158,7 @@
   position: relative;
 }
 
-.mec-seccion-titulo::after {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-seccion-titulo::after {
   content: "";
   position: absolute;
   bottom: -3px;
@@ -180,30 +168,30 @@
   background-color: #2563eb;
 }
 
-.mec-form-grid {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-form-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1.5rem;
   margin-bottom: 2rem;
 }
 
-.mec-form-grid-documentos {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-form-grid-documentos {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1.5rem;
   margin-bottom: 2rem;
 }
 
-.mec-form-group {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-form-group {
   display: flex;
   flex-direction: column;
 }
 
-.mec-form-group.form-group-full {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-form-group.form-group-full {
   grid-column: 1 / -1;
 }
 
-.mec-form-group label {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-form-group label {
   display: block;
   margin-bottom: 0.625rem;
   font-size: 1rem;
@@ -214,15 +202,15 @@
   gap: 0.25rem;
 }
 
-.mec-required {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-required {
   color: #ef4444;
   font-weight: 600;
   margin-left: 2px;
 }
 
-.mec-form-group input,
-.mec-form-group textarea,
-.mec-form-group select {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-form-group input,
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-form-group textarea,
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-form-group select {
   width: 100%;
   padding: 0.875rem 1rem;
   border: 2px solid #d1d5db;
@@ -235,7 +223,7 @@
   font-family: inherit;
 }
 
-.mec-form-group select {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-form-group select {
   cursor: pointer;
   appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23374151' d='M10.293 3.293L6 7.586 1.707 3.293A1 1 0 00.293 4.707l5 5a1 1 0 001.414 0l5-5a1 1 0 10-1.414-1.414z'/%3E%3C/svg%3E");
@@ -244,45 +232,45 @@
   padding-right: 2.5rem;
 }
 
-.mec-form-group textarea {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-form-group textarea {
   resize: vertical;
   min-height: 100px;
 }
 
-.mec-form-group input:hover,
-.mec-form-group textarea:hover,
-.mec-form-group select:hover {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-form-group input:hover,
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-form-group textarea:hover,
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-form-group select:hover {
   border-color: #9ca3af;
 }
 
-.mec-form-group input:focus,
-.mec-form-group textarea:focus,
-.mec-form-group select:focus {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-form-group input:focus,
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-form-group textarea:focus,
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-form-group select:focus {
   border-color: #2563eb;
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
 
-.mec-form-group input:read-only {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-form-group input:read-only {
   background-color: #f9fafb;
   color: #6b7280;
   cursor: not-allowed;
   border-color: #e5e7eb;
 }
 
-.mec-form-group input:not(.input-error):valid:not(:placeholder-shown) {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-form-group input:not(.input-error):valid:not(:placeholder-shown) {
   border-color: #10b981;
 }
 
-.mec-form-group input.input-error {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-form-group input.input-error {
   border-color: #ef4444;
 }
 
-.mec-form-group input.input-error:focus {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-form-group input.input-error:focus {
   border-color: #ef4444;
   box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
 }
 
-.mec-error-mensaje {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-error-mensaje {
   margin: 0.5rem 0 0 0;
   font-size: 0.875rem;
   color: #ef4444;
@@ -292,12 +280,12 @@
   font-weight: 500;
 }
 
-.mec-form-group-file {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-form-group-file {
   display: flex;
   flex-direction: column;
 }
 
-.mec-form-group-file label {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-form-group-file label {
   display: flex;
   align-items: center;
   gap: 0.625rem;
@@ -308,7 +296,7 @@
   margin-bottom: 0.625rem;
 }
 
-.mec-form-group-file input[type="file"] {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-form-group-file input[type="file"] {
   width: 100%;
   padding: 0.875rem 1rem;
   border: 2px dashed #d1d5db;
@@ -320,12 +308,12 @@
   color: #6b7280;
 }
 
-.mec-form-group-file input[type="file"]:hover {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-form-group-file input[type="file"]:hover {
   border-color: #2563eb;
   background: #f9fafb;
 }
 
-.mec-form-group-file input[type="file"]:focus {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-form-group-file input[type="file"]:focus {
   outline: none;
   border-color: #2563eb;
   border-style: solid;
@@ -333,7 +321,7 @@
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
 
-.mec-file-name {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-file-name {
   font-size: 0.875rem;
   color: #059669;
   font-weight: 600;
@@ -348,7 +336,7 @@
   margin-top: 0.625rem;
 }
 
-.mec-checkbox-container {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-checkbox-container {
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -356,20 +344,20 @@
   user-select: none;
 }
 
-.mec-checkbox-container input[type="checkbox"] {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-checkbox-container input[type="checkbox"] {
   width: 22px;
   height: 22px;
   cursor: pointer;
   accent-color: #2563eb;
 }
 
-.mec-checkbox-label {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-checkbox-label {
   font-size: 1rem;
   color: #374151;
   font-weight: 600;
 }
 
-.mec-footer {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-footer {
   padding: 2rem 2.5rem;
   border-top: 1px solid #e5e7eb;
   display: flex;
@@ -384,17 +372,17 @@
   margin-top: auto;
 }
 
-.mec-botones-izquierda {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-botones-izquierda {
   display: flex;
   gap: 1rem;
 }
 
-.mec-botones-derecha {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-botones-derecha {
   display: flex;
   gap: 1rem;
 }
 
-.mec-btn-cancelar {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-btn-cancelar {
   padding: 0.875rem 2rem;
   border: 2px solid #ffffff;
   background: white;
@@ -406,13 +394,13 @@
   transition: all 0.2s;
 }
 
-.mec-btn-cancelar:hover {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-btn-cancelar:hover {
   background: #ef4444;
   border-color: #ef4444;
   color: white;
 }
 
-.mec-btn-actualizar {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-btn-actualizar {
   display: flex;
   align-items: center;
   gap: 0.625rem;
@@ -428,23 +416,23 @@
   box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
 }
 
-.mec-btn-actualizar:hover {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-btn-actualizar:hover {
   background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
   transform: translateY(-1px);
   box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
 }
 
-.mec-btn-actualizar:active {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-btn-actualizar:active {
   transform: translateY(0);
 }
 
-.mec-btn-actualizar.loading {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-btn-actualizar.loading {
   position: relative;
   color: transparent;
   pointer-events: none;
 }
 
-.mec-btn-actualizar.loading::after {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-btn-actualizar.loading::after {
   content: "";
   position: absolute;
   width: 16px;
@@ -464,107 +452,104 @@
 }
 
 @media (max-width: 768px) {
-  .mec-contenido {
+  :where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-contenido {
     max-height: 95vh;
     margin: 0.5rem;
   }
 
-  .mec-header {
+  :where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-header {
     padding: 1rem 1.5rem;
   }
 
-  .mec-header h2 {
+  :where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-header h2 {
     font-size: 1.25rem;
   }
 
-  .mec-tabs {
+  :where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-tabs {
     top: 61px;
   }
 
-  .mec-tab-button {
+  :where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-tab-button {
     flex-direction: column;
     padding: 0.75rem 0.5rem;
     font-size: 0.75rem;
     gap: 0.25rem;
   }
 
-  .mec-tab-button svg {
+  :where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-tab-button svg {
     width: 16px;
     height: 16px;
   }
 
-  .mec-form {
+  :where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-form {
     padding: 1.5rem;
   }
 
-  .mec-form-grid,
-  .mec-form-grid-documentos {
+  :where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-form-grid,
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-form-grid-documentos {
     grid-template-columns: 1fr;
     gap: 1rem;
   }
 
-  .mec-footer {
+  :where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-footer {
     padding: 1rem 1.5rem;
     flex-direction: column-reverse;
   }
 
-  .mec-botones-izquierda,
-  .mec-botones-derecha {
+  :where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-botones-izquierda,
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-botones-derecha {
     width: 100%;
     justify-content: space-between;
   }
 
-  .mec-btn-cancelar,
-  .mec-btn-actualizar {
+  :where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-btn-cancelar,
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-btn-actualizar {
     flex: 1;
     justify-content: center;
   }
 
-  .mec-error-mensaje {
+  :where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-error-mensaje {
     font-size: 0.7rem;
   }
 }
 
 @media (max-width: 480px) {
-  .mec-overlay {
-    padding: 0;
-  }
 
-  .mec-contenido {
+  :where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-contenido {
     max-height: 100vh;
     border-radius: 0;
     margin: 0;
   }
 
-  .mec-header {
+  :where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-header {
     border-top-left-radius: 0;
     border-top-right-radius: 0;
   }
 
-  .mec-footer {
+  :where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .mec-footer {
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
   }
 }
 
-.swal-popup-custom {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .swal-popup-custom {
   border-radius: 20px ;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) ;
 }
 
-.swal-title-custom {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .swal-title-custom {
   font-size: 1.8rem ;
   font-weight: 700 ;
   color: #111827 ;
   padding-top: 1rem ;
 }
 
-.swal-html-custom {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .swal-html-custom {
   margin: 1.5rem 0 ;
   font-size: 1.1rem ;
 }
 
-.swal-confirm-custom {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .swal-confirm-custom {
   font-size: 1.1rem ;
   font-weight: 600 ;
   padding: 0.875rem 2.5rem ;
@@ -573,24 +558,24 @@
   transition: all 0.2s ease ;
 }
 
-.swal-confirm-custom:hover {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .swal-confirm-custom:hover {
   transform: translateY(-2px) ;
   box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4) ;
 }
 
-.swal2-icon.swal2-success {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .swal2-icon.swal2-success {
   border-color: #10b981 ;
 }
 
-.swal2-icon.swal2-success [class^='swal2-success-line'] {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .swal2-icon.swal2-success [class^='swal2-success-line'] {
   background-color: #10b981 ;
 }
 
-.swal2-icon.swal2-success .swal2-success-ring {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .swal2-icon.swal2-success .swal2-success-ring {
   border-color: rgba(16, 185, 129, 0.3) ;
 }
 
-.swal2-show {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modaleditarcoordinador"]) .swal2-show {
   animation: swal2-show 0.4s ease-out ;
 }
 

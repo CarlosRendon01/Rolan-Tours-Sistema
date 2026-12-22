@@ -1,16 +1,4 @@
-.meh-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(4px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 9999;
-  padding: 1rem;
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-overlay {
   animation: meh-fadeIn 0.2s ease-out;
 }
 
@@ -23,7 +11,7 @@
   }
 }
 
-.meh-contenido {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-contenido {
   background: white;
   border-radius: 16px;
   width: 90%;
@@ -37,7 +25,7 @@
   transform: scale(0.85)!important;
 }
 
-.meh-contenido.meh-xl {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-contenido.meh-xl {
   max-width: 1400px;
 }
 
@@ -52,7 +40,7 @@
   }
 }
 
-.meh-header {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-header {
   padding: 2rem 2.5rem;
   border-bottom: 1px solid #e5e7eb;
   display: flex;
@@ -67,14 +55,14 @@
   margin: 0;
 }
 
-.meh-header h2 {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-header h2 {
   margin: 0;
   font-size: 2rem;
   font-weight: 700;
   color: white;
 }
 
-.meh-btn-cerrar {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-btn-cerrar {
   background: rgba(255, 255, 255, 0.2);
   border: none;
   border-radius: 10px;
@@ -90,12 +78,12 @@
   padding: 0;
 }
 
-.meh-btn-cerrar:hover {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-btn-cerrar:hover {
   background: rgba(255, 255, 255, 0.3);
   transform: scale(1.05);
 }
 
-.meh-tabs {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-tabs {
   display: flex;
   background: linear-gradient(to bottom, #f8fafc 0%, #ffffff 100%);
   border-bottom: 1px solid #e5e7eb;
@@ -104,7 +92,7 @@
   z-index: 9;
 }
 
-.meh-tab-button {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-tab-button {
   flex: 1;
   display: flex;
   align-items: center;
@@ -121,17 +109,17 @@
   position: relative;
 }
 
-.meh-tab-button:hover:not(.active) {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-tab-button:hover:not(.active) {
   background: rgba(59, 130, 246, 0.05);
   color: #475569;
 }
 
-.meh-tab-button.active {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-tab-button.active {
   color: #2563eb;
   background: white;
 }
 
-.meh-tab-button.active::after {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-tab-button.active::after {
   content: '';
   position: absolute;
   bottom: -1px;
@@ -142,13 +130,13 @@
   border-radius: 3px 3px 0 0;
 }
 
-.meh-form {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-form {
   flex: 1;
   overflow-y: auto;
   padding: 2.5rem;
 }
 
-.meh-seccion-titulo {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-seccion-titulo {
   margin: 0 0 2rem 0;
   font-size: 1.5rem;
   font-weight: 700;
@@ -158,7 +146,7 @@
   position: relative;
 }
 
-.meh-seccion-titulo::after {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-seccion-titulo::after {
   content: "";
   position: absolute;
   bottom: -3px;
@@ -168,30 +156,30 @@
   background-color: #2563eb;
 }
 
-.meh-form-grid {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-form-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1.5rem;
   margin-bottom: 2rem;
 }
 
-.meh-form-grid-tres {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-form-grid-tres {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
   margin-bottom: 2rem;
 }
 
-.meh-form-group {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-form-group {
   display: flex;
   flex-direction: column;
 }
 
-.meh-form-group-full {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-form-group-full {
   grid-column: 1 / -1;
 }
 
-.meh-form-group label {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-form-group label {
   display: block;
   margin-bottom: 0.625rem;
   font-size: 1rem;
@@ -202,15 +190,15 @@
   gap: 0.25rem;
 }
 
-.meh-required {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-required {
   color: #ef4444;
   font-weight: 600;
   margin-left: 2px;
 }
 
-.meh-form-group input,
-.meh-form-group textarea,
-.meh-form-group select {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-form-group input,
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-form-group textarea,
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-form-group select {
   width: 100%;
   padding: 0.875rem 1rem;
   border: 2px solid #d1d5db;
@@ -223,7 +211,7 @@
   font-family: inherit;
 }
 
-.meh-form-group select {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-form-group select {
   cursor: pointer;
   appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
@@ -232,49 +220,49 @@
   padding-right: 2.5rem;
 }
 
-.meh-form-group textarea {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-form-group textarea {
   resize: vertical;
   min-height: 100px;
 }
 
-.meh-form-group input:hover,
-.meh-form-group textarea:hover,
-.meh-form-group select:hover {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-form-group input:hover,
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-form-group textarea:hover,
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-form-group select:hover {
   border-color: #9ca3af;
 }
 
-.meh-form-group input:focus,
-.meh-form-group textarea:focus,
-.meh-form-group select:focus {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-form-group input:focus,
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-form-group textarea:focus,
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-form-group select:focus {
   border-color: #2563eb;
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
 
-.meh-form-group input:read-only {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-form-group input:read-only {
   background-color: #f9fafb;
   color: #6b7280;
   cursor: not-allowed;
   border-color: #e5e7eb;
 }
 
-.meh-form-group input:not(.meh-input-error):valid:not(:placeholder-shown) {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-form-group input:not(.meh-input-error):valid:not(:placeholder-shown) {
   border-color: #10b981;
 }
 
-.meh-form-group input.meh-input-error,
-.meh-form-group select.meh-input-error,
-.meh-form-group textarea.meh-input-error {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-form-group input.meh-input-error,
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-form-group select.meh-input-error,
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-form-group textarea.meh-input-error {
   border-color: #ef4444;
 }
 
-.meh-form-group input.meh-input-error:focus,
-.meh-form-group select.meh-input-error:focus,
-.meh-form-group textarea.meh-input-error:focus {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-form-group input.meh-input-error:focus,
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-form-group select.meh-input-error:focus,
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-form-group textarea.meh-input-error:focus {
   border-color: #ef4444;
   box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
 }
 
-.meh-error-mensaje {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-error-mensaje {
   margin: 0.5rem 0 0 0;
   font-size: 0.875rem;
   color: #ef4444;
@@ -284,7 +272,7 @@
   font-weight: 500;
 }
 
-.meh-icono-error {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-icono-error {
   font-size: 0.75rem;
   color: white;
   font-weight: bold;
@@ -298,12 +286,12 @@
   flex-shrink: 0;
 }
 
-.meh-form-group-file {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-form-group-file {
   display: flex;
   flex-direction: column;
 }
 
-.meh-form-group-file label {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-form-group-file label {
   display: flex;
   align-items: center;
   gap: 0.625rem;
@@ -314,7 +302,7 @@
   margin-bottom: 0.625rem;
 }
 
-.meh-form-group-file input[type="file"] {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-form-group-file input[type="file"] {
   width: 100%;
   padding: 0.875rem 1rem;
   border: 2px dashed #d1d5db;
@@ -326,12 +314,12 @@
   color: #6b7280;
 }
 
-.meh-form-group-file input[type="file"]:hover {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-form-group-file input[type="file"]:hover {
   border-color: #2563eb;
   background: #f9fafb;
 }
 
-.meh-form-group-file input[type="file"]:focus {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-form-group-file input[type="file"]:focus {
   outline: none;
   border-color: #2563eb;
   border-style: solid;
@@ -339,7 +327,7 @@
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
 
-.meh-file-name {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-file-name {
   font-size: 0.875rem;
   color: #059669;
   font-weight: 600;
@@ -354,7 +342,7 @@
   margin-top: 0.625rem;
 }
 
-.meh-footer {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-footer {
   padding: 2rem 2.5rem;
   border-top: 1px solid #e5e7eb;
   display: flex;
@@ -370,17 +358,17 @@
   margin-top: auto;
 }
 
-.meh-botones-izquierda {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-botones-izquierda {
   display: flex;
   gap: 1rem;
 }
 
-.meh-botones-derecha {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-botones-derecha {
   display: flex;
   gap: 1rem;
 }
 
-.meh-btn-cancelar {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-btn-cancelar {
   padding: 0.875rem 2rem;
   border: 2px solid #ffffff;
   background: white;
@@ -392,13 +380,13 @@
   transition: all 0.2s;
 }
 
-.meh-btn-cancelar:hover {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-btn-cancelar:hover {
   background: #ef4444;
   border-color: #ef4444;
   color: white;
 }
 
-.meh-btn-actualizar {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-btn-actualizar {
   display: flex;
   align-items: center;
   gap: 0.625rem;
@@ -414,23 +402,23 @@
   box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
 }
 
-.meh-btn-actualizar:hover {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-btn-actualizar:hover {
   background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
   transform: translateY(-1px);
   box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
 }
 
-.meh-btn-actualizar:active {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-btn-actualizar:active {
   transform: translateY(0);
 }
 
-.meh-btn-actualizar.loading {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-btn-actualizar.loading {
   position: relative;
   color: transparent;
   pointer-events: none;
 }
 
-.meh-btn-actualizar.loading::after {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-btn-actualizar.loading::after {
   content: "";
   position: absolute;
   width: 16px;
@@ -451,125 +439,122 @@
   }
 }
 
-.meh-contenido::-webkit-scrollbar,
-.meh-form::-webkit-scrollbar {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-contenido::-webkit-scrollbar,
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-form::-webkit-scrollbar {
   width: 6px;
 }
 
-.meh-contenido::-webkit-scrollbar-track,
-.meh-form::-webkit-scrollbar-track {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-contenido::-webkit-scrollbar-track,
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-form::-webkit-scrollbar-track {
   background: #f1f5f9;
 }
 
-.meh-contenido::-webkit-scrollbar-thumb,
-.meh-form::-webkit-scrollbar-thumb {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-contenido::-webkit-scrollbar-thumb,
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-form::-webkit-scrollbar-thumb {
   background: #cbd5e1;
   border-radius: 3px;
 }
 
-.meh-contenido::-webkit-scrollbar-thumb:hover,
-.meh-form::-webkit-scrollbar-thumb:hover {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-contenido::-webkit-scrollbar-thumb:hover,
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-form::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
 
 @media (max-width: 768px) {
-  .meh-contenido {
+  :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-contenido {
     max-height: 95vh;
     margin: 0.5rem;
   }
 
-  .meh-header {
+  :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-header {
     padding: 1rem 1.5rem;
   }
 
-  .meh-header h2 {
+  :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-header h2 {
     font-size: 1.25rem;
   }
 
-  .meh-tabs {
+  :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-tabs {
     top: 61px;
   }
 
-  .meh-tab-button {
+  :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-tab-button {
     flex-direction: column;
     padding: 0.75rem 0.5rem;
     font-size: 0.75rem;
     gap: 0.25rem;
   }
 
-  .meh-tab-button svg {
+  :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-tab-button svg {
     width: 16px;
     height: 16px;
   }
 
-  .meh-form {
+  :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-form {
     padding: 1.5rem;
   }
 
-  .meh-form-grid,
-  .meh-form-grid-tres {
+  :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-form-grid,
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-form-grid-tres {
     grid-template-columns: 1fr;
     gap: 1rem;
   }
 
-  .meh-footer {
+  :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-footer {
     padding: 1rem 1.5rem;
     flex-direction: column-reverse;
   }
 
-  .meh-botones-izquierda,
-  .meh-botones-derecha {
+  :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-botones-izquierda,
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-botones-derecha {
     width: 100%;
     justify-content: space-between;
   }
 
-  .meh-btn-cancelar,
-  .meh-btn-actualizar {
+  :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-btn-cancelar,
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-btn-actualizar {
     flex: 1;
     justify-content: center;
   }
 }
 
 @media (max-width: 480px) {
-  .meh-overlay {
-    padding: 0;
-  }
 
-  .meh-contenido {
+  :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-contenido {
     max-height: 100vh;
     border-radius: 0;
     margin: 0;
   }
 
-  .meh-header {
+  :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-header {
     border-top-left-radius: 0;
     border-top-right-radius: 0;
   }
 
-  .meh-footer {
+  :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-footer {
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
   }
 }
 
-.meh-swal-popup-custom {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-swal-popup-custom {
   border-radius: 20px;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
 }
 
-.meh-swal-title-custom {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-swal-title-custom {
   font-size: 1.8rem;
   font-weight: 700;
   color: #111827;
   padding-top: 1rem;
 }
 
-.meh-swal-html-custom {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-swal-html-custom {
   margin: 1.5rem 0;
   font-size: 1.1rem;
 }
 
-.meh-swal-confirm-custom {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-swal-confirm-custom {
   font-size: 1.1rem;
   font-weight: 600;
   padding: 0.875rem 2.5rem;
@@ -578,7 +563,7 @@
   transition: all 0.2s ease;
 }
 
-.meh-swal-confirm-custom:hover {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-swal-confirm-custom:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
 }

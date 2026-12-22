@@ -1,15 +1,4 @@
-.modal-editar-usuario-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 9999;
-  padding: 1rem;
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-overlay {
   animation: fadeIn 0.2s ease-out;
 }
 
@@ -22,7 +11,7 @@
   }
 }
 
-.modal-editar-usuario-contenido {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-contenido {
   background: white;
   border-radius: 16px;
   width: 90%;
@@ -47,7 +36,7 @@
   }
 }
 
-.modal-editar-usuario-header {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-header {
   padding: 2rem 2.5rem;
   border-bottom: 1px solid #e5e7eb;
   display: flex;
@@ -61,14 +50,14 @@
   z-index: 10;
 }
 
-.modal-editar-usuario-header h2 {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-header h2 {
   margin: 0;
   font-size: 2rem;
   font-weight: 700;
   color: white;
 }
 
-.modal-editar-usuario-btn-cerrar {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-btn-cerrar {
   background: rgba(255, 255, 255, 0.2);
   border: none;
   border-radius: 10px;
@@ -82,33 +71,33 @@
   transition: all 0.2s;
 }
 
-.modal-editar-usuario-btn-cerrar:hover {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-btn-cerrar:hover {
   background: rgba(255, 255, 255, 0.3);
   transform: scale(1.05);
 }
 
-.modal-editar-usuario-form {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-form {
   flex: 1;
   overflow-y: auto;
   padding: 2.5rem;
 }
 
-.modal-editar-usuario-form-grid {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-form-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1.5rem;
 }
 
-.modal-editar-usuario-form-group {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-form-group {
   display: flex;
   flex-direction: column;
 }
 
-.modal-editar-usuario-form-group-full {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-form-group-full {
   grid-column: 1 / -1;
 }
 
-.modal-editar-usuario-form-group label {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-form-group label {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -118,13 +107,13 @@
   color: #374151;
 }
 
-.modal-editar-usuario-required {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-required {
   color: #1e40af;
   font-weight: 600;
 }
 
-.modal-editar-usuario-form-group input,
-.modal-editar-usuario-form-group select {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-form-group input,
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-form-group select {
   width: 100%;
   padding: 0.875rem 1rem;
   border: 2px solid #d1d5db;
@@ -136,7 +125,7 @@
   font-family: inherit;
 }
 
-.modal-editar-usuario-form-group select {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-form-group select {
   cursor: pointer;
   appearance: none;
   background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
@@ -146,47 +135,47 @@
   padding-right: 2.5rem;
 }
 
-.modal-editar-usuario-form-group input:hover,
-.modal-editar-usuario-form-group select:hover {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-form-group input:hover,
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-form-group select:hover {
   border-color: #9ca3af;
 }
 
-.modal-editar-usuario-form-group input:focus,
-.modal-editar-usuario-form-group select:focus {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-form-group input:focus,
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-form-group select:focus {
   border-color: #1e40af;
   box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
 }
 
-.modal-editar-usuario-input-error {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-input-error {
   border-color: #ef4444;
 }
 
-.modal-editar-usuario-input-error:focus {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-input-error:focus {
   border-color: #ef4444;
   box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
 }
 
-.modal-editar-usuario-error-mensaje {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-error-mensaje {
   margin: 0.5rem 0 0 0;
   font-size: 0.875rem;
   color: #ef4444;
   font-weight: 500;
 }
 
-.modal-editar-usuario-hint {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-hint {
   margin-top: 0.375rem;
   font-size: 0.875rem;
   color: #6b7280;
   font-style: italic;
 }
 
-.modal-editar-usuario-foto-container {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-foto-container {
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
 
-.modal-editar-usuario-vista-previa {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-vista-previa {
   width: 120px;
   height: 120px;
   border-radius: 50%;
@@ -195,13 +184,13 @@
   margin: 0 auto;
 }
 
-.modal-editar-usuario-vista-previa img {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-vista-previa img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.modal-editar-usuario-input-file {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-input-file {
   padding: 0.875rem 1rem;
   border: 2px dashed #d1d5db;
   border-radius: 10px;
@@ -210,12 +199,12 @@
   transition: all 0.2s ease;
 }
 
-.modal-editar-usuario-input-file:hover {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-input-file:hover {
   border-color: #f59e0b;
   background: #fffbeb;
 }
 
-.modal-editar-usuario-file-name {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-file-name {
   font-size: 0.875rem;
   color: #059669;
   font-weight: 600;
@@ -225,7 +214,7 @@
   text-align: center;
 }
 
-.modal-editar-usuario-footer {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-footer {
   padding: 2rem 2.5rem;
   border-top: 1px solid #e5e7eb;
   display: flex;
@@ -236,13 +225,13 @@
   border-bottom-right-radius: 16px;
 }
 
-.modal-editar-usuario-botones-izquierda,
-.modal-editar-usuario-botones-derecha {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-botones-izquierda,
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-botones-derecha {
   display: flex;
   gap: 1rem;
 }
 
-.modal-editar-usuario-btn-cancelar {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-btn-cancelar {
   padding: 0.875rem 2rem;
   border: 2px solid #ffffff;
   background: white;
@@ -254,13 +243,13 @@
   transition: all 0.2s;
 }
 
-.modal-editar-usuario-btn-cancelar:hover {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-btn-cancelar:hover {
   background: #ef4444;
   border-color: #ef4444;
   color: white;
 }
 
-.modal-editar-usuario-btn-guardar {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-btn-guardar {
   display: flex;
   align-items: center;
   gap: 0.625rem;
@@ -276,19 +265,19 @@
   box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
 }
 
-.modal-editar-usuario-btn-guardar:hover {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-btn-guardar:hover {
   background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
   transform: translateY(-1px);
   box-shadow: 0 6px 20px rgba(245, 158, 11, 0.35);
 }
 
-.modal-editar-usuario-btn-guardar.loading {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-btn-guardar.loading {
   position: relative;
   color: transparent;
   pointer-events: none;
 }
 
-.modal-editar-usuario-btn-guardar.loading::after {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-btn-guardar.loading::after {
   content: "";
   position: absolute;
   width: 16px;
@@ -309,93 +298,90 @@
   }
 }
 
-.modal-editar-usuario-form::-webkit-scrollbar {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-form::-webkit-scrollbar {
   width: 6px;
 }
 
-.modal-editar-usuario-form::-webkit-scrollbar-track {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-form::-webkit-scrollbar-track {
   background: #f1f5f9;
 }
 
-.modal-editar-usuario-form::-webkit-scrollbar-thumb {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-form::-webkit-scrollbar-thumb {
   background: #cbd5e1;
   border-radius: 3px;
 }
 
-.modal-editar-usuario-form::-webkit-scrollbar-thumb:hover {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-form::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
 
 @media (max-width: 768px) {
-  .modal-editar-usuario-contenido {
+  :where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-contenido {
     max-height: 95vh;
     margin: 0.5rem;
   }
 
-  .modal-editar-usuario-header {
+  :where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-header {
     padding: 1rem 1.5rem;
   }
 
-  .modal-editar-usuario-header h2 {
+  :where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-header h2 {
     font-size: 1.25rem;
   }
 
-  .modal-editar-usuario-form {
+  :where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-form {
     padding: 1.5rem;
   }
 
-  .modal-editar-usuario-form-grid {
+  :where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-form-grid {
     grid-template-columns: 1fr;
     gap: 1rem;
   }
 
-  .modal-editar-usuario-footer {
+  :where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-footer {
     padding: 1rem 1.5rem;
     flex-direction: column-reverse;
   }
 
-  .modal-editar-usuario-botones-izquierda,
-  .modal-editar-usuario-botones-derecha {
+  :where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-botones-izquierda,
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-botones-derecha {
     width: 100%;
     justify-content: space-between;
   }
 
-  .modal-editar-usuario-btn-cancelar,
-  .modal-editar-usuario-btn-guardar {
+  :where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-btn-cancelar,
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-btn-guardar {
     flex: 1;
     justify-content: center;
   }
 }
 
 @media (max-width: 480px) {
-  .modal-editar-usuario-overlay {
-    padding: 0;
-  }
 
-  .modal-editar-usuario-contenido {
+  :where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-contenido {
     max-height: 100vh;
     border-radius: 0;
     margin: 0;
   }
 
-  .modal-editar-usuario-header {
+  :where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-header {
     border-top-left-radius: 0;
     border-top-right-radius: 0;
   }
 
-  .modal-editar-usuario-footer {
+  :where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-footer {
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
   }
 }
 
-.modal-editar-usuario-tabs {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-tabs {
   display: flex;
   border-bottom: 2px solid #e5e7eb;
   background: #f9fafb;
 }
 
-.modal-editar-usuario-tab-button {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-tab-button {
   flex: 1;
   display: flex;
   align-items: center;
@@ -412,18 +398,18 @@
   border-bottom: 3px solid transparent;
 }
 
-.modal-editar-usuario-tab-button:hover {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-tab-button:hover {
   background: rgba(59, 130, 246, 0.05);
   color: #3b82f6;
 }
 
-.modal-editar-usuario-tab-button.active {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-tab-button.active {
   color: #3b82f6;
   background: white;
   border-bottom-color: #3b82f6;
 }
 
-.modal-editar-usuario-roles-header {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-roles-header {
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -434,25 +420,25 @@
   border-left: 4px solid #3b82f6;
 }
 
-.modal-editar-usuario-roles-header svg {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-roles-header svg {
   color: #3b82f6;
   flex-shrink: 0;
 }
 
-.modal-editar-usuario-roles-header h3 {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-roles-header h3 {
   margin: 0;
   font-size: 1.25rem;
   font-weight: 700;
   color: #1e3a8a;
 }
 
-.modal-editar-usuario-roles-header p {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-roles-header p {
   margin: 0.25rem 0 0 0;
   font-size: 0.875rem;
   color: #3b82f6;
 }
 
-.modal-editar-usuario-sin-roles {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-sin-roles {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -462,19 +448,19 @@
   color: #9ca3af;
 }
 
-.modal-editar-usuario-sin-roles svg {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-sin-roles svg {
   margin-bottom: 1rem;
   opacity: 0.5;
 }
 
-.modal-editar-usuario-roles-grid {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-roles-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 1rem;
   margin-top: 1rem;
 }
 
-.modal-editar-usuario-rol-card {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-rol-card {
   display: flex;
   gap: 1rem;
   padding: 1.25rem;
@@ -485,48 +471,48 @@
   transition: all 0.2s;
 }
 
-.modal-editar-usuario-rol-card:hover {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-rol-card:hover {
   border-color: #3b82f6;
   background: #eff6ff;
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
 }
 
-.modal-editar-usuario-rol-card.seleccionado {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-rol-card.seleccionado {
   border-color: #3b82f6;
   background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
   box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
 }
 
-.modal-editar-usuario-rol-checkbox {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-rol-checkbox {
   flex-shrink: 0;
   color: #9ca3af;
   transition: color 0.2s;
 }
 
-.modal-editar-usuario-rol-card.seleccionado .modal-editar-usuario-rol-checkbox {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-rol-card.seleccionado .modal-editar-usuario-rol-checkbox {
   color: #3b82f6;
 }
 
-.modal-editar-usuario-rol-info {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-rol-info {
   flex: 1;
 }
 
-.modal-editar-usuario-rol-info h4 {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-rol-info h4 {
   margin: 0 0 0.5rem 0;
   font-size: 1rem;
   font-weight: 700;
   color: #1f2937;
 }
 
-.modal-editar-usuario-rol-info p {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-rol-info p {
   margin: 0 0 0.75rem 0;
   font-size: 0.875rem;
   color: #6b7280;
   line-height: 1.4;
 }
 
-.modal-editar-usuario-rol-permisos {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-rol-permisos {
   display: inline-block;
   padding: 0.25rem 0.75rem;
   background: #f3f4f6;
@@ -536,7 +522,7 @@
   border-radius: 6px;
 }
 
-.modal-editar-usuario-rol-card.seleccionado .modal-editar-usuario-rol-permisos {
+:where([data-ui-component="usuario-usuarios-modales-modaleditarusuario"]) .modal-editar-usuario-rol-card.seleccionado .modal-editar-usuario-rol-permisos {
   background: #3b82f6;
   color: white;
 }

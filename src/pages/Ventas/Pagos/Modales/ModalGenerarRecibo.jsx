@@ -1,5 +1,5 @@
 import { mostrarAviso } from '../../../../utils/dialogos.js';
-import React, { useState, useRef } from "react";
+import { useState, useRef } from 'react';
 import {
   X,
   Download,

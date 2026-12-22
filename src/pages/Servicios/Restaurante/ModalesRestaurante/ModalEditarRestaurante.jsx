@@ -1,3 +1,6 @@
+import Select from "../../../../components/ui/Select.jsx";
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
+import Form from "../../../../components/ui/Form.jsx";
 import { useState, useEffect, useCallback } from 'react';
 import { X, Save, UtensilsCrossed, Package, MapPin, FileText } from 'lucide-react';
 import './ModalEditarRestaurante.css';
@@ -291,7 +294,7 @@ const ModalEditarRestaurante = ({ restaurante, onGuardar, onCerrar, proveedores 
         <label htmlFor="tipo_servicio">
           Tipo de Servicio <span className="mer-required">*</span>
         </label>
-        <select
+        <Select
           id="tipo_servicio"
           name="tipo_servicio"
           value={formData.tipo_servicio}
@@ -302,7 +305,7 @@ const ModalEditarRestaurante = ({ restaurante, onGuardar, onCerrar, proveedores 
           {tiposServicio.map(tipo => (
             <option key={tipo} value={tipo}>{tipo}</option>
           ))}
-        </select>
+        </Select>
         <MensajeError nombreCampo="tipo_servicio" />
       </div>
 
@@ -310,7 +313,7 @@ const ModalEditarRestaurante = ({ restaurante, onGuardar, onCerrar, proveedores 
         <label htmlFor="categoria">
           Categoría <span className="mer-required">*</span>
         </label>
-        <select
+        <Select
           id="categoria"
           name="categoria"
           value={formData.categoria}
@@ -321,7 +324,7 @@ const ModalEditarRestaurante = ({ restaurante, onGuardar, onCerrar, proveedores 
           {categorias.map(cat => (
             <option key={cat} value={cat}>{cat}</option>
           ))}
-        </select>
+        </Select>
         <MensajeError nombreCampo="categoria" />
       </div>
 
@@ -367,7 +370,7 @@ const ModalEditarRestaurante = ({ restaurante, onGuardar, onCerrar, proveedores 
         <label htmlFor="tipo_paquete">
           Tipo de Paquete <span className="mer-required">*</span>
         </label>
-        <select
+        <Select
           id="tipo_paquete"
           name="tipo_paquete"
           value={formData.tipo_paquete}
@@ -378,7 +381,7 @@ const ModalEditarRestaurante = ({ restaurante, onGuardar, onCerrar, proveedores 
           {tiposPaquete.map(tipo => (
             <option key={tipo} value={tipo}>{tipo}</option>
           ))}
-        </select>
+        </Select>
         <MensajeError nombreCampo="tipo_paquete" />
       </div>
 
@@ -418,7 +421,7 @@ const ModalEditarRestaurante = ({ restaurante, onGuardar, onCerrar, proveedores 
         <label htmlFor="moneda">
           Moneda <span className="mer-required">*</span>
         </label>
-        <select
+        <Select
           id="moneda"
           name="moneda"
           value={formData.moneda}
@@ -427,7 +430,7 @@ const ModalEditarRestaurante = ({ restaurante, onGuardar, onCerrar, proveedores 
           {monedas.map(m => (
             <option key={m} value={m}>{m}</option>
           ))}
-        </select>
+        </Select>
       </div>
 
       <div className="mer-form-group form-group-full">
@@ -466,7 +469,7 @@ const ModalEditarRestaurante = ({ restaurante, onGuardar, onCerrar, proveedores 
         <label htmlFor="empresa_proveedora_id">
           Restaurante/Proveedor
         </label>
-        <select
+        <Select
           id="empresa_proveedora_id"
           name="empresa_proveedora_id"
           value={formData.empresa_proveedora_id}
@@ -478,7 +481,7 @@ const ModalEditarRestaurante = ({ restaurante, onGuardar, onCerrar, proveedores 
               {p.nombre_razon_social || p.nombre}
             </option>
           ))}
-        </select>
+        </Select>
       </div>
 
       <div className="mer-form-group">
@@ -544,7 +547,7 @@ const ModalEditarRestaurante = ({ restaurante, onGuardar, onCerrar, proveedores 
         <label htmlFor="estado">
           Estado
         </label>
-        <select
+        <Select
           id="estado"
           name="estado"
           value={formData.estado}
@@ -553,7 +556,7 @@ const ModalEditarRestaurante = ({ restaurante, onGuardar, onCerrar, proveedores 
           {estados.map(e => (
             <option key={e} value={e}>{e}</option>
           ))}
-        </select>
+        </Select>
       </div>
 
       <div className="mer-form-group">
@@ -596,7 +599,7 @@ const ModalEditarRestaurante = ({ restaurante, onGuardar, onCerrar, proveedores 
   );
 
   return (
-    <div className="mer-overlay" onClick={onCerrar}>
+    <ModalShell owner="servicios-restaurante-modalesrestaurante-modaleditarrestaurante" className="mer-overlay" onClick={onCerrar}>
       <div className="mer-contenido modal-xl" onClick={(e) => e.stopPropagation()}>
         <div className="mer-header">
           <h2>Editar Servicio de Restaurante</h2>
@@ -640,12 +643,12 @@ const ModalEditarRestaurante = ({ restaurante, onGuardar, onCerrar, proveedores 
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="mer-form">
+        <Form onSubmit={handleSubmit} className="mer-form">
           {seccionActiva === 'generales' && renderSeccionGenerales()}
           {seccionActiva === 'paquete' && renderSeccionPaquete()}
           {seccionActiva === 'ubicacion' && renderSeccionUbicacion()}
           {seccionActiva === 'documentos' && renderSeccionDocumentos()}
-        </form>
+        </Form>
 
         <div className="mer-footer">
           <div className="mer-botones-izquierda">
@@ -666,7 +669,7 @@ const ModalEditarRestaurante = ({ restaurante, onGuardar, onCerrar, proveedores 
           </div>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 export default ModalEditarRestaurante;

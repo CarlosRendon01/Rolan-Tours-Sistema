@@ -1,42 +1,39 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useCallback, lazy, Suspense } from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import useInactividad from "./hooks/useInactividad.js";
 import axios from 'axios';
 import { API_CONFIG } from './config/api'
+import ModuleLoading from "./components/ui/ModuleLoading";
+import ModuleBoundary from "./components/ui/ModuleBoundary";
 import ProtectedRoute from "./components/ProtectedRoute";
-import AccesoDenegado from "./pages/AccesoDenegado";
-import Dashboard from "./pages/Dashboard/Dashboard.jsx";
-import PrincipalCliente from "./pages/Ventas/Clientes/PrincipalCliente.jsx";
-import ServiciosCliente from "./pages/Ventas/Servicios/ServiciosCliente.jsx";
-import PrincipalPago from "./pages/Ventas/Pagos/PrincipalPago.jsx";
+const AccesoDenegado = lazy(() => import("./pages/AccesoDenegado"));
+const Dashboard = lazy(() => import("./pages/Dashboard/Dashboard.jsx"));
+const PrincipalCliente = lazy(() => import("./pages/Ventas/Clientes/PrincipalCliente.jsx"));
+const ServiciosCliente = lazy(() => import("./pages/Ventas/Servicios/ServiciosCliente.jsx"));
+const PrincipalPago = lazy(() => import("./pages/Ventas/Pagos/PrincipalPago.jsx"));
 import PrincipalLogin from "./pages/Login/PrincipalLogin.jsx";
-import OperadoresPrincipal from "./pages/Operaciones/Operadores/OperadoresPrincipal.jsx";
-import GuiasPrincipal from "./pages/Operaciones/Guias/GuiasPrincipal.jsx";
-import PrincipalOrden from "./pages/Documentos/OrdenServicio/PrincipalOrden.jsx";
-import PrincipalContrato from "./pages/Documentos/Contratos/PrincipalContrato.jsx";
-import ReservasPrincipal from "./pages/Documentos/Reservas/ReservasPrincipal.jsx";
-import ProveedoresPrincipal from "./pages/Operaciones/Proveedores/ProveedoresPrincipal.jsx";
-import CoordinadoresPrincipal from "./pages/Operaciones/Coordinadores/CoordinadoresPrincipal.jsx";
-import TransportePrincipal from "./pages/Servicios/Transporte/TransportePrincipal.jsx";
-import ToursPrincipal from "./pages/Servicios/Tours/ToursPrincipal.jsx";
-import RestaurantePrincipal from "./pages/Servicios/Restaurante/RestaurantePrincipal.jsx";
-import HospedajePrincipal from "./pages/Servicios/Hospedaje/HospedajePrincipal.jsx";
-import MantenimientoPrincipal from "./pages/Mantenimiento/MantenimientoPrincipal.jsx";
-import PrincipalRol from "./pages/Usuario/Roles/PrincipalRol.jsx";
-import PrincipalUsuario from "./pages/Usuario/Usuarios/PrincipalUsuario.jsx";
-import VehiculosPrincipal from "./pages/Operaciones/Vehiculos/VehiculosPrincipal.jsx";
+const OperadoresPrincipal = lazy(() => import("./pages/Operaciones/Operadores/OperadoresPrincipal.jsx"));
+const GuiasPrincipal = lazy(() => import("./pages/Operaciones/Guias/GuiasPrincipal.jsx"));
+const PrincipalOrden = lazy(() => import("./pages/Documentos/OrdenServicio/PrincipalOrden.jsx"));
+const PrincipalContrato = lazy(() => import("./pages/Documentos/Contratos/PrincipalContrato.jsx"));
+const ReservasPrincipal = lazy(() => import("./pages/Documentos/Reservas/ReservasPrincipal.jsx"));
+const ProveedoresPrincipal = lazy(() => import("./pages/Operaciones/Proveedores/ProveedoresPrincipal.jsx"));
+const CoordinadoresPrincipal = lazy(() => import("./pages/Operaciones/Coordinadores/CoordinadoresPrincipal.jsx"));
+const TransportePrincipal = lazy(() => import("./pages/Servicios/Transporte/TransportePrincipal.jsx"));
+const ToursPrincipal = lazy(() => import("./pages/Servicios/Tours/ToursPrincipal.jsx"));
+const RestaurantePrincipal = lazy(() => import("./pages/Servicios/Restaurante/RestaurantePrincipal.jsx"));
+const HospedajePrincipal = lazy(() => import("./pages/Servicios/Hospedaje/HospedajePrincipal.jsx"));
+const MantenimientoPrincipal = lazy(() => import("./pages/Mantenimiento/MantenimientoPrincipal.jsx"));
+const PrincipalRol = lazy(() => import("./pages/Usuario/Roles/PrincipalRol.jsx"));
+const PrincipalUsuario = lazy(() => import("./pages/Usuario/Usuarios/PrincipalUsuario.jsx"));
+const VehiculosPrincipal = lazy(() => import("./pages/Operaciones/Vehiculos/VehiculosPrincipal.jsx"));
 // FIX 1: nombre de archivo corregido (era PrincipalViajes.jsx)
-import DashboardViajes from "./pages/AppMovil/PrincipalViajes.jsx";
+const DashboardViajes = lazy(() => import("./pages/AppMovil/PrincipalViajes.jsx"));
+
+const ApplicationLayout = lazy(() => import("./components/ApplicationLayout"));
 
 function App() {
-  const [estaAutenticado, setEstaAutenticado] = useState(false);
-
-  useEffect(() => {
-    const token = localStorage.getItem('token');
-    if (token) {
-      setEstaAutenticado(true);
-    }
-  }, []);
+  const [estaAutenticado, setEstaAutenticado] = useState(() => Boolean(localStorage.getItem('token')));
 
   const manejarLogin = () => {
     setEstaAutenticado(true);
@@ -51,6 +48,7 @@ function App() {
       localStorage.removeItem('token');
       localStorage.removeItem('user');
       localStorage.removeItem('rol');
+      localStorage.removeItem('permisos');
       setEstaAutenticado(false);
     }
   }, []);
@@ -59,12 +57,14 @@ function App() {
 
   return (
     <Router>
+      <ModuleBoundary><Suspense fallback={<ModuleLoading />}>
       {!estaAutenticado ? (
         <Routes>
           <Route path="*" element={<PrincipalLogin onLogin={manejarLogin} />} />
         </Routes>
       ) : (
         <Routes>
+          <Route element={<ApplicationLayout />}>
           {/* Dashboard */}
           <Route
             path="/"
@@ -239,8 +239,10 @@ function App() {
 
           {/* Ruta por defecto */}
           <Route path="*" element={<Navigate to="/" replace />} />
+          </Route>
         </Routes>
       )}
+      </Suspense></ModuleBoundary>
     </Router>
   );
 }

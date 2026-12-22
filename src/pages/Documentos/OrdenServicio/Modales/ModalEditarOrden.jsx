@@ -1,5 +1,8 @@
+import Select from "../../../../components/ui/Select.jsx";
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
+import Form from "../../../../components/ui/Form.jsx";
 import { dateForInput } from '../../../../utils/documentFormatting';
-import React, { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback } from 'react';
 import {
   X,
   Save,
@@ -450,7 +453,7 @@ const ModalEditarOrden = ({
           <Users size={18} />
           Seleccionar Conductor
         </label>
-        <select
+        <Select
           id="operador_id"
           name="operador_id"
           value={datosFormulario.operador_id}
@@ -493,7 +496,7 @@ const ModalEditarOrden = ({
               {conductor.apellido_materno_conductor}
             </option>
           ))}
-        </select>
+        </Select>
       </div>
 
       <div className="meo-form-group">
@@ -582,7 +585,7 @@ const ModalEditarOrden = ({
           <Users size={18} />
           Coordinador (Opcional)
         </label>
-        <select
+        <Select
           id="coordinador_id"
           name="coordinador_id"
           value={datosFormulario.coordinador_id}
@@ -614,7 +617,7 @@ const ModalEditarOrden = ({
               {coord.nombre} {coord.apellido_paterno} {coord.apellido_materno}
             </option>
           ))}
-        </select>
+        </Select>
       </div>
 
       {datosFormulario.coordinador_id && (
@@ -637,7 +640,7 @@ const ModalEditarOrden = ({
           <User size={18} />
           Guía Turístico (Opcional)
         </label>
-        <select
+        <Select
           id="guia_id"
           name="guia_id"
           value={datosFormulario.guia_id}
@@ -669,7 +672,7 @@ const ModalEditarOrden = ({
               {guia.nombre} {guia.apellido_paterno} {guia.apellido_materno}
             </option>
           ))}
-        </select>
+        </Select>
       </div>
 
       {datosFormulario.guia_id && (
@@ -907,7 +910,7 @@ const ModalEditarOrden = ({
           <Car size={18} />
           Seleccionar Vehículo
         </label>
-        <select
+        <Select
           id="vehiculo_id"
           name="vehiculo_id"
           value={datosFormulario.vehiculo_id}
@@ -943,7 +946,7 @@ const ModalEditarOrden = ({
               {vehiculo.nombre} - {vehiculo.numero_placa}
             </option>
           ))}
-        </select>
+        </Select>
       </div>
 
       <div className="meo-form-group">
@@ -1071,7 +1074,7 @@ const ModalEditarOrden = ({
   if (!estaAbierto || !orden) return null;
 
   return (
-    <div className="meo-overlay" onClick={manejarCerrar}>
+    <ModalShell owner="documentos-ordenservicio-modales-modaleditarorden" className="meo-overlay" onClick={manejarCerrar}>
       <div
         className="meo-contenido modal-xl"
         onClick={(e) => e.stopPropagation()}
@@ -1136,13 +1139,13 @@ const ModalEditarOrden = ({
           </button>
         </div>
 
-        <form onSubmit={manejarEnvio} className="meo-form">
+        <Form onSubmit={manejarEnvio} className="meo-form">
           {seccionActiva === "orden" && renderSeccionOrden()}
           {seccionActiva === "conductor" && renderSeccionConductor()}
           {seccionActiva === "servicio" && renderSeccionServicio()}
           {seccionActiva === "vehiculo" && renderSeccionVehiculo()}
           {seccionActiva === "extras" && renderSeccionExtras()}
-        </form>
+        </Form>
 
         <div className="meo-footer">
           <div className="meo-botones-izquierda">
@@ -1168,7 +1171,7 @@ const ModalEditarOrden = ({
           </div>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 export default ModalEditarOrden;

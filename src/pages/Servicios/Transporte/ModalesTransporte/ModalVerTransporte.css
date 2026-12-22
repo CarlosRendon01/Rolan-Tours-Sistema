@@ -1,15 +1,4 @@
-.mvt-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(4px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-overlay {
   animation: mvtFadeIn 0.2s ease;
 }
 
@@ -23,7 +12,7 @@
   }
 }
 
-.mvt-contenido {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-contenido {
   background: white ;
   border-radius: 16px ;
   width: 90% ;
@@ -49,7 +38,7 @@
   }
 }
 
-.mvt-header {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-header {
   padding: 2rem;
   border-bottom: 1px solid #006eff;
   display: flex;
@@ -61,34 +50,34 @@
   border-top-right-radius: 12px;
 }
 
-.mvt-header-contenido {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-header-contenido {
   display: flex;
   align-items: center;
   gap: 1rem;
 }
 
-.mvt-icono-header {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-icono-header {
   color: #ffffff ;
   background: rgba(255, 255, 255, 0.2) ;
   padding: 12px;
   border-radius: 12px;
 }
 
-.mvt-header-contenido h2 {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-header-contenido h2 {
   margin: 0;
   font-size: 1.5rem;
   color: #ffffff ;
   font-weight: 700;
 }
 
-.mvt-subtitulo {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-subtitulo {
   color: #e2e8f0 ;
   font-size: 0.9rem;
   margin: 0.25rem 0 0 0;
   font-weight: 500;
 }
 
-.mvt-btn-cerrar {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-btn-cerrar {
   background: #f1f5f9;
   border: none;
   width: 40px;
@@ -102,48 +91,48 @@
   color: #64748b;
 }
 
-.mvt-btn-cerrar:hover {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-btn-cerrar:hover {
   background: #e2e8f0;
   color: #1e293b;
 }
 
-.mvt-body {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-body {
   padding: 2rem;
   overflow-y: auto;
   flex: 1;
 }
 
-.mvt-body::-webkit-scrollbar {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-body::-webkit-scrollbar {
   width: 8px;
 }
 
-.mvt-body::-webkit-scrollbar-track {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-body::-webkit-scrollbar-track {
   background: #f1f5f9;
 }
 
-.mvt-body::-webkit-scrollbar-thumb {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-body::-webkit-scrollbar-thumb {
   background: #cbd5e1;
   border-radius: 4px;
 }
 
-.mvt-body::-webkit-scrollbar-thumb:hover {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-body::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
 
-.mvt-contenido-principal {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-contenido-principal {
   display: grid;
   grid-template-columns: 1fr 380px;
   gap: 2rem;
   margin-bottom: 2rem;
 }
 
-.mvt-columna-izquierda {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-columna-izquierda {
   display: flex;
   flex-direction: column;
   gap: 2rem;
 }
 
-.mvt-transporte-hero {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-transporte-hero {
   background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
   border-radius: 16px;
   padding: 2rem;
@@ -157,7 +146,7 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
 }
 
-.mvt-transporte-hero::before {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-transporte-hero::before {
   content: '';
   position: absolute;
   top: -50%;
@@ -167,31 +156,31 @@
   border-radius: 50%;
 }
 
-.mvt-transporte-hero-content {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-transporte-hero-content {
   position: relative;
   z-index: 1;
 }
 
-.mvt-transporte-titulo {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-transporte-titulo {
   font-size: 1.75rem;
   font-weight: 700;
   margin: 0 0 0.5rem 0;
   color: #353232 ;
 }
 
-.mvt-transporte-subtitulo {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-transporte-subtitulo {
   color: #313233;
   font-size: 1rem;
   margin: 0 0 2rem 0;
 }
 
-.mvt-specs-grid {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-specs-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
 }
 
-.mvt-transporte-imagen-container {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-transporte-imagen-container {
   position: relative;
   z-index: 1;
   display: flex;
@@ -203,7 +192,7 @@
   border: 2px solid rgba(59, 57, 57, 0.1);
 }
 
-.mvt-transporte-foto {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-transporte-foto {
   width: 100%;
   height: auto;
   max-height: 250px;
@@ -212,7 +201,7 @@
   filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
 }
 
-.mvt-transporte-sin-foto {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-transporte-sin-foto {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -224,17 +213,17 @@
   padding: 2rem;
 }
 
-.mvt-transporte-sin-foto svg {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-transporte-sin-foto svg {
   opacity: 0.5;
 }
 
-.mvt-spec-item {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-spec-item {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
 }
 
-.mvt-spec-label {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-spec-label {
   color: #696a6d;
   font-size: 0.75rem;
   text-transform: uppercase;
@@ -242,17 +231,17 @@
   font-weight: 600;
 }
 
-.mvt-spec-valor {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-spec-valor {
   color: rgb(56, 52, 52);
   font-size: 1.25rem;
   font-weight: 700;
 }
 
-.mvt-seccion-detalles {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-seccion-detalles {
   margin-bottom: 2rem;
 }
 
-.mvt-titulo-seccion {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-titulo-seccion {
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -264,17 +253,17 @@
   border-bottom: 2px solid #e2e8f0;
 }
 
-.mvt-titulo-seccion svg {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-titulo-seccion svg {
   color: #3b82f6;
 }
 
-.mvt-detalles-grid {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-detalles-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
 }
 
-.mvt-detalle-item {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-detalle-item {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 12px;
@@ -282,20 +271,20 @@
   transition: all 0.2s;
 }
 
-.mvt-detalle-item:hover {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-detalle-item:hover {
   background: white;
   border-color: #cbd5e1;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
 }
 
-.mvt-detalle-header {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-detalle-header {
   display: flex;
   align-items: center;
   gap: 0.75rem;
   margin-bottom: 0.5rem;
 }
 
-.mvt-detalle-icono {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-detalle-icono {
   width: 36px;
   height: 36px;
   background: white;
@@ -307,7 +296,7 @@
   flex-shrink: 0;
 }
 
-.mvt-detalle-label {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-detalle-label {
   font-size: 0.8rem;
   color: #64748b;
   font-weight: 600;
@@ -315,7 +304,7 @@
   letter-spacing: 0.3px;
 }
 
-.mvt-detalle-valor {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-detalle-valor {
   font-size: 1.1rem;
   color: #1e293b;
   font-weight: 700;
@@ -323,11 +312,11 @@
   margin-top: 0.25rem;
 }
 
-.mvt-detalle-valor.destacado {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-detalle-valor.destacado {
   color: #3b82f6;
 }
 
-.mvt-descripcion-box {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-descripcion-box {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 12px;
@@ -337,19 +326,19 @@
   font-size: 0.95rem;
 }
 
-.mvt-descripcion-box.mvt-restricciones {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-descripcion-box.mvt-restricciones {
   background: #fef3c7;
   border-color: #fde047;
   color: #713f12;
 }
 
-.mvt-columna-derecha {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-columna-derecha {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
 }
 
-.mvt-card-estadistica {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-card-estadistica {
   background: white;
   border: 1px solid #e2e8f0;
   border-radius: 16px;
@@ -357,12 +346,12 @@
   box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
 }
 
-.mvt-card-estadistica.mvt-card-resumen {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-card-estadistica.mvt-card-resumen {
   background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
   border: 2px solid #e2e8f0;
 }
 
-.mvt-card-header {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-card-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -371,7 +360,7 @@
   border-bottom: 1px solid #f1f5f9;
 }
 
-.mvt-card-titulo {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-card-titulo {
   font-size: 0.85rem;
   font-weight: 700;
   color: #64748b;
@@ -380,17 +369,17 @@
   margin: 0;
 }
 
-.mvt-card-icono {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-card-icono {
   color: #94a3b8;
 }
 
-.mvt-estado-container {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-estado-container {
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
 
-.mvt-estado-item {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-estado-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -399,13 +388,13 @@
   border-radius: 10px;
 }
 
-.mvt-estado-label {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-estado-label {
   font-size: 0.9rem;
   color: #64748b;
   font-weight: 600;
 }
 
-.mvt-badge-estado {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-badge-estado {
   padding: 0.5rem 1rem;
   border-radius: 8px;
   font-size: 0.85rem;
@@ -414,38 +403,38 @@
   letter-spacing: 0.5px;
 }
 
-.mvt-badge-estado.activo {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-badge-estado.activo {
   background: #dcfce7;
   color: #166534;
 }
 
-.mvt-badge-estado.inactivo {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-badge-estado.inactivo {
   background: #fee2e2;
   color: #991b1b;
 }
 
-.mvt-badge-estado.mantenimiento {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-badge-estado.mantenimiento {
   background: #fef3c7;
   color: #92400e;
 }
 
-.mvt-badge-estado.disponible {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-badge-estado.disponible {
   background: #dcfce7;
   color: #166534;
 }
 
-.mvt-badge-estado.no-disponible {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-badge-estado.no-disponible {
   background: #fee2e2;
   color: #991b1b;
 }
 
-.mvt-resumen-lista {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-resumen-lista {
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
 
-.mvt-resumen-item {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-resumen-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -454,30 +443,30 @@
   border-radius: 10px;
 }
 
-.mvt-resumen-label {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-resumen-label {
   font-size: 0.9rem;
   color: #64748b;
   font-weight: 600;
 }
 
-.mvt-resumen-valor {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-resumen-valor {
   font-size: 1rem;
   color: #1e293b;
   font-weight: 700;
 }
 
-.mvt-resumen-valor.mvt-precio-destacado {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-resumen-valor.mvt-precio-destacado {
   color: #10b981;
   font-size: 1.1rem;
 }
 
-.mvt-proveedor-container {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-proveedor-container {
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
 
-.mvt-proveedor-info {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-proveedor-info {
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -486,12 +475,12 @@
   border-radius: 10px;
 }
 
-.mvt-proveedor-icono {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-proveedor-icono {
   color: #3b82f6;
   flex-shrink: 0;
 }
 
-.mvt-proveedor-nombre {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-proveedor-nombre {
   display: block;
   font-size: 1rem;
   color: #1e293b;
@@ -499,20 +488,20 @@
   margin-bottom: 0.25rem;
 }
 
-.mvt-proveedor-id {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-proveedor-id {
   display: block;
   font-size: 0.85rem;
   color: #64748b;
   font-weight: 600;
 }
 
-.mvt-documentos-grid {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-documentos-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
 }
 
-.mvt-documento-item {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-documento-item {
   background: #f8fafc;
   border: 2px dashed #cbd5e1;
   border-radius: 12px;
@@ -525,30 +514,30 @@
   transition: all 0.2s;
 }
 
-.mvt-documento-item:hover {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-documento-item:hover {
   background: white;
   border-color: #3b82f6;
   border-style: solid;
 }
 
-.mvt-documento-item svg {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-documento-item svg {
   color: #64748b;
 }
 
-.mvt-documento-item span {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-documento-item span {
   font-size: 0.9rem;
   color: #475569;
   font-weight: 600;
 }
 
-.mvt-botones-documento {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-botones-documento {
   display: flex;
   gap: 8px;
   width: 100%;
   margin-top: 8px;
 }
 
-.mvt-btn-descargar {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-btn-descargar {
   padding: 8px 14px;
   border: none;
   border-radius: 8px;
@@ -563,29 +552,29 @@
   flex: 1;
 }
 
-.mvt-btn-ver {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-btn-ver {
   background: #3b82f6;
   color: white;
 }
 
-.mvt-btn-ver:hover {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-btn-ver:hover {
   background: #2563eb;
   transform: translateY(-2px);
   box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
 }
 
-.mvt-btn-download {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-btn-download {
   background: #10b981;
   color: white;
 }
 
-.mvt-btn-download:hover {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-btn-download:hover {
   background: #059669;
   transform: translateY(-2px);
   box-shadow: 0 4px 8px rgba(16, 185, 129, 0.3);
 }
 
-.mvt-footer {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-footer {
   padding: 1.5rem 2rem;
   border-top: 1px solid #e2e8f0;
   display: flex;
@@ -593,7 +582,7 @@
   background: #f8fafc;
 }
 
-.mvt-btn-cerrar-footer {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-btn-cerrar-footer {
   padding: 0.75rem 2rem;
   background: white;
   color: #475569;
@@ -605,63 +594,63 @@
   transition: all 0.2s;
 }
 
-.mvt-btn-cerrar-footer:hover {
+:where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-btn-cerrar-footer:hover {
   background: #ec150d;
   border-color: #cbd5e1;
   color: #ffffff;
 }
 
 @media (max-width: 1024px) {
-  .mvt-contenido-principal {
+  :where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-contenido-principal {
     grid-template-columns: 1fr;
   }
 
-  .mvt-transporte-hero {
+  :where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-transporte-hero {
     grid-template-columns: 1fr 250px;
   }
 
-  .mvt-columna-derecha {
+  :where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-columna-derecha {
     grid-template-columns: repeat(2, 1fr);
     display: grid;
   }
 }
 
 @media (max-width: 768px) {
-  .mvt-contenido {
+  :where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-contenido {
     width: 100%;
     max-height: 100vh;
     border-radius: 0;
   }
 
-  .mvt-header {
+  :where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-header {
     padding: 1.5rem;
   }
 
-  .mvt-body {
+  :where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-body {
     padding: 1.5rem;
   }
 
-  .mvt-transporte-hero {
+  :where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-transporte-hero {
     grid-template-columns: 1fr;
   }
 
-  .mvt-transporte-imagen-container {
+  :where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-transporte-imagen-container {
     order: -1;
   }
 
-  .mvt-specs-grid {
+  :where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-specs-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .mvt-detalles-grid {
+  :where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-detalles-grid {
     grid-template-columns: 1fr;
   }
 
-  .mvt-columna-derecha {
+  :where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-columna-derecha {
     grid-template-columns: 1fr;
   }
 
-  .mvt-documentos-grid {
+  :where([data-ui-component="servicios-transporte-modalestransporte-modalvertransporte"]) .mvt-documentos-grid {
     grid-template-columns: 1fr;
   }
 }

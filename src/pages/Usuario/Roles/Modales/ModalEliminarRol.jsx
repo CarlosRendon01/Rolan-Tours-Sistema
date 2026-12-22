@@ -1,5 +1,6 @@
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
 import { mostrarAviso } from '../../../../utils/dialogos.js';
-import React, { useState } from "react";
+import { useState } from 'react';
 import { AlertTriangle, X, Trash2 } from "lucide-react";
 import "./ModalEliminarRol.css";
 
@@ -87,7 +88,7 @@ const ModalEliminarRol = ({ rol, alConfirmar }) => {
   if (!rol) return null;
 
   return (
-    <div className="modal-overlay-simple" onClick={manejarCancelar}>
+    <ModalShell owner="usuario-roles-modales-modaleliminarrol" className="modal-overlay-simple" onClick={manejarCancelar}>
       <div
         className="modal-container-simple"
         onClick={(e) => e.stopPropagation()}
@@ -141,7 +142,7 @@ const ModalEliminarRol = ({ rol, alConfirmar }) => {
           </button>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 

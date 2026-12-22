@@ -1,4 +1,7 @@
-import React, { useState, useEffect } from "react";
+import { useMemo } from 'react';
+import Select from "../../../components/ui/Select.jsx";
+import DataTable from "../../../components/ui/DataTable.jsx";
+import { useState } from 'react';
 import {
   Search,
   Edit,
@@ -26,37 +29,24 @@ const TablaUsuarios = ({
   const [paginaActual, setPaginaActual] = useState(1);
   const [registrosPorPagina, setRegistrosPorPagina] = useState(10);
   const [terminoBusqueda, setTerminoBusqueda] = useState("");
-  const [puntosCarga, setPuntosCarga] = useState('');
 
-  useEffect(() => {
-    if (cargando) {
-      const interval = setInterval(() => {
-        setPuntosCarga(prev => {
-          if (prev === '...') return '';
-          return prev + '.';
-        });
-      }, 500);
 
-      return () => clearInterval(interval);
-    } else {
-      setPuntosCarga('');
-    }
-  }, [cargando]);
 
-  const usuariosFiltrados = usuarios.filter((usuario) => {
+
+  const usuariosFiltrados = useMemo(() => usuarios.filter((usuario) => {
     const busqueda = terminoBusqueda.toLowerCase();
     return (
       usuario.nombre?.toLowerCase().includes(busqueda) ||
       usuario.correo?.toLowerCase().includes(busqueda) ||
       usuario.id?.toString().includes(busqueda)
     );
-  });
+  }), [usuarios, terminoBusqueda]);
 
   const totalRegistros = usuariosFiltrados.length;
   const totalPaginas = Math.ceil(totalRegistros / registrosPorPagina);
   const indiceInicio = (paginaActual - 1) * registrosPorPagina;
   const indiceFin = indiceInicio + registrosPorPagina;
-  const usuariosPaginados = usuariosFiltrados.slice(indiceInicio, indiceFin);
+  const usuariosPaginados = useMemo(() => usuariosFiltrados.slice(indiceInicio, indiceFin), [usuariosFiltrados, indiceInicio, indiceFin]);
 
   const totalUsuarios = usuarios.length;
   const usuariosActivos = usuarios.filter((u) => u.estado === "activo").length;
@@ -136,7 +126,7 @@ const TablaUsuarios = ({
         <div className="usuarios-controles-izquierda">
           <div className="usuarios-control-registros">
             <label htmlFor="usuarios-registros">Mostrar</label>
-            <select
+            <Select
               id="usuarios-registros"
               value={registrosPorPagina}
               onChange={(e) => {
@@ -149,7 +139,7 @@ const TablaUsuarios = ({
               <option value={10}>10</option>
               <option value={25}>25</option>
               <option value={50}>50</option>
-            </select>
+            </Select>
             <span>registros</span>
           </div>
         </div>
@@ -184,7 +174,7 @@ const TablaUsuarios = ({
 
       {cargando ? (
         <div className="usuarios-contenedor-tabla">
-          <table className="usuarios-tabla">
+          <DataTable className="usuarios-tabla">
             <thead>
               <tr className="usuarios-fila-encabezado">
                 <th>ID</th>
@@ -198,11 +188,11 @@ const TablaUsuarios = ({
             <tbody>
               <tr>
                 <td colSpan="6" className="usuarios-mensaje-cargando">
-                  Cargando la información de los usuarios{puntosCarga}
+                  Cargando la información de los usuarios{'…'}
                 </td>
               </tr>
             </tbody>
-          </table>
+          </DataTable>
         </div>
       ) : usuariosPaginados.length === 0 ? (
         <div className="usuarios-estado-vacio">
@@ -219,7 +209,7 @@ const TablaUsuarios = ({
       ) : (
         <>
           <div className="usuarios-contenedor-tabla">
-            <table className="usuarios-tabla">
+            <DataTable className="usuarios-tabla">
               <thead>
                 <tr className="usuarios-fila-encabezado">
                   <th>ID</th>
@@ -335,7 +325,7 @@ const TablaUsuarios = ({
                   );
                 })}
               </tbody>
-            </table>
+            </DataTable>
           </div>
 
           <div className="usuarios-pie-tabla">

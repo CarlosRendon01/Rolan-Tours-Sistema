@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Truck, Calendar, Gauge, AlertTriangle, CheckCircle, Clock } from 'lucide-react';
 import './CardVehiculo.css';
 

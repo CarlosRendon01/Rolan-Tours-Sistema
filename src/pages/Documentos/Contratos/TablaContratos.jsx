@@ -1,4 +1,8 @@
-import React, { useState, useEffect } from "react";
+import { useMemo } from 'react';
+import Select from "../../../components/ui/Select.jsx";
+import DataTable from "../../../components/ui/DataTable.jsx";
+import { lazyDialog } from "../../../components/ui/lazyDialog.jsx";
+import { useState, useEffect } from 'react';
 import axios from "axios";
 import {
   Search,
@@ -12,12 +16,12 @@ import {
   RotateCcw,
   FileText,
 } from "lucide-react";
-import ModalVerContrato from "./Modales/ModalVerContrato";
-import ModalEditarContrato from "./Modales/ModalEditarContrato";
-import ModalEliminarContrato from "./Modales/ModalEliminarContrato";
-import ModalRestaurarContrato from "./Modales/ModalRestaurarContrato";
-import ModalEliminarDefinitivo from "./Modales/ModalEliminarDefinitivo";
-import ModalDocumentoWord from "../../../components/ModalDocumentoWord";
+const ModalVerContrato = lazyDialog(() => import("./Modales/ModalVerContrato"));
+const ModalEditarContrato = lazyDialog(() => import("./Modales/ModalEditarContrato"));
+const ModalEliminarContrato = lazyDialog(() => import("./Modales/ModalEliminarContrato"));
+const ModalRestaurarContrato = lazyDialog(() => import("./Modales/ModalRestaurarContrato"));
+const ModalEliminarDefinitivo = lazyDialog(() => import("./Modales/ModalEliminarDefinitivo"));
+const ModalDocumentoWord = lazyDialog(() => import("../../../components/ModalDocumentoWord"));
 import "./TablaContratos.css";
 import { API_CONFIG } from "../../../config/api";
 
@@ -65,7 +69,7 @@ const TablaContratos = () => {
     }
   };
 
-  const contratosFiltrados = datosContratos.filter((contrato) => {
+  const contratosFiltrados = useMemo(() => datosContratos.filter((contrato) => {
     if (rolUsuario === "admin" && !contrato.activo) {
       return true;
     }
@@ -85,13 +89,13 @@ const TablaContratos = () => {
       (contrato.fecha_inicio_servicio &&
         contrato.fecha_inicio_servicio.includes(busqueda))
     );
-  });
+  }), [datosContratos, rolUsuario, terminoBusqueda]);
 
   const totalRegistros = contratosFiltrados.length;
   const totalPaginas = Math.ceil(totalRegistros / registrosPorPagina);
   const indiceInicio = (paginaActual - 1) * registrosPorPagina;
   const indiceFin = indiceInicio + registrosPorPagina;
-  const contratosPaginados = contratosFiltrados.slice(indiceInicio, indiceFin);
+  const contratosPaginados = useMemo(() => contratosFiltrados.slice(indiceInicio, indiceFin), [contratosFiltrados, indiceInicio, indiceFin]);
   const contratosActivos = datosContratos.filter((c) => c.activo).length;
   const contratosInactivos = datosContratos.filter((c) => !c.activo).length;
 
@@ -351,7 +355,7 @@ const TablaContratos = () => {
       <div className="Contratos-controles">
         <div className="Contratos-control-registros">
           <label htmlFor="registros">Mostrar</label>
-          <select
+          <Select
             id="registros"
             value={registrosPorPagina}
             onChange={manejarCambioRegistros}
@@ -361,7 +365,7 @@ const TablaContratos = () => {
             <option value={10}>10</option>
             <option value={25}>25</option>
             <option value={50}>50</option>
-          </select>
+          </Select>
           <span>registros</span>
         </div>
 
@@ -445,7 +449,7 @@ const TablaContratos = () => {
             </p>
           </div>
         ) : (
-          <table className="Contratos-tabla">
+          <DataTable className="Contratos-tabla">
             <thead>
               <tr className="Contratos-fila-encabezado">
                 <th>ID</th>
@@ -569,7 +573,7 @@ const TablaContratos = () => {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </DataTable>
         )}
       </div>
 

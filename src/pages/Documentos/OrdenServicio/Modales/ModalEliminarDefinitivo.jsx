@@ -1,4 +1,5 @@
-import React from "react";
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
+
 import { AlertTriangle, X, Trash2 } from "lucide-react";
 import "./ModalEliminarDefinitivo.css";
 
@@ -10,7 +11,7 @@ const ModalEliminarDefinitivo = ({ orden, alConfirmar, alCancelar }) => {
   };
 
   return (
-    <div className="modal-eliminar-overlay" onClick={alCancelar}>
+    <ModalShell owner="documentos-ordenservicio-modales-modaleliminardefinitivo" className="modal-eliminar-overlay" onClick={alCancelar}>
       <div className="modal-eliminar-contenedor" onClick={(e) => e.stopPropagation()}>
         <div className="modal-eliminar-header">
           <div className="modal-eliminar-icono-header">
@@ -86,7 +87,7 @@ const ModalEliminarDefinitivo = ({ orden, alConfirmar, alCancelar }) => {
           </button>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 export default ModalEliminarDefinitivo;

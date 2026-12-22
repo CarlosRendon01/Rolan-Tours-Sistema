@@ -1,4 +1,6 @@
-import React, { useState, useEffect } from "react";
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
+import { lazyDialog } from "../../../../components/ui/lazyDialog.jsx";
+import { useState, useEffect } from 'react';
 import {
   X,
   User,
@@ -22,8 +24,8 @@ import {
 import Swal from "sweetalert2";
 import "./ModalVerAbono.css";
 import { modalEliminarPago } from "../ModalesAbonos/ModalEliminarAbono";
-import ModalReactivarAbono from "../ModalesAbonos/ModalReactivarAbono";
-import ModalEliminarDefinitivoAbono from "../ModalesAbonos/ModalEliminarDefinitivoAbono";
+const ModalReactivarAbono = lazyDialog(() => import("../ModalesAbonos/ModalReactivarAbono"));
+const ModalEliminarDefinitivoAbono = lazyDialog(() => import("../ModalesAbonos/ModalEliminarDefinitivoAbono"));
 import { API_CONFIG } from "../../../../config/api";
 
 const ModalVerAbono = ({
@@ -182,7 +184,7 @@ const ModalVerAbono = ({
 
   return (
     <>
-      <div className="modal-ver-abono-overlay" onClick={onCerrar}>
+      <ModalShell owner="ventas-pagos-modalesabonos-modalverabono" className="modal-ver-abono-overlay" onClick={onCerrar}>
         <div
           className="modal-ver-abono-contenedor"
           onClick={(e) => e.stopPropagation()}
@@ -626,7 +628,7 @@ const ModalVerAbono = ({
             </button>
           </div>
         </div>
-      </div>
+      </ModalShell>
 
       <ModalReactivarAbono
         estaAbierto={modalReactivarAbierto}

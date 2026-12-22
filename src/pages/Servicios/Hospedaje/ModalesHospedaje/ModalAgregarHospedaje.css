@@ -1,15 +1,4 @@
-.modal-agregar-hosp-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 9999;
-  padding: 1rem;
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-overlay {
   animation: modal-agregar-hosp-fadeIn 0.2s ease-out;
 }
 
@@ -22,7 +11,7 @@
   }
 }
 
-.modal-agregar-hosp-contenido {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-contenido {
   background: white;
   border-radius: 16px;
   width: 90%;
@@ -36,7 +25,7 @@
   transform: scale(0.85)!important;
 }
 
-.modal-agregar-hosp-xl {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-xl {
   max-width: 1400px;
 }
 
@@ -51,7 +40,7 @@
   }
 }
 
-.modal-agregar-hosp-header {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-header {
   padding: 2rem 2.5rem;
   border-bottom: 1px solid #e5e7eb;
   display: flex;
@@ -66,14 +55,14 @@
   margin: 0;
 }
 
-.modal-agregar-hosp-header h2 {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-header h2 {
   margin: 0;
   font-size: 2rem;
   font-weight: 700;
   color: white;
 }
 
-.modal-agregar-hosp-btn-cerrar {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-btn-cerrar {
   background: rgba(255, 255, 255, 0.2);
   border: none;
   border-radius: 10px;
@@ -89,12 +78,12 @@
   padding: 0;
 }
 
-.modal-agregar-hosp-btn-cerrar:hover {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-btn-cerrar:hover {
   background: rgba(255, 255, 255, 0.3);
   transform: scale(1.05);
 }
 
-.modal-agregar-hosp-tabs {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-tabs {
   display: flex;
   background: linear-gradient(to bottom, #f8fafc 0%, #ffffff 100%);
   border-bottom: 1px solid #e5e7eb;
@@ -103,7 +92,7 @@
   z-index: 9;
 }
 
-.modal-agregar-hosp-tab-button {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-tab-button {
   flex: 1;
   display: flex;
   align-items: center;
@@ -120,17 +109,17 @@
   position: relative;
 }
 
-.modal-agregar-hosp-tab-button:hover:not(.active) {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-tab-button:hover:not(.active) {
   background: rgba(59, 130, 246, 0.05);
   color: #475569;
 }
 
-.modal-agregar-hosp-tab-button.active {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-tab-button.active {
   color: #2563eb;
   background: white;
 }
 
-.modal-agregar-hosp-tab-button.active::after {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-tab-button.active::after {
   content: '';
   position: absolute;
   bottom: -1px;
@@ -141,13 +130,13 @@
   border-radius: 3px 3px 0 0;
 }
 
-.modal-agregar-hosp-form {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-form {
   flex: 1;
   overflow-y: auto;
   padding: 2.5rem;
 }
 
-.modal-agregar-hosp-seccion-titulo {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-seccion-titulo {
   margin: 0 0 2rem 0;
   font-size: 1.5rem;
   font-weight: 700;
@@ -157,7 +146,7 @@
   position: relative;
 }
 
-.modal-agregar-hosp-seccion-titulo::after {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-seccion-titulo::after {
   content: "";
   position: absolute;
   bottom: -3px;
@@ -167,30 +156,30 @@
   background-color: #2563eb;
 }
 
-.modal-agregar-hosp-form-grid {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-form-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1.5rem;
   margin-bottom: 2rem;
 }
 
-.modal-agregar-hosp-form-grid-tres {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-form-grid-tres {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
   margin-bottom: 2rem;
 }
 
-.modal-agregar-hosp-form-group {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-form-group {
   display: flex;
   flex-direction: column;
 }
 
-.modal-agregar-hosp-form-group-full {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-form-group-full {
   grid-column: 1 / -1;
 }
 
-.modal-agregar-hosp-form-group label {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-form-group label {
   display: block;
   margin-bottom: 0.625rem;
   font-size: 1rem;
@@ -201,15 +190,15 @@
   gap: 0.25rem;
 }
 
-.modal-agregar-hosp-required {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-required {
   color: #ef4444;
   font-weight: 600;
   margin-left: 2px;
 }
 
-.modal-agregar-hosp-form-group input,
-.modal-agregar-hosp-form-group textarea,
-.modal-agregar-hosp-form-group select {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-form-group input,
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-form-group textarea,
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-form-group select {
   width: 80%;
   padding: 0.875rem 1rem;
   border: 2px solid #d1d5db;
@@ -222,7 +211,7 @@
   font-family: inherit;
 }
 
-.modal-agregar-hosp-form-group select {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-form-group select {
   cursor: pointer;
   appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
@@ -231,49 +220,49 @@
   padding-right: 2.5rem;
 }
 
-.modal-agregar-hosp-form-group textarea {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-form-group textarea {
   resize: vertical;
   min-height: 100px;
 }
 
-.modal-agregar-hosp-form-group input:hover,
-.modal-agregar-hosp-form-group textarea:hover,
-.modal-agregar-hosp-form-group select:hover {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-form-group input:hover,
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-form-group textarea:hover,
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-form-group select:hover {
   border-color: #9ca3af;
 }
 
-.modal-agregar-hosp-form-group input:focus,
-.modal-agregar-hosp-form-group textarea:focus,
-.modal-agregar-hosp-form-group select:focus {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-form-group input:focus,
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-form-group textarea:focus,
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-form-group select:focus {
   border-color: #2563eb;
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
 
-.modal-agregar-hosp-form-group input:read-only {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-form-group input:read-only {
   background-color: #f9fafb;
   color: #6b7280;
   cursor: not-allowed;
   border-color: #e5e7eb;
 }
 
-.modal-agregar-hosp-form-group input:not(.modal-agregar-hosp-input-error):valid:not(:placeholder-shown) {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-form-group input:not(.modal-agregar-hosp-input-error):valid:not(:placeholder-shown) {
   border-color: #10b981;
 }
 
-.modal-agregar-hosp-form-group input.modal-agregar-hosp-input-error,
-.modal-agregar-hosp-form-group select.modal-agregar-hosp-input-error,
-.modal-agregar-hosp-form-group textarea.modal-agregar-hosp-input-error {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-form-group input.modal-agregar-hosp-input-error,
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-form-group select.modal-agregar-hosp-input-error,
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-form-group textarea.modal-agregar-hosp-input-error {
   border-color: #ef4444;
 }
 
-.modal-agregar-hosp-form-group input.modal-agregar-hosp-input-error:focus,
-.modal-agregar-hosp-form-group select.modal-agregar-hosp-input-error:focus,
-.modal-agregar-hosp-form-group textarea.modal-agregar-hosp-input-error:focus {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-form-group input.modal-agregar-hosp-input-error:focus,
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-form-group select.modal-agregar-hosp-input-error:focus,
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-form-group textarea.modal-agregar-hosp-input-error:focus {
   border-color: #ef4444;
   box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
 }
 
-.modal-agregar-hosp-error-mensaje {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-error-mensaje {
   margin: 0.5rem 0 0 0;
   font-size: 0.875rem;
   color: #ef4444;
@@ -283,7 +272,7 @@
   font-weight: 500;
 }
 
-.modal-agregar-hosp-icono-error {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-icono-error {
   font-size: 0.75rem;
   color: white;
   font-weight: bold;
@@ -297,12 +286,12 @@
   flex-shrink: 0;
 }
 
-.modal-agregar-hosp-form-group-file {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-form-group-file {
   display: flex;
   flex-direction: column;
 }
 
-.modal-agregar-hosp-form-group-file label {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-form-group-file label {
   display: flex;
   align-items: center;
   gap: 0.625rem;
@@ -313,7 +302,7 @@
   margin-bottom: 0.625rem;
 }
 
-.modal-agregar-hosp-form-group-file input[type="file"] {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-form-group-file input[type="file"] {
   width: 100%;
   padding: 0.875rem 1rem;
   border: 2px dashed #d1d5db;
@@ -325,12 +314,12 @@
   color: #6b7280;
 }
 
-.modal-agregar-hosp-form-group-file input[type="file"]:hover {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-form-group-file input[type="file"]:hover {
   border-color: #2563eb;
   background: #f9fafb;
 }
 
-.modal-agregar-hosp-form-group-file input[type="file"]:focus {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-form-group-file input[type="file"]:focus {
   outline: none;
   border-color: #2563eb;
   border-style: solid;
@@ -338,7 +327,7 @@
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
 
-.modal-agregar-hosp-file-name {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-file-name {
   font-size: 0.875rem;
   color: #059669;
   font-weight: 600;
@@ -353,7 +342,7 @@
   margin-top: 0.625rem;
 }
 
-.modal-agregar-hosp-footer {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-footer {
   padding: 2rem 2.5rem;
   border-top: 1px solid #e5e7eb;
   display: flex;
@@ -369,17 +358,17 @@
   margin-top: auto;
 }
 
-.modal-agregar-hosp-botones-izquierda {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-botones-izquierda {
   display: flex;
   gap: 1rem;
 }
 
-.modal-agregar-hosp-botones-derecha {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-botones-derecha {
   display: flex;
   gap: 1rem;
 }
 
-.modal-agregar-hosp-btn-cancelar {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-btn-cancelar {
   padding: 0.875rem 2rem;
   border: 2px solid #ffffff;
   background: white;
@@ -391,13 +380,13 @@
   transition: all 0.2s;
 }
 
-.modal-agregar-hosp-btn-cancelar:hover {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-btn-cancelar:hover {
   background: #ef4444;
   border-color: #ef4444;
   color: white;
 }
 
-.modal-agregar-hosp-btn-guardar {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-btn-guardar {
   display: flex;
   align-items: center;
   gap: 0.625rem;
@@ -413,23 +402,23 @@
   box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
 }
 
-.modal-agregar-hosp-btn-guardar:hover {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-btn-guardar:hover {
   background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
   transform: translateY(-1px);
   box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
 }
 
-.modal-agregar-hosp-btn-guardar:active {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-btn-guardar:active {
   transform: translateY(0);
 }
 
-.modal-agregar-hosp-btn-guardar.loading {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-btn-guardar.loading {
   position: relative;
   color: transparent;
   pointer-events: none;
 }
 
-.modal-agregar-hosp-btn-guardar.loading::after {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-btn-guardar.loading::after {
   content: "";
   position: absolute;
   width: 16px;
@@ -450,102 +439,99 @@
   }
 }
 
-.modal-agregar-hosp-contenido::-webkit-scrollbar,
-.modal-agregar-hosp-form::-webkit-scrollbar {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-contenido::-webkit-scrollbar,
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-form::-webkit-scrollbar {
   width: 6px;
 }
 
-.modal-agregar-hosp-contenido::-webkit-scrollbar-track,
-.modal-agregar-hosp-form::-webkit-scrollbar-track {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-contenido::-webkit-scrollbar-track,
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-form::-webkit-scrollbar-track {
   background: #f1f5f9;
 }
 
-.modal-agregar-hosp-contenido::-webkit-scrollbar-thumb,
-.modal-agregar-hosp-form::-webkit-scrollbar-thumb {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-contenido::-webkit-scrollbar-thumb,
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-form::-webkit-scrollbar-thumb {
   background: #cbd5e1;
   border-radius: 3px;
 }
 
-.modal-agregar-hosp-contenido::-webkit-scrollbar-thumb:hover,
-.modal-agregar-hosp-form::-webkit-scrollbar-thumb:hover {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-contenido::-webkit-scrollbar-thumb:hover,
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-form::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
 
 @media (max-width: 768px) {
-  .modal-agregar-hosp-contenido {
+  :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-contenido {
     max-height: 95vh;
     margin: 0.5rem;
   }
 
-  .modal-agregar-hosp-header {
+  :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-header {
     padding: 1rem 1.5rem;
   }
 
-  .modal-agregar-hosp-header h2 {
+  :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-header h2 {
     font-size: 1.25rem;
   }
 
-  .modal-agregar-hosp-tabs {
+  :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-tabs {
     top: 61px;
   }
 
-  .modal-agregar-hosp-tab-button {
+  :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-tab-button {
     flex-direction: column;
     padding: 0.75rem 0.5rem;
     font-size: 0.75rem;
     gap: 0.25rem;
   }
 
-  .modal-agregar-hosp-tab-button svg {
+  :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-tab-button svg {
     width: 16px;
     height: 16px;
   }
 
-  .modal-agregar-hosp-form {
+  :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-form {
     padding: 1.5rem;
   }
 
-  .modal-agregar-hosp-form-grid,
-  .modal-agregar-hosp-form-grid-tres {
+  :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-form-grid,
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-form-grid-tres {
     grid-template-columns: 1fr;
     gap: 1rem;
   }
 
-  .modal-agregar-hosp-footer {
+  :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-footer {
     padding: 1rem 1.5rem;
     flex-direction: column-reverse;
   }
 
-  .modal-agregar-hosp-botones-izquierda,
-  .modal-agregar-hosp-botones-derecha {
+  :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-botones-izquierda,
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-botones-derecha {
     width: 100%;
     justify-content: space-between;
   }
 
-  .modal-agregar-hosp-btn-cancelar,
-  .modal-agregar-hosp-btn-guardar {
+  :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-btn-cancelar,
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-btn-guardar {
     flex: 1;
     justify-content: center;
   }
 }
 
 @media (max-width: 480px) {
-  .modal-agregar-hosp-overlay {
-    padding: 0;
-  }
 
-  .modal-agregar-hosp-contenido {
+  :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-contenido {
     max-height: 100vh;
     border-radius: 0;
     margin: 0;
   }
 
-  .modal-agregar-hosp-header {
+  :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-header {
     border-top-left-radius: 0;
     border-top-right-radius: 0;
   }
 
-  .modal-agregar-hosp-footer {
+  :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje"]) .modal-agregar-hosp-footer {
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
   }

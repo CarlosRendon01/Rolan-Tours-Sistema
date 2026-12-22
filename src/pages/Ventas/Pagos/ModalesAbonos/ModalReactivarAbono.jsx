@@ -1,5 +1,6 @@
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
 import { mostrarAviso } from '../../../../utils/dialogos.js';
-import React, { useState } from "react";
+import { useState } from 'react';
 import axios from "axios";
 import { RotateCcw, X, AlertCircle, CheckCircle } from "lucide-react";
 import "./ModalReactivarAbono.css";
@@ -55,7 +56,7 @@ const ModalReactivarAbono = ({ estaAbierto, alCerrar, abono, alReactivar }) => {
   };
 
   return (
-    <div className="modal-overlay" onClick={manejarCerrar}>
+    <ModalShell owner="ventas-pagos-modalesabonos-modalreactivarabono" className="modal-overlay" onClick={manejarCerrar}>
       <div
         className="modal-container modal-reactivar"
         onClick={(e) => e.stopPropagation()}
@@ -190,7 +191,7 @@ const ModalReactivarAbono = ({ estaAbierto, alCerrar, abono, alReactivar }) => {
           </button>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 

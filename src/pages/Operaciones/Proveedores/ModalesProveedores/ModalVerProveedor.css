@@ -1,15 +1,4 @@
-.mvp-overlay {
- position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(4px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-overlay {
   animation: mvoFadeIn 0.2s ease;
 }
 
@@ -23,7 +12,7 @@
   }
 }
 
-.mvp-contenido {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-contenido {
   background: white;
   border-radius: 16px;
   max-width: 1200px;
@@ -49,7 +38,7 @@
   }
 }
 
-.mvp-header {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-header {
   padding: 2rem;
   border-bottom: 1px solid #006eff;
   display: flex;
@@ -61,34 +50,34 @@
   border-top-right-radius: 12px;
 }
 
-.mvp-header-contenido {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-header-contenido {
   display: flex;
   align-items: center;
   gap: 1rem;
 }
 
-.mvp-icono-header {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-icono-header {
   color: #ffffff !important;
   background: rgba(255, 255, 255, 0.2) !important;
   padding: 12px;
   border-radius: 12px;
 }
 
-.mvp-header-contenido h2 {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-header-contenido h2 {
   margin: 0;
   font-size: 1.5rem;
   color: #ffffff !important;
   font-weight: 700;
 }
 
-.mvp-subtitulo {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-subtitulo {
   color: #e2e8f0 !important;
   font-size: 0.9rem;
   margin: 0.25rem 0 0 0;
   font-weight: 500;
 }
 
-.mvp-btn-cerrar {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-btn-cerrar {
   background: #f1f5f9;
   border: none;
   width: 40px;
@@ -102,48 +91,48 @@
   color: #64748b;
 }
 
-.mvp-btn-cerrar:hover {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-btn-cerrar:hover {
   background: #e2e8f0;
   color: #1e293b;
 }
 
-.mvp-body {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-body {
   padding: 2rem;
   overflow-y: auto;
   flex: 1;
 }
 
-.mvp-body::-webkit-scrollbar {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-body::-webkit-scrollbar {
   width: 8px;
 }
 
-.mvp-body::-webkit-scrollbar-track {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-body::-webkit-scrollbar-track {
   background: #f1f5f9;
 }
 
-.mvp-body::-webkit-scrollbar-thumb {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-body::-webkit-scrollbar-thumb {
   background: #cbd5e1;
   border-radius: 4px;
 }
 
-.mvp-body::-webkit-scrollbar-thumb:hover {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-body::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
 
-.mvp-contenido-principal {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-contenido-principal {
   display: grid;
   grid-template-columns: 1fr 380px;
   gap: 2rem;
   margin-bottom: 2rem;
 }
 
-.mvp-columna-izquierda {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-columna-izquierda {
   display: flex;
   flex-direction: column;
   gap: 2rem;
 }
 
-.mvp-proveedor-hero {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-proveedor-hero {
   background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
   border-radius: 16px;
   padding: 2rem;
@@ -157,7 +146,7 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
 }
 
-.mvp-proveedor-hero::before {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-proveedor-hero::before {
   content: '';
   position: absolute;
   top: -50%;
@@ -167,31 +156,31 @@
   border-radius: 50%;
 }
 
-.mvp-proveedor-hero-content {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-proveedor-hero-content {
   position: relative;
   z-index: 1;
 }
 
-.mvp-proveedor-titulo {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-proveedor-titulo {
   font-size: 1.75rem;
   font-weight: 700;
   margin: 0 0 0.5rem 0;
   color: #353232 !important;
 }
 
-.mvp-proveedor-subtitulo {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-proveedor-subtitulo {
   color: #313233;
   font-size: 1rem;
   margin: 0 0 2rem 0;
 }
 
-.mvp-specs-grid {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-specs-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
 }
 
-.mvp-proveedor-imagen-container {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-proveedor-imagen-container {
   position: relative;
   z-index: 1;
   display: flex;
@@ -203,7 +192,7 @@
   border: 2px solid rgba(59, 57, 57, 0.1);
 }
 
-.mvp-proveedor-foto {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-proveedor-foto {
   width: 100%;
   height: auto;
   max-height: 250px;
@@ -212,7 +201,7 @@
   filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
 }
 
-.mvp-proveedor-sin-foto {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-proveedor-sin-foto {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -224,17 +213,17 @@
   padding: 2rem;
 }
 
-.mvp-proveedor-sin-foto svg {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-proveedor-sin-foto svg {
   opacity: 0.5;
 }
 
-.mvp-spec-item {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-spec-item {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
 }
 
-.mvp-spec-label {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-spec-label {
   color: #696a6d;
   font-size: 0.75rem;
   text-transform: uppercase;
@@ -242,17 +231,17 @@
   font-weight: 600;
 }
 
-.mvp-spec-valor {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-spec-valor {
   color: rgb(56, 52, 52);
   font-size: 1.25rem;
   font-weight: 700;
 }
 
-.mvp-seccion-detalles {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-seccion-detalles {
   margin-bottom: 2rem;
 }
 
-.mvp-titulo-seccion {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-titulo-seccion {
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -264,17 +253,17 @@
   border-bottom: 2px solid #e2e8f0;
 }
 
-.mvp-titulo-seccion svg {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-titulo-seccion svg {
   color: #3b82f6;
 }
 
-.mvp-detalles-grid {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-detalles-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
 }
 
-.mvp-detalle-item {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-detalle-item {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 12px;
@@ -282,20 +271,20 @@
   transition: all 0.2s;
 }
 
-.mvp-detalle-item:hover {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-detalle-item:hover {
   background: white;
   border-color: #cbd5e1;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
 }
 
-.mvp-detalle-header {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-detalle-header {
   display: flex;
   align-items: center;
   gap: 0.75rem;
   margin-bottom: 0.5rem;
 }
 
-.mvp-detalle-icono {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-detalle-icono {
   width: 36px;
   height: 36px;
   background: white;
@@ -307,7 +296,7 @@
   flex-shrink: 0;
 }
 
-.mvp-detalle-label {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-detalle-label {
   font-size: 0.8rem;
   color: #64748b;
   font-weight: 600;
@@ -315,7 +304,7 @@
   letter-spacing: 0.3px;
 }
 
-.mvp-detalle-valor {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-detalle-valor {
   font-size: 1.1rem;
   color: #1e293b;
   font-weight: 700;
@@ -323,11 +312,11 @@
   margin-top: 0.25rem;
 }
 
-.mvp-detalle-valor.destacado {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-detalle-valor.destacado {
   color: #3b82f6;
 }
 
-.mvp-badge-tipo {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-badge-tipo {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -339,33 +328,33 @@
   letter-spacing: 0.5px;
 }
 
-.mvp-badge-tipo.transporte {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-badge-tipo.transporte {
   background: #dbeafe;
   color: #1e40af;
 }
 
-.mvp-badge-tipo.hospedaje {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-badge-tipo.hospedaje {
   background: #fce7f3;
   color: #9f1239;
 }
 
-.mvp-badge-tipo.restaurante {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-badge-tipo.restaurante {
   background: #fef3c7;
   color: #92400e;
 }
 
-.mvp-badge-tipo.otro {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-badge-tipo.otro {
   background: #f3e8ff;
   color: #6b21a8;
 }
 
-.mvp-columna-derecha {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-columna-derecha {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
 }
 
-.mvp-card-estadistica {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-card-estadistica {
   background: white;
   border: 1px solid #e2e8f0;
   border-radius: 16px;
@@ -373,7 +362,7 @@
   box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
 }
 
-.mvp-card-header {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-card-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -382,7 +371,7 @@
   border-bottom: 1px solid #f1f5f9;
 }
 
-.mvp-card-titulo {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-card-titulo {
   font-size: 0.85rem;
   font-weight: 700;
   color: #64748b;
@@ -391,17 +380,17 @@
   margin: 0;
 }
 
-.mvp-card-icono {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-card-icono {
   color: #94a3b8;
 }
 
-.mvp-contacto-lista {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-contacto-lista {
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
 
-.mvp-contacto-item {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-contacto-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -410,13 +399,13 @@
   border-radius: 10px;
 }
 
-.mvp-contacto-label {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-contacto-label {
   font-size: 0.9rem;
   color: #64748b;
   font-weight: 600;
 }
 
-.mvp-contacto-valor {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-contacto-valor {
   font-size: 1rem;
   color: #1e293b;
   font-weight: 700;
@@ -428,19 +417,19 @@
   max-width: 100%;
 }
 
-.mvp-direccion-container {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-direccion-container {
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
 
-.mvp-direccion-item {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-direccion-item {
   padding: 1rem;
   background: #f8fafc;
   border-radius: 10px;
 }
 
-.mvp-direccion-label {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-direccion-label {
   font-size: 0.8rem;
   color: #64748b;
   font-weight: 600;
@@ -450,20 +439,20 @@
   display: block;
 }
 
-.mvp-direccion-valor {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-direccion-valor {
   font-size: 0.95rem;
   color: #1e293b;
   font-weight: 600;
   line-height: 1.5;
 }
 
-.mvp-documentos-grid {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-documentos-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
 }
 
-.mvp-documento-item {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-documento-item {
   background: #f8fafc;
   border: 2px dashed #cbd5e1;
   border-radius: 12px;
@@ -476,30 +465,30 @@
   transition: all 0.2s;
 }
 
-.mvp-documento-item:hover {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-documento-item:hover {
   background: white;
   border-color: #10b981;
   border-style: solid;
 }
 
-.mvp-documento-item svg {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-documento-item svg {
   color: #ffffff;
 }
 
-.mvp-documento-item span {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-documento-item span {
   font-size: 0.9rem;
   color: #475569;
   font-weight: 600;
 }
 
-.mvp-botones-documento {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-botones-documento {
   display: flex;
   gap: 8px;
   width: 100%;
   margin-top: 8px;
 }
 
-.mvp-btn-descargar {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-btn-descargar {
   padding: 8px 14px;
   border: none;
   border-radius: 8px;
@@ -514,29 +503,29 @@
   flex: 1;
 }
 
-.mvp-btn-ver {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-btn-ver {
   background: #10b981;
   color: white;
 }
 
-.mvp-btn-ver:hover {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-btn-ver:hover {
   background: #059669;
   transform: translateY(-2px);
   box-shadow: 0 4px 8px rgba(16, 185, 129, 0.3);
 }
 
-.mvp-btn-download {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-btn-download {
   background: #3b82f6;
   color: white;
 }
 
-.mvp-btn-download:hover {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-btn-download:hover {
   background: #2563eb;
   transform: translateY(-2px);
   box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
 }
 
-.mvp-sin-documentos {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-sin-documentos {
   grid-column: 1 / -1;
   text-align: center;
   color: #94a3b8;
@@ -544,7 +533,7 @@
   padding: 2rem;
 }
 
-.mvp-descripcion-box {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-descripcion-box {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 12px;
@@ -554,7 +543,7 @@
   font-size: 0.95rem;
 }
 
-.mvp-footer {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-footer {
   padding: 1.5rem 2rem;
   border-top: 1px solid #e2e8f0;
   display: flex;
@@ -562,7 +551,7 @@
   background: #f8fafc;
 }
 
-.mvp-btn-cerrar-footer {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-btn-cerrar-footer {
   padding: 0.75rem 2rem;
   background: white;
   color: #475569;
@@ -574,63 +563,63 @@
   transition: all 0.2s;
 }
 
-.mvp-btn-cerrar-footer:hover {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-btn-cerrar-footer:hover {
   background: #ec150d;
   border-color: #cbd5e1;
   color: #ffffff;
 }
 
 @media (max-width: 1024px) {
-  .mvp-contenido-principal {
+  :where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-contenido-principal {
     grid-template-columns: 1fr;
   }
 
-  .mvp-proveedor-hero {
+  :where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-proveedor-hero {
     grid-template-columns: 1fr 250px;
   }
 
-  .mvp-columna-derecha {
+  :where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-columna-derecha {
     grid-template-columns: repeat(2, 1fr);
     display: grid;
   }
 }
 
 @media (max-width: 768px) {
-  .mvp-contenido {
+  :where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-contenido {
     width: 100%;
     max-height: 100vh;
     border-radius: 0;
   }
 
-  .mvp-header {
+  :where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-header {
     padding: 1.5rem;
   }
 
-  .mvp-body {
+  :where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-body {
     padding: 1.5rem;
   }
 
-  .mvp-proveedor-hero {
+  :where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-proveedor-hero {
     grid-template-columns: 1fr;
   }
 
-  .mvp-proveedor-imagen-container {
+  :where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-proveedor-imagen-container {
     order: -1;
   }
 
-  .mvp-specs-grid {
+  :where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-specs-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .mvp-detalles-grid {
+  :where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-detalles-grid {
     grid-template-columns: 1fr;
   }
 
-  .mvp-columna-derecha {
+  :where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-columna-derecha {
     grid-template-columns: 1fr;
   }
 
-  .mvp-documentos-grid {
+  :where([data-ui-component="operaciones-proveedores-modalesproveedores-modalverproveedor"]) .mvp-documentos-grid {
     grid-template-columns: 1fr;
   }
 }

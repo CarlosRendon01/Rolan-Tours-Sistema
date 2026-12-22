@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import ModalShell from "../../components/ui/ModalShell.jsx";
+import { useState } from 'react';
 import { createPortal } from "react-dom";
 import {
   X,
@@ -96,7 +97,7 @@ const ModalResultadosFechas = ({
   ];
 
   const modalContent = (
-    <div
+    <ModalShell owner="dashboard-modalresultadosfechas"
       className="modal-overlay-resultados"
       onClick={onClose}
     >
@@ -241,7 +242,7 @@ const ModalResultadosFechas = ({
         </div>
 
       </div>
-    </div>
+    </ModalShell>
   );
 
   return createPortal(modalContent, document.body);

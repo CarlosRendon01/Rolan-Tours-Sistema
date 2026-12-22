@@ -1,19 +1,8 @@
-.modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.6);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
+:where([data-ui-component="ventas-pagos-modalesabonos-modalreactivarabono"]) .modal-overlay {
   animation: modalRegenerarFadeIn 0.2s ease-out;
-  backdrop-filter: blur(4px);
 }
 
-.modal-container {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalreactivarabono"]) .modal-container {
   background: white;
   border-radius: 16px;
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
@@ -27,7 +16,7 @@
   animation: modalRegenerarSlideUp 0.3s ease-out;
 }
 
-.modal-reactivar .modal-header {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalreactivarabono"]) .modal-reactivar .modal-header {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -36,13 +25,13 @@
   background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%) !important;
 }
 
-.header-content {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalreactivarabono"]) .header-content {
   display: flex;
   align-items: center;
   gap: 0.75rem;
 }
 
-.header-icon {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalreactivarabono"]) .header-icon {
   width: 48px;
   height: 48px;
   border-radius: 12px;
@@ -54,7 +43,7 @@
   flex-shrink: 0;
 }
 
-.header-title {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalreactivarabono"]) .header-title {
   font-size: 20px;
   font-weight: 700;
   color: #1e293b;
@@ -62,13 +51,13 @@
   line-height: 1.3;
 }
 
-.header-subtitle {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalreactivarabono"]) .header-subtitle {
   font-size: 13px;
   color: #64748b;
   margin: 4px 0 0 0;
 }
 
-.close-button {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalreactivarabono"]) .close-button {
   width: 36px;
   height: 36px;
   border-radius: 8px;
@@ -83,21 +72,21 @@
   flex-shrink: 0;
 }
 
-.close-button:hover:not(.disabled) {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalreactivarabono"]) .close-button:hover:not(.disabled) {
   background: #f1f5f9;
   color: #1e293b;
 }
 
-.close-button.disabled {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalreactivarabono"]) .close-button.disabled {
   cursor: not-allowed;
   opacity: 0.5;
 }
 
-.modal-content {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalreactivarabono"]) .modal-content {
   padding: 1.5rem;
 }
 
-.alert-info {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalreactivarabono"]) .alert-info {
   padding: 1rem;
   border-radius: 12px;
   background: #d1fae5;
@@ -107,7 +96,7 @@
   margin-bottom: 1.5rem;
 }
 
-.alert-warning {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalreactivarabono"]) .alert-warning {
   padding: 1rem;
   border-radius: 12px;
   background: #fef3c7;
@@ -117,40 +106,40 @@
   margin-bottom: 1.5rem;
 }
 
-.alert-icon {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalreactivarabono"]) .alert-icon {
   flex-shrink: 0;
   margin-top: 2px;
 }
 
-.alert-info .alert-title {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalreactivarabono"]) .alert-info .alert-title {
   margin: 0;
   font-size: 0.875rem;
   color: #065f46;
   font-weight: 600;
 }
 
-.alert-info .alert-text {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalreactivarabono"]) .alert-info .alert-text {
   margin: 0.25rem 0 0 0;
   font-size: 0.8125rem;
   color: #047857;
   line-height: 1.4;
 }
 
-.alert-warning .alert-title {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalreactivarabono"]) .alert-warning .alert-title {
   margin: 0;
   font-size: 0.875rem;
   color: #92400e;
   font-weight: 600;
 }
 
-.alert-warning .alert-text {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalreactivarabono"]) .alert-warning .alert-text {
   margin: 0.25rem 0 0 0;
   font-size: 0.8125rem;
   color: #b45309;
   line-height: 1.4;
 }
 
-.abono-info {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalreactivarabono"]) .abono-info {
   background: #f9fafb;
   border-radius: 12px;
   padding: 1rem;
@@ -158,7 +147,7 @@
   border: 1px solid #e5e7eb;
 }
 
-.info-title {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalreactivarabono"]) .info-title {
   margin: 0 0 1rem 0;
   font-size: 0.875rem;
   font-weight: 600;
@@ -167,38 +156,38 @@
   letter-spacing: 0.5px;
 }
 
-.info-details {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalreactivarabono"]) .info-details {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
 }
 
-.detail-row {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalreactivarabono"]) .detail-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.detail-label {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalreactivarabono"]) .detail-label {
   font-size: 0.875rem;
   color: #6b7280;
 }
 
-.detail-value {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalreactivarabono"]) .detail-value {
   font-size: 0.875rem;
   font-weight: 600;
   color: #111827;
 }
 
-.detail-value.amount {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalreactivarabono"]) .detail-value.amount {
   color: #059669;
 }
 
-.motivo-container {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalreactivarabono"]) .motivo-container {
   margin-bottom: 1.5rem;
 }
 
-.motivo-label {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalreactivarabono"]) .motivo-label {
   display: block;
   font-size: 0.875rem;
   font-weight: 600;
@@ -206,11 +195,11 @@
   margin-bottom: 0.5rem;
 }
 
-.required {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalreactivarabono"]) .required {
   color: #ef4444;
 }
 
-.motivo-textarea {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalreactivarabono"]) .motivo-textarea {
   width: 100%;
   padding: 0.75rem;
   border: 2px solid #e5e7eb;
@@ -222,11 +211,11 @@
   outline: none;
 }
 
-.motivo-textarea:focus {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalreactivarabono"]) .motivo-textarea:focus {
   border-color: #10b981;
 }
 
-.motivo-footer {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalreactivarabono"]) .motivo-footer {
   display: flex;
   justify-content: space-between;
   margin-top: 0.5rem;
@@ -234,7 +223,7 @@
   color: #9ca3af;
 }
 
-.modal-footer {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalreactivarabono"]) .modal-footer {
   padding: 1.5rem;
   border-top: 1px solid #e5e7eb;
   display: flex;
@@ -243,7 +232,7 @@
   background: #f9fafb;
 }
 
-.button {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalreactivarabono"]) .button {
   padding: 0.625rem 1.25rem;
   border-radius: 8px;
   font-size: 0.875rem;
@@ -255,38 +244,38 @@
   gap: 0.5rem;
 }
 
-.button-cancel {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalreactivarabono"]) .button-cancel {
   border: 1px solid #d1d5db;
   background: white;
   color: #374151;
 }
 
-.button-cancel:hover:not(.disabled) {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalreactivarabono"]) .button-cancel:hover:not(.disabled) {
   background: #f9fafb;
 }
 
-.button-cancel.disabled {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalreactivarabono"]) .button-cancel.disabled {
   cursor: not-allowed;
   opacity: 0.5;
 }
 
-.button-reactivar {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalreactivarabono"]) .button-reactivar {
   border: none;
   background: #10b981;
   color: white;
 }
 
-.button-reactivar:hover:not(.disabled) {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalreactivarabono"]) .button-reactivar:hover:not(.disabled) {
   background: #059669;
 }
 
-.button-reactivar.disabled {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalreactivarabono"]) .button-reactivar.disabled {
   background: #d1d5db;
   cursor: not-allowed;
   opacity: 0.7;
 }
 
-.spinner {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalreactivarabono"]) .spinner {
   width: 14px;
   height: 14px;
   border: 2px solid rgba(255, 255, 255, 0.3);

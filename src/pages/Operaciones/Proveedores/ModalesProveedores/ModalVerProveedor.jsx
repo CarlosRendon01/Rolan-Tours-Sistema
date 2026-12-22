@@ -1,3 +1,4 @@
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
 import { mostrarAviso } from '../../../../utils/dialogos.js';
 import {
   X, Building2, Phone, Mail, MapPin, CreditCard,
@@ -129,7 +130,7 @@ const ModalVerProveedor = ({ proveedor, onCerrar }) => {
   const tieneDocumentos = fotoUrl || rfcUrl || identificacionUrl;
 
   return (
-    <div className="mvp-overlay" onClick={onCerrar}>
+    <ModalShell owner="operaciones-proveedores-modalesproveedores-modalverproveedor" className="mvp-overlay" onClick={onCerrar}>
       <div className="mvp-contenido" onClick={(e) => e.stopPropagation()}>
         <div className="mvp-header">
           <div className="mvp-header-contenido">
@@ -479,7 +480,7 @@ const ModalVerProveedor = ({ proveedor, onCerrar }) => {
           </button>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 export default ModalVerProveedor;

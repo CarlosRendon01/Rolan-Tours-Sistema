@@ -1,10 +1,11 @@
-import React, { useState, useEffect } from "react";
+import { lazyDialog } from "../../../components/ui/lazyDialog.jsx";
+import { useState, useEffect } from 'react';
 import axios from 'axios';
-import PrincipalComponente from "../../Generales/Componentes/PrincipalComponente";
+
 import TablaTransporte from "./Componentes/TablaTransporte";
-import ModalAgregarTransporte from "./ModalesTransporte/ModalAgregarTransporte";
-import ModalEditarTransporte from "./ModalesTransporte/ModalEditarTransporte";
-import ModalVerTransporte from "./ModalesTransporte/ModalVerTransporte";
+const ModalAgregarTransporte = lazyDialog(() => import("./ModalesTransporte/ModalAgregarTransporte"));
+const ModalEditarTransporte = lazyDialog(() => import("./ModalesTransporte/ModalEditarTransporte"));
+const ModalVerTransporte = lazyDialog(() => import("./ModalesTransporte/ModalVerTransporte"));
 import { modalEliminarTransporte } from "./ModalesTransporte/ModalEliminarTransporte";
 import "./TransportePrincipal.css";
 import { API_CONFIG } from "../../../config/api";
@@ -201,7 +202,7 @@ const TransportePrincipal = () => {
 
   if (error) {
     return (
-      <PrincipalComponente>
+      <>
         <div className="transporte-error-container">
           <div className="transporte-error-box">
             <h2 className="transporte-error-title">
@@ -218,12 +219,12 @@ const TransportePrincipal = () => {
             </button>
           </div>
         </div>
-      </PrincipalComponente>
+      </>
     );
   }
 
   return (
-    <PrincipalComponente>
+    <>
       <div className="transporte-principal">
         <TablaTransporte
           transportes={transportes}
@@ -259,7 +260,7 @@ const TransportePrincipal = () => {
           />
         )}
       </div>
-    </PrincipalComponente>
+    </>
   );
 };
 export default TransportePrincipal;

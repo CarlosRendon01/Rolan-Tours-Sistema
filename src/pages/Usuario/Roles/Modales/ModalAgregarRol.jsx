@@ -1,3 +1,4 @@
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
 import { mostrarAviso } from '../../../../utils/dialogos.js';
 import { useState, useCallback } from "react";
 import {
@@ -639,7 +640,7 @@ const ModalAgregarRol = ({ onGuardar, onCerrar }) => {
   );
 
   return (
-    <div className="mar-overlay" onClick={onCerrar}>
+    <ModalShell owner="usuario-roles-modales-modalagregarrol" className="mar-overlay" onClick={onCerrar}>
       <div className="mar-contenido" onClick={(e) => e.stopPropagation()}>
         <div className="mar-header">
           <h2>Agregar Nuevo Rol</h2>
@@ -686,7 +687,7 @@ const ModalAgregarRol = ({ onGuardar, onCerrar }) => {
           </button>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 export default ModalAgregarRol;

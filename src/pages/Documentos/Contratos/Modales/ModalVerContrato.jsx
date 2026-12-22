@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from "react";
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
+import { useState, useEffect } from 'react';
 import {
   X,
   User,
@@ -34,7 +35,7 @@ const ModalVerContrato = ({ estaAbierto, contrato, alCerrar }) => {
 
   useEffect(() => {
     const restaurarScroll = () => {
-      document.body.style.overflow = "";
+
       document.body.style.overflowY = "";
       document.documentElement.style.overflow = "";
     };
@@ -47,7 +48,7 @@ const ModalVerContrato = ({ estaAbierto, contrato, alCerrar }) => {
 
     if (estaAbierto) {
       document.addEventListener("keydown", manejarTeclaEscape);
-      document.body.style.overflow = "hidden";
+
     }
 
     return () => {
@@ -297,7 +298,7 @@ const ModalVerContrato = ({ estaAbierto, contrato, alCerrar }) => {
   if (!estaAbierto || !contrato) return null;
 
   return (
-    <div className="meo-overlay" onClick={alCerrar}>
+    <ModalShell owner="documentos-contratos-modales-modalvercontrato" className="meo-overlay" onClick={alCerrar}>
       <div
         className="meo-contenido modal-xl"
         onClick={(e) => e.stopPropagation()}
@@ -368,7 +369,7 @@ const ModalVerContrato = ({ estaAbierto, contrato, alCerrar }) => {
           </div>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 export default ModalVerContrato;

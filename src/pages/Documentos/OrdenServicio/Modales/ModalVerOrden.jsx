@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from "react";
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
+import { useState, useEffect } from 'react';
 import {
   X,
   User,
@@ -20,7 +21,7 @@ const ModalVerOrden = ({ estaAbierto, orden, alCerrar }) => {
 
   useEffect(() => {
     const restaurarScroll = () => {
-      document.body.style.overflow = "";
+
       document.body.style.overflowY = "";
       document.documentElement.style.overflow = "";
     };
@@ -33,7 +34,7 @@ const ModalVerOrden = ({ estaAbierto, orden, alCerrar }) => {
 
     if (estaAbierto) {
       document.addEventListener("keydown", manejarTeclaEscape);
-      document.body.style.overflow = "hidden";
+
     }
 
     return () => {
@@ -340,7 +341,7 @@ const ModalVerOrden = ({ estaAbierto, orden, alCerrar }) => {
   if (!estaAbierto || !orden) return null;
 
   return (
-    <div className="meo-overlay" onClick={alCerrar}>
+    <ModalShell owner="documentos-ordenservicio-modales-modalverorden" className="meo-overlay" onClick={alCerrar}>
       <div
         className="meo-contenido modal-xl"
         onClick={(e) => e.stopPropagation()}
@@ -416,7 +417,7 @@ const ModalVerOrden = ({ estaAbierto, orden, alCerrar }) => {
           </div>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 export default ModalVerOrden;

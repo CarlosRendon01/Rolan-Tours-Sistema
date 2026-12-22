@@ -1,4 +1,7 @@
-import React, { useState, useMemo, useReducer, useEffect } from "react";
+import Select from "../../../../components/ui/Select.jsx";
+import DataTable from "../../../../components/ui/DataTable.jsx";
+import { lazyDialog } from "../../../../components/ui/lazyDialog.jsx";
+import { useState, useMemo, useReducer, useEffect } from 'react';
 import axios from "axios";
 import {
   Search,
@@ -16,12 +19,12 @@ import {
   Filter,
 } from "lucide-react";
 import "./TablaAbonos.css";
-import ModalNuevoPago from "../ModalesAbonos/ModalNuevoPago";
-import ModalAgregarAbono from "../ModalesAbonos/ModalAgregarAbono";
-import ModalVerAbono from "../ModalesAbonos/ModalVerAbono";
-import ModalEditarAbono from "../ModalesAbonos/ModalEditarAbono";
-import ModalReciboAbono from "../ModalesAbonos/ModalReciboAbono";
-import ModalFacturaAbono from "../ModalesAbonos/ModalFacturaAbono";
+const ModalNuevoPago = lazyDialog(() => import("../ModalesAbonos/ModalNuevoPago"));
+const ModalAgregarAbono = lazyDialog(() => import("../ModalesAbonos/ModalAgregarAbono"));
+const ModalVerAbono = lazyDialog(() => import("../ModalesAbonos/ModalVerAbono"));
+const ModalEditarAbono = lazyDialog(() => import("../ModalesAbonos/ModalEditarAbono"));
+const ModalReciboAbono = lazyDialog(() => import("../ModalesAbonos/ModalReciboAbono"));
+const ModalFacturaAbono = lazyDialog(() => import("../ModalesAbonos/ModalFacturaAbono"));
 import { API_CONFIG } from "../../../../config/api";
 
 const estadoInicial = {
@@ -171,7 +174,7 @@ const TablaAbonos = ({ vistaActual, onCambiarVista }) => {
   const totalPaginas = Math.ceil(totalRegistros / registrosPorPagina);
   const indiceInicio = (paginaActual - 1) * registrosPorPagina;
   const indiceFinal = indiceInicio + registrosPorPagina;
-  const datosPaginados = datosFiltrados.slice(indiceInicio, indiceFinal);
+  const datosPaginados = useMemo(() => datosFiltrados.slice(indiceInicio, indiceFinal), [datosFiltrados, indiceInicio, indiceFinal]);
 
   const cambiarPagina = (nuevaPagina) => {
     if (nuevaPagina >= 1 && nuevaPagina <= totalPaginas) {
@@ -333,7 +336,7 @@ const TablaAbonos = ({ vistaActual, onCambiarVista }) => {
           <div className="abonos-seccion-izquierda">
             <div className="abonos-control-registros">
               <label htmlFor="registros">Mostrar</label>
-              <select
+              <Select
                 id="registros"
                 value={registrosPorPagina}
                 onChange={manejarCambioRegistros}
@@ -344,14 +347,14 @@ const TablaAbonos = ({ vistaActual, onCambiarVista }) => {
                 <option value={25}>25</option>
                 <option value={50}>50</option>
                 <option value={100}>100</option>
-              </select>
+              </Select>
               <span>registros</span>
             </div>
 
             <div className="abonos-filtro-estado">
               <Filter size={16} />
               <label htmlFor="filtro-vista">Vista:</label>
-              <select
+              <Select
                 id="filtro-vista"
                 value={vistaActual}
                 onChange={onCambiarVista}
@@ -361,14 +364,14 @@ const TablaAbonos = ({ vistaActual, onCambiarVista }) => {
                 <option value="abonos">Pagos por Abonos</option>
                 <option value="recibos">Gestión de Recibos</option>
                 <option value="facturas">Gestión de Facturas</option>
-              </select>
+              </Select>
             </div>
 
             {rolUsuario === "admin" && (
               <div className="abonos-filtro-estado">
                 <Eye size={16} />
                 <label htmlFor="filtro-visibilidad">Estado:</label>
-                <select
+                <Select
                   id="filtro-visibilidad"
                   value={filtroVisibilidad}
                   onChange={manejarFiltroVisibilidad}
@@ -377,7 +380,7 @@ const TablaAbonos = ({ vistaActual, onCambiarVista }) => {
                   <option value="activos">Activos</option>
                   <option value="eliminados">Eliminados</option>
                   <option value="todos">Todos</option>
-                </select>
+                </Select>
               </div>
             )}
           </div>
@@ -468,7 +471,7 @@ const TablaAbonos = ({ vistaActual, onCambiarVista }) => {
               </p>
             </div>
           ) : (
-            <table className="abonos-tabla">
+            <DataTable className="abonos-tabla">
               <thead>
                 <tr className="abonos-fila-encabezado">
                   <th>ID</th>
@@ -664,7 +667,7 @@ const TablaAbonos = ({ vistaActual, onCambiarVista }) => {
                   );
                 })}
               </tbody>
-            </table>
+            </DataTable>
           )}
         </div>
 

@@ -1,3 +1,4 @@
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
 import { mostrarAviso } from '../../../../utils/dialogos.js';
 import {
   X, UtensilsCrossed, MapPin, DollarSign, Package,
@@ -98,7 +99,7 @@ const ModalVerRestaurante = ({ restaurante, onCerrar }) => {
   const IconoEstado = estadoInfo.icono;
 
   return (
-    <div className="mvr-overlay" onClick={onCerrar}>
+    <ModalShell owner="servicios-restaurante-modalesrestaurante-modalverrestaurante" className="mvr-overlay" onClick={onCerrar}>
       <div className="mvr-contenido" onClick={(e) => e.stopPropagation()}>
         <div className="mvr-header">
           <div className="mvr-header-contenido">
@@ -448,7 +449,7 @@ const ModalVerRestaurante = ({ restaurante, onCerrar }) => {
           </button>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 export default ModalVerRestaurante;

@@ -1,20 +1,10 @@
 
 
-.modal-overlay-simple {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
+:where([data-ui-component="usuario-usuarios-modales-modaleliminarusuario"]) .modal-overlay-simple {
   animation: fadeIn 0.2s ease-out;
 }
 
-.modal-container-simple {
+:where([data-ui-component="usuario-usuarios-modales-modaleliminarusuario"]) .modal-container-simple {
   background: white;
   border-radius: 12px;
   padding: 2rem;
@@ -25,7 +15,7 @@
   animation: slideUp 0.3s ease-out;
 }
 
-.modal-close-btn {
+:where([data-ui-component="usuario-usuarios-modales-modaleliminarusuario"]) .modal-close-btn {
   position: absolute;
   top: 1rem;
   right: 1rem;
@@ -41,23 +31,23 @@
   justify-content: center;
 }
 
-.modal-close-btn:hover {
+:where([data-ui-component="usuario-usuarios-modales-modaleliminarusuario"]) .modal-close-btn:hover {
   background: #f3f4f6;
   color: #1f2937;
 }
 
-.modal-close-btn:disabled {
+:where([data-ui-component="usuario-usuarios-modales-modaleliminarusuario"]) .modal-close-btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
-.modal-icon-simple {
+:where([data-ui-component="usuario-usuarios-modales-modaleliminarusuario"]) .modal-icon-simple {
   display: flex;
   justify-content: center;
   margin-bottom: 1.5rem;
 }
 
-.modal-icon-circle {
+:where([data-ui-component="usuario-usuarios-modales-modaleliminarusuario"]) .modal-icon-circle {
   width: 80px;
   height: 80px;
   border-radius: 50%;
@@ -68,7 +58,7 @@
   color: #f59e0b;
 }
 
-.modal-title-simple {
+:where([data-ui-component="usuario-usuarios-modales-modaleliminarusuario"]) .modal-title-simple {
   font-size: 1.5rem;
   font-weight: 700;
   color: #1f2937;
@@ -76,7 +66,7 @@
   margin-bottom: 1rem;
 }
 
-.modal-message-simple {
+:where([data-ui-component="usuario-usuarios-modales-modaleliminarusuario"]) .modal-message-simple {
   font-size: 0.95rem;
   color: #6b7280;
   text-align: center;
@@ -84,18 +74,18 @@
   line-height: 1.6;
 }
 
-.modal-message-simple strong {
+:where([data-ui-component="usuario-usuarios-modales-modaleliminarusuario"]) .modal-message-simple strong {
   color: #1f2937;
   font-weight: 600;
 }
 
-.modal-buttons-simple {
+:where([data-ui-component="usuario-usuarios-modales-modaleliminarusuario"]) .modal-buttons-simple {
   display: flex;
   gap: 0.75rem;
   justify-content: center;
 }
 
-.btn-simple {
+:where([data-ui-component="usuario-usuarios-modales-modaleliminarusuario"]) .btn-simple {
   padding: 0.75rem 1.5rem;
   border-radius: 8px;
   font-weight: 600;
@@ -108,34 +98,34 @@
   border: none;
 }
 
-.btn-simple:disabled {
+:where([data-ui-component="usuario-usuarios-modales-modaleliminarusuario"]) .btn-simple:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
 
-.btn-cancel-simple {
+:where([data-ui-component="usuario-usuarios-modales-modaleliminarusuario"]) .btn-cancel-simple {
   background: white;
   color: #6b7280;
   border: 1.5px solid #e5e7eb;
 }
 
-.btn-cancel-simple:hover:not(:disabled) {
+:where([data-ui-component="usuario-usuarios-modales-modaleliminarusuario"]) .btn-cancel-simple:hover:not(:disabled) {
   background: #f9fafb;
   border-color: #d1d5db;
 }
 
-.btn-confirm-simple {
+:where([data-ui-component="usuario-usuarios-modales-modaleliminarusuario"]) .btn-confirm-simple {
   background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
   color: white;
   box-shadow: 0 2px 4px rgba(239, 68, 68, 0.3);
 }
 
-.btn-confirm-simple:hover:not(:disabled) {
+:where([data-ui-component="usuario-usuarios-modales-modaleliminarusuario"]) .btn-confirm-simple:hover:not(:disabled) {
   transform: translateY(-1px);
   box-shadow: 0 4px 8px rgba(239, 68, 68, 0.4);
 }
 
-.spinner {
+:where([data-ui-component="usuario-usuarios-modales-modaleliminarusuario"]) .spinner {
   border: 2px solid rgba(255, 255, 255, 0.3);
   border-top: 2px solid white;
   border-radius: 50%;
@@ -175,25 +165,25 @@
 
 /* Responsive */
 @media (max-width: 640px) {
-  .modal-container-simple {
+  :where([data-ui-component="usuario-usuarios-modales-modaleliminarusuario"]) .modal-container-simple {
     padding: 1.5rem;
     max-width: 350px;
   }
 
-  .modal-title-simple {
+  :where([data-ui-component="usuario-usuarios-modales-modaleliminarusuario"]) .modal-title-simple {
     font-size: 1.25rem;
   }
 
-  .modal-message-simple {
+  :where([data-ui-component="usuario-usuarios-modales-modaleliminarusuario"]) .modal-message-simple {
     font-size: 0.875rem;
   }
 
-  .btn-simple {
+  :where([data-ui-component="usuario-usuarios-modales-modaleliminarusuario"]) .btn-simple {
     padding: 0.625rem 1.25rem;
     font-size: 0.8125rem;
   }
 
-  .modal-icon-circle {
+  :where([data-ui-component="usuario-usuarios-modales-modaleliminarusuario"]) .modal-icon-circle {
     width: 64px;
     height: 64px;
   }

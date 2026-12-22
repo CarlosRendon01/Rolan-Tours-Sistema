@@ -1,3 +1,6 @@
+import Select from "../../../../components/ui/Select.jsx";
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
+import Form from "../../../../components/ui/Form.jsx";
 import { useState, useCallback } from 'react';
 import { X, Save, MapPin, DollarSign, Users, FileText, Image } from 'lucide-react';
 import Swal from 'sweetalert2';
@@ -337,7 +340,7 @@ const ModalAgregarTours = ({ onGuardar, onCerrar, proveedores = [] }) => {
           <label htmlFor="tipo_tour">
             Tipo de Tour <span className="modal-agregar-tour-required">*</span>
           </label>
-          <select
+          <Select
             id="tipo_tour"
             name="tipo_tour"
             value={formData.tipo_tour}
@@ -352,7 +355,7 @@ const ModalAgregarTours = ({ onGuardar, onCerrar, proveedores = [] }) => {
             <option value="Arqueológico">Arqueológico</option>
             <option value="Histórico">Histórico</option>
             <option value="Religioso">Religioso</option>
-          </select>
+          </Select>
           <MensajeError nombreCampo="tipo_tour" />
         </div>
 
@@ -393,7 +396,7 @@ const ModalAgregarTours = ({ onGuardar, onCerrar, proveedores = [] }) => {
           <label htmlFor="nivel_dificultad">
             Nivel de Dificultad <span className="modal-agregar-tour-required">*</span>
           </label>
-          <select
+          <Select
             id="nivel_dificultad"
             name="nivel_dificultad"
             value={formData.nivel_dificultad}
@@ -404,7 +407,7 @@ const ModalAgregarTours = ({ onGuardar, onCerrar, proveedores = [] }) => {
             <option value="Bajo">Bajo</option>
             <option value="Medio">Medio</option>
             <option value="Alto">Alto</option>
-          </select>
+          </Select>
           <MensajeError nombreCampo="nivel_dificultad" />
         </div>
 
@@ -520,7 +523,7 @@ const ModalAgregarTours = ({ onGuardar, onCerrar, proveedores = [] }) => {
           <label htmlFor="estado">
             Estado
           </label>
-          <select
+          <Select
             id="estado"
             name="estado"
             value={formData.estado}
@@ -529,7 +532,7 @@ const ModalAgregarTours = ({ onGuardar, onCerrar, proveedores = [] }) => {
             <option value="Activo">Activo</option>
             <option value="Inactivo">Inactivo</option>
             <option value="Mantenimiento">Mantenimiento</option>
-          </select>
+          </Select>
         </div>
 
         <div className="modal-agregar-tour-form-group modal-agregar-tour-form-group-full">
@@ -558,7 +561,7 @@ const ModalAgregarTours = ({ onGuardar, onCerrar, proveedores = [] }) => {
           <label htmlFor="tipo_paquete">
             Tipo de Paquete <span className="modal-agregar-tour-required">*</span>
           </label>
-          <select
+          <Select
             id="tipo_paquete"
             name="tipo_paquete"
             value={formData.tipo_paquete}
@@ -572,7 +575,7 @@ const ModalAgregarTours = ({ onGuardar, onCerrar, proveedores = [] }) => {
             <option value="Tour Aventura">Tour Aventura</option>
             <option value="Tour Cultural">Tour Cultural</option>
             <option value="Tour Día Completo">Tour Día Completo</option>
-          </select>
+          </Select>
           <MensajeError nombreCampo="tipo_paquete" />
         </div>
 
@@ -598,7 +601,7 @@ const ModalAgregarTours = ({ onGuardar, onCerrar, proveedores = [] }) => {
           <label htmlFor="moneda">
             Moneda
           </label>
-          <select
+          <Select
             id="moneda"
             name="moneda"
             value={formData.moneda}
@@ -607,7 +610,7 @@ const ModalAgregarTours = ({ onGuardar, onCerrar, proveedores = [] }) => {
             <option value="MXN">MXN - Peso Mexicano</option>
             <option value="USD">USD - Dólar Americano</option>
             <option value="EUR">EUR - Euro</option>
-          </select>
+          </Select>
         </div>
 
         <div className="modal-agregar-tour-form-group">
@@ -646,7 +649,7 @@ const ModalAgregarTours = ({ onGuardar, onCerrar, proveedores = [] }) => {
           <label htmlFor="temporada">
             Temporada
           </label>
-          <select
+          <Select
             id="temporada"
             name="temporada"
             value={formData.temporada}
@@ -658,7 +661,7 @@ const ModalAgregarTours = ({ onGuardar, onCerrar, proveedores = [] }) => {
             <option value="Temporada baja">Temporada baja</option>
             <option value="Verano">Verano</option>
             <option value="Invierno">Invierno</option>
-          </select>
+          </Select>
         </div>
       </div>
 
@@ -743,7 +746,7 @@ const ModalAgregarTours = ({ onGuardar, onCerrar, proveedores = [] }) => {
           <label htmlFor="empresa_proveedora_id">
             Empresa Proveedora <span className="modal-agregar-tour-required">*</span>
           </label>
-          <select
+          <Select
             id="empresa_proveedora_id"
             name="empresa_proveedora_id"
             value={formData.empresa_proveedora_id}
@@ -756,7 +759,7 @@ const ModalAgregarTours = ({ onGuardar, onCerrar, proveedores = [] }) => {
                 {proveedor.nombre_razon_social || proveedor.nombre}
               </option>
             ))}
-          </select>
+          </Select>
           <MensajeError nombreCampo="empresa_proveedora_id" />
         </div>
 
@@ -810,7 +813,7 @@ const ModalAgregarTours = ({ onGuardar, onCerrar, proveedores = [] }) => {
           <label htmlFor="disponibilidad">
             Disponibilidad
           </label>
-          <select
+          <Select
             id="disponibilidad"
             name="disponibilidad"
             value={formData.disponibilidad}
@@ -821,7 +824,7 @@ const ModalAgregarTours = ({ onGuardar, onCerrar, proveedores = [] }) => {
             <option value="Fines de semana">Fines de semana</option>
             <option value="Lunes a Sábado">Lunes a Sábado</option>
             <option value="Martes a Domingo">Martes a Domingo</option>
-          </select>
+          </Select>
         </div>
 
         <div className="modal-agregar-tour-form-group modal-agregar-tour-form-group-full">
@@ -889,7 +892,7 @@ const ModalAgregarTours = ({ onGuardar, onCerrar, proveedores = [] }) => {
   );
 
   return (
-    <div className="modal-agregar-tour-overlay" onClick={onCerrar}>
+    <ModalShell owner="servicios-tours-modalestours-modalagregartours" className="modal-agregar-tour-overlay" onClick={onCerrar}>
       <div className="modal-agregar-tour-contenido modal-agregar-tour-xl" onClick={(e) => e.stopPropagation()}>
         <div className="modal-agregar-tour-header">
           <h2>Agregar Nuevo Tour</h2>
@@ -933,12 +936,12 @@ const ModalAgregarTours = ({ onGuardar, onCerrar, proveedores = [] }) => {
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="modal-agregar-tour-form">
+        <Form onSubmit={handleSubmit} className="modal-agregar-tour-form">
           {seccionActiva === 'generales' && renderSeccionGenerales()}
           {seccionActiva === 'paquete' && renderSeccionPaquete()}
           {seccionActiva === 'proveedor' && renderSeccionProveedor()}
           {seccionActiva === 'documentos' && renderSeccionDocumentos()}
-        </form>
+        </Form>
 
         <div className="modal-agregar-tour-footer">
           <div className="modal-agregar-tour-botones-izquierda">
@@ -959,7 +962,7 @@ const ModalAgregarTours = ({ onGuardar, onCerrar, proveedores = [] }) => {
           </div>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 export default ModalAgregarTours;

@@ -1,6 +1,4 @@
-@import './styles/ModoOscuro.css';
-@import './styles/TablasGestion.css';
-@import './styles/ModalesOscuros.css';
+@import './styles/UiKit.css';
 
 :root {
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;

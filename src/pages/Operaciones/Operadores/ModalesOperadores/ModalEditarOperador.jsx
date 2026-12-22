@@ -1,3 +1,5 @@
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
+import Form from "../../../../components/ui/Form.jsx";
 import { useState, useEffect, useCallback } from 'react';
 import { X, Save, User, FileText, CreditCard, Phone } from 'lucide-react';
 import './ModalEditarOperador.css';
@@ -559,7 +561,7 @@ const ModalEditarOperador = ({ operador, onGuardar, onCerrar }) => {
   );
 
   return (
-    <div className="meo-overlay" onClick={onCerrar}>
+    <ModalShell owner="operaciones-operadores-modalesoperadores-modaleditaroperador" className="meo-overlay" onClick={onCerrar}>
       <div className="meo-contenido modal-xl" onClick={(e) => e.stopPropagation()}>
         <div className="meo-header">
           <h2>Editar Operador</h2>
@@ -605,12 +607,12 @@ const ModalEditarOperador = ({ operador, onGuardar, onCerrar }) => {
 
         <div className="meo-contenedor-principal">
           <div className="meo-columna-formulario">
-            <form onSubmit={handleSubmit} className="meo-form">
+            <Form onSubmit={handleSubmit} className="meo-form">
               {seccionActiva === 'personales' && renderSeccionPersonales()}
               {seccionActiva === 'contacto' && renderSeccionContacto()}
               {seccionActiva === 'licencia' && renderSeccionLicencia()}
               {seccionActiva === 'documentos' && renderSeccionDocumentos()}
-            </form>
+            </Form>
           </div>
 
           <div className="meo-columna-preview">
@@ -653,7 +655,7 @@ const ModalEditarOperador = ({ operador, onGuardar, onCerrar }) => {
           </div>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 export default ModalEditarOperador;

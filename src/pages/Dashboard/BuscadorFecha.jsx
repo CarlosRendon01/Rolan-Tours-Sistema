@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import { lazyDialog } from "../../components/ui/lazyDialog.jsx";
+import { useState } from 'react';
 import axios from "axios";
 import {
   Calendar,
@@ -7,7 +8,7 @@ import {
   History,
   AlertCircle
 } from "lucide-react";
-import ModalResultadosFechas from "./ModalResultadosFechas";
+const ModalResultadosFechas = lazyDialog(() => import("./ModalResultadosFechas"));
 import "./BuscadorFecha.css";
 import { API_CONFIG } from "../../config/api";
 

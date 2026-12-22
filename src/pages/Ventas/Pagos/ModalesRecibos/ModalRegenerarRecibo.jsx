@@ -1,5 +1,6 @@
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
 import { mostrarAviso } from '../../../../utils/dialogos.js';
-import React, { useState } from "react";
+import { useState } from 'react';
 import axios from "axios";
 import { X, RefreshCw, Info } from "lucide-react";
 import "./ModalRegenerarRecibo.css";
@@ -52,7 +53,7 @@ const ModalRegenerarRecibo = ({ recibo, onConfirmar, onCerrar, isOpen }) => {
   };
 
   return (
-    <div className="modal-regenerar-overlay" onClick={onCerrar}>
+    <ModalShell owner="ventas-pagos-modalesrecibos-modalregenerarrecibo" className="modal-regenerar-overlay" onClick={onCerrar}>
       <div
         className="modal-regenerar-contenedor"
         onClick={(e) => e.stopPropagation()}
@@ -179,7 +180,7 @@ const ModalRegenerarRecibo = ({ recibo, onConfirmar, onCerrar, isOpen }) => {
           </button>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 

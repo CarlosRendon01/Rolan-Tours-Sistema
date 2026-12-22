@@ -1,3 +1,6 @@
+import DataTable from "../../components/ui/DataTable.jsx";
+import Select from "../../components/ui/Select.jsx";
+import { lazyDialog } from "../../components/ui/lazyDialog.jsx";
 import { useState, useEffect, useCallback, useMemo } from "react";
 import {
   Shield, Clock, CheckCircle, Star, Search, Eye, Award,
@@ -6,8 +9,8 @@ import {
   X, Navigation, ArrowRight, Filter,
 } from "lucide-react";
 import { API_CONFIG } from "../../config/api";
-import ModalDetalleViaje from "./Modales/ModalDetalleViaje";
-import ModalCalificarOperador from "./Modales/ModalCalificarOperador";
+const ModalDetalleViaje = lazyDialog(() => import("./Modales/ModalDetalleViaje"));
+const ModalCalificarOperador = lazyDialog(() => import("./Modales/ModalCalificarOperador"));
 import "./DashboardViajes.css";
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
@@ -458,7 +461,7 @@ const DashboardViajes = () => {
                 </button>
               </div>
               <div className="dv-tabla-scroll">
-                <table className="dv-table">
+                <DataTable className="dv-table">
                   <thead>
                     <tr className="dv-thead-tr">
                       {headPend.map((h) => <th key={h} className="dv-th">{h.toUpperCase()}</th>)}
@@ -472,7 +475,7 @@ const DashboardViajes = () => {
                       ))
                     }
                   </tbody>
-                </table>
+                </DataTable>
               </div>
             </div>
           </>
@@ -491,7 +494,7 @@ const DashboardViajes = () => {
                   placeholder="Buscar folio, operador, cliente, ruta…"
                 />
               </div>
-              <select
+              <Select
                 className="dv-select"
                 value={filtroPrioridad}
                 onChange={(e) => { setFiltroPrioridad(e.target.value); setPagPend(1); }}
@@ -501,8 +504,8 @@ const DashboardViajes = () => {
                     {p === "todos" ? "Todas las prioridades" : `Prioridad ${p}`}
                   </option>
                 ))}
-              </select>
-              <select
+              </Select>
+              <Select
                 className="dv-select"
                 value={ordenPend}
                 onChange={(e) => setOrdenPend(e.target.value)}
@@ -511,7 +514,7 @@ const DashboardViajes = () => {
                 <option value="antiguo">Más antiguo</option>
                 <option value="prioridad">Por prioridad</option>
                 <option value="operador">Por operador</option>
-              </select>
+              </Select>
             </div>
 
             <div className="dv-chips">
@@ -537,7 +540,7 @@ const DashboardViajes = () => {
                 <span className="dv-tabla-count">{pendFiltrados.length} resultado{pendFiltrados.length !== 1 ? "s" : ""}</span>
               </div>
               <div className="dv-tabla-scroll">
-                <table className="dv-table">
+                <DataTable className="dv-table">
                   <thead>
                     <tr className="dv-thead-tr">
                       {headPend.map((h) => <th key={h} className="dv-th">{h.toUpperCase()}</th>)}
@@ -553,7 +556,7 @@ const DashboardViajes = () => {
                         ))
                     }
                   </tbody>
-                </table>
+                </DataTable>
               </div>
               <Paginacion pagina={pagPend} total={pendFiltrados.length} porPagina={POR_PAG} onChange={setPagPend} />
             </div>
@@ -591,7 +594,7 @@ const DashboardViajes = () => {
                   placeholder="Buscar folio, operador, cliente, ruta…"
                 />
               </div>
-              <select
+              <Select
                 className="dv-select"
                 value={ordenCalif}
                 onChange={(e) => setOrdenCalif(e.target.value)}
@@ -599,7 +602,7 @@ const DashboardViajes = () => {
                 <option value="reciente">Más reciente</option>
                 <option value="calificacion">Por calificación</option>
                 <option value="operador">Por operador</option>
-              </select>
+              </Select>
               {filtroCalif !== "todas" && (
                 <button className="dv-chip-estrella-clear" onClick={() => setFiltroCalif("todas")}>
                   <X size={12} /> {filtroCalif}★ activo
@@ -613,7 +616,7 @@ const DashboardViajes = () => {
                 <span className="dv-tabla-count">{califFiltrados.length} resultado{califFiltrados.length !== 1 ? "s" : ""}</span>
               </div>
               <div className="dv-tabla-scroll">
-                <table className="dv-table">
+                <DataTable className="dv-table">
                   <thead>
                     <tr className="dv-thead-tr">
                       {headCalif.map((h) => <th key={h} className="dv-th">{h.toUpperCase()}</th>)}
@@ -629,7 +632,7 @@ const DashboardViajes = () => {
                         ))
                     }
                   </tbody>
-                </table>
+                </DataTable>
               </div>
               <Paginacion pagina={pagCalif} total={califFiltrados.length} porPagina={POR_PAG} onChange={setPagCalif} />
             </div>

@@ -1,3 +1,6 @@
+import Select from "../../../../components/ui/Select.jsx";
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
+import Form from "../../../../components/ui/Form.jsx";
 import { useState, useCallback } from 'react';
 import { X, Save, Home, DollarSign, FileText, Image, MapPin } from 'lucide-react';
 import Swal from 'sweetalert2';
@@ -284,7 +287,7 @@ const ModalAgregarHospedaje = ({ onGuardar, onCerrar, proveedores = [] }) => {
           <label htmlFor="tipo_hospedaje">
             Tipo de Hospedaje <span className="modal-agregar-hosp-required">*</span>
           </label>
-          <select
+          <Select
             id="tipo_hospedaje"
             name="tipo_hospedaje"
             value={formData.tipo_hospedaje}
@@ -297,7 +300,7 @@ const ModalAgregarHospedaje = ({ onGuardar, onCerrar, proveedores = [] }) => {
             <option value="Hostal">Hostal</option>
             <option value="Villa">Villa</option>
             <option value="Apartamento">Apartamento</option>
-          </select>
+          </Select>
           <MensajeError nombreCampo="tipo_hospedaje" />
         </div>
 
@@ -305,7 +308,7 @@ const ModalAgregarHospedaje = ({ onGuardar, onCerrar, proveedores = [] }) => {
           <label htmlFor="tipo_habitacion">
             Tipo de Habitación <span className="modal-agregar-hosp-required">*</span>
           </label>
-          <select
+          <Select
             id="tipo_habitacion"
             name="tipo_habitacion"
             value={formData.tipo_habitacion}
@@ -318,7 +321,7 @@ const ModalAgregarHospedaje = ({ onGuardar, onCerrar, proveedores = [] }) => {
             <option value="Suite">Suite</option>
             <option value="Familiar">Familiar</option>
             <option value="Compartida">Compartida</option>
-          </select>
+          </Select>
           <MensajeError nombreCampo="tipo_habitacion" />
         </div>
 
@@ -343,7 +346,7 @@ const ModalAgregarHospedaje = ({ onGuardar, onCerrar, proveedores = [] }) => {
           <label htmlFor="estado">
             Estado
           </label>
-          <select
+          <Select
             id="estado"
             name="estado"
             value={formData.estado}
@@ -352,7 +355,7 @@ const ModalAgregarHospedaje = ({ onGuardar, onCerrar, proveedores = [] }) => {
             <option value="Activo">Activo</option>
             <option value="Inactivo">Inactivo</option>
             <option value="En mantenimiento">En mantenimiento</option>
-          </select>
+          </Select>
         </div>
 
         <div className="modal-agregar-hosp-form-group modal-agregar-hosp-form-group-full">
@@ -381,7 +384,7 @@ const ModalAgregarHospedaje = ({ onGuardar, onCerrar, proveedores = [] }) => {
           <label htmlFor="tipo_paquete">
             Tipo de Paquete <span className="modal-agregar-hosp-required">*</span>
           </label>
-          <select
+          <Select
             id="tipo_paquete"
             name="tipo_paquete"
             value={formData.tipo_paquete}
@@ -395,7 +398,7 @@ const ModalAgregarHospedaje = ({ onGuardar, onCerrar, proveedores = [] }) => {
             <option value="Por paquete">Por paquete</option>
             <option value="Por mes">Por mes</option>
             <option value="Por propiedad">Por propiedad</option>
-          </select>
+          </Select>
           <MensajeError nombreCampo="tipo_paquete" />
         </div>
 
@@ -419,7 +422,7 @@ const ModalAgregarHospedaje = ({ onGuardar, onCerrar, proveedores = [] }) => {
           <label htmlFor="moneda">
             Moneda
           </label>
-          <select
+          <Select
             id="moneda"
             name="moneda"
             value={formData.moneda}
@@ -428,7 +431,7 @@ const ModalAgregarHospedaje = ({ onGuardar, onCerrar, proveedores = [] }) => {
             <option value="MXN">MXN - Peso Mexicano</option>
             <option value="USD">USD - Dólar Americano</option>
             <option value="EUR">EUR - Euro</option>
-          </select>
+          </Select>
         </div>
 
         <div className="modal-agregar-hosp-form-group">
@@ -491,7 +494,7 @@ const ModalAgregarHospedaje = ({ onGuardar, onCerrar, proveedores = [] }) => {
           <label htmlFor="empresa_proveedora_id">
             Empresa Proveedora <span className="modal-agregar-hosp-required">*</span>
           </label>
-          <select
+          <Select
             id="empresa_proveedora_id"
             name="empresa_proveedora_id"
             value={formData.empresa_proveedora_id}
@@ -504,7 +507,7 @@ const ModalAgregarHospedaje = ({ onGuardar, onCerrar, proveedores = [] }) => {
                 {proveedor.nombre_razon_social || proveedor.nombre}
               </option>
             ))}
-          </select>
+          </Select>
           <MensajeError nombreCampo="empresa_proveedora_id" />
         </div>
 
@@ -512,7 +515,7 @@ const ModalAgregarHospedaje = ({ onGuardar, onCerrar, proveedores = [] }) => {
           <label htmlFor="disponibilidad">
             Disponibilidad
           </label>
-          <select
+          <Select
             id="disponibilidad"
             name="disponibilidad"
             value={formData.disponibilidad}
@@ -520,7 +523,7 @@ const ModalAgregarHospedaje = ({ onGuardar, onCerrar, proveedores = [] }) => {
           >
             <option value="disponible">Disponible</option>
             <option value="no_disponible">No Disponible</option>
-          </select>
+          </Select>
         </div>
 
         <div className="modal-agregar-hosp-form-group modal-agregar-hosp-form-group-full">
@@ -580,7 +583,7 @@ const ModalAgregarHospedaje = ({ onGuardar, onCerrar, proveedores = [] }) => {
   );
 
   return (
-    <div className="modal-agregar-hosp-overlay" onClick={onCerrar}>
+    <ModalShell owner="servicios-hospedaje-modaleshospedaje-modalagregarhospedaje" className="modal-agregar-hosp-overlay" onClick={onCerrar}>
       <div className="modal-agregar-hosp-contenido modal-agregar-hosp-xl" onClick={(e) => e.stopPropagation()}>
         <div className="modal-agregar-hosp-header">
           <h2>Agregar Nuevo Hospedaje</h2>
@@ -624,12 +627,12 @@ const ModalAgregarHospedaje = ({ onGuardar, onCerrar, proveedores = [] }) => {
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="modal-agregar-hosp-form">
+        <Form onSubmit={handleSubmit} className="modal-agregar-hosp-form">
           {seccionActiva === 'generales' && renderSeccionGenerales()}
           {seccionActiva === 'paquete' && renderSeccionPaquete()}
           {seccionActiva === 'proveedor' && renderSeccionProveedor()}
           {seccionActiva === 'documentos' && renderSeccionDocumentos()}
-        </form>
+        </Form>
 
         <div className="modal-agregar-hosp-footer">
           <div className="modal-agregar-hosp-botones-izquierda">
@@ -650,7 +653,7 @@ const ModalAgregarHospedaje = ({ onGuardar, onCerrar, proveedores = [] }) => {
           </div>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 export default ModalAgregarHospedaje;

@@ -1,6 +1,10 @@
+import { useMemo } from 'react';
+import Select from "../../../components/ui/Select.jsx";
+import DataTable from "../../../components/ui/DataTable.jsx";
+import { lazyDialog } from "../../../components/ui/lazyDialog.jsx";
 import { mostrarAviso } from '../../../utils/dialogos.js';
 import { displayCalendarDate, singleLinePdfText, wrapPdfText } from '../../../utils/documentFormatting';
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from 'react';
 import axios from "axios";
 import {
   Search,
@@ -15,12 +19,12 @@ import {
   FileText,
 } from "lucide-react";
 import { PDFDocument, rgb, StandardFonts } from "pdf-lib";
-import ModalVerOrden from "./Modales/ModalVerOrden";
-import ModalEditarOrden from "./Modales/ModalEditarOrden";
-import ModalEliminarOrden from "./Modales/ModalEliminarOrden";
-import ModalRestaurarOrden from "./Modales/ModalRestaurarOrden";
-import ModalEliminarDefinitivo from "./Modales/ModalEliminarDefinitivo";
-import ModalVisualizarPDF from "./Modales/ModalVisualizarPDF";
+const ModalVerOrden = lazyDialog(() => import("./Modales/ModalVerOrden"));
+const ModalEditarOrden = lazyDialog(() => import("./Modales/ModalEditarOrden"));
+const ModalEliminarOrden = lazyDialog(() => import("./Modales/ModalEliminarOrden"));
+const ModalRestaurarOrden = lazyDialog(() => import("./Modales/ModalRestaurarOrden"));
+const ModalEliminarDefinitivo = lazyDialog(() => import("./Modales/ModalEliminarDefinitivo"));
+const ModalVisualizarPDF = lazyDialog(() => import("./Modales/ModalVisualizarPDF"));
 import "./TablaOrdenes.css";
 import { API_CONFIG } from "../../../config/api";
 
@@ -92,7 +96,7 @@ const TablaOrdenes = () => {
     }
   };
 
-  const ordenesFiltrados = datosOrdenes.filter((orden) => {
+  const ordenesFiltrados = useMemo(() => datosOrdenes.filter((orden) => {
     if (rolUsuario === "admin" && !orden.activo) {
       return true;
     }
@@ -110,13 +114,13 @@ const TablaOrdenes = () => {
       (orden.fecha_inicio_servicio &&
         orden.fecha_inicio_servicio.includes(busqueda))
     );
-  });
+  }), [datosOrdenes, rolUsuario, terminoBusqueda]);
 
   const totalRegistros = ordenesFiltrados.length;
   const totalPaginas = Math.ceil(totalRegistros / registrosPorPagina);
   const indiceInicio = (paginaActual - 1) * registrosPorPagina;
   const indiceFin = indiceInicio + registrosPorPagina;
-  const ordenesPaginados = ordenesFiltrados.slice(indiceInicio, indiceFin);
+  const ordenesPaginados = useMemo(() => ordenesFiltrados.slice(indiceInicio, indiceFin), [ordenesFiltrados, indiceInicio, indiceFin]);
   const ordenesActivos = datosOrdenes.filter((c) => c.activo).length;
   const ordenesInactivos = datosOrdenes.filter((c) => !c.activo).length;
 
@@ -652,7 +656,7 @@ const TablaOrdenes = () => {
       <div className="Ordenes-controles">
         <div className="Ordenes-control-registros">
           <label htmlFor="registros">Mostrar</label>
-          <select
+          <Select
             id="registros"
             value={registrosPorPagina}
             onChange={manejarCambioRegistros}
@@ -662,7 +666,7 @@ const TablaOrdenes = () => {
             <option value={10}>10</option>
             <option value={25}>25</option>
             <option value={50}>50</option>
-          </select>
+          </Select>
           <span>registros</span>
         </div>
 
@@ -744,7 +748,7 @@ const TablaOrdenes = () => {
             </p>
           </div>
         ) : (
-          <table className="Ordenes-tabla">
+          <DataTable className="Ordenes-tabla">
             <thead>
               <tr className="Ordenes-fila-encabezado">
                 <th>FOLIO</th>
@@ -862,7 +866,7 @@ const TablaOrdenes = () => {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </DataTable>
         )}
       </div>
 

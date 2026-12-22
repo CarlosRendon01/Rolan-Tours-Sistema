@@ -1,16 +1,5 @@
 
-.mvo-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(4px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-overlay {
   animation: mvoFadeIn 0.2s ease;
 }
 
@@ -24,7 +13,7 @@
   }
 }
 
-.mvo-contenido {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-contenido {
   background: white;
   border-radius: 16px;
   max-width: 1200px;
@@ -50,7 +39,7 @@
   }
 }
 
-.mvo-header {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-header {
   padding: 2rem;
   border-bottom: 1px solid #006eff;
   display: flex;
@@ -62,34 +51,34 @@
   border-top-right-radius: 12px;
 }
 
-.mvo-header-contenido {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-header-contenido {
   display: flex;
   align-items: center;
   gap: 1rem;
 }
 
-.mvo-icono-header {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-icono-header {
   color: #ffffff !important;
   background: rgba(255, 255, 255, 0.2) !important;
   padding: 12px;
   border-radius: 12px;
 }
 
-.mvo-header-contenido h2 {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-header-contenido h2 {
   margin: 0;
   font-size: 1.5rem;
   color: #ffffff !important;
   font-weight: 700;
 }
 
-.mvo-subtitulo {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-subtitulo {
   color: #e2e8f0 !important;
   font-size: 0.9rem;
   margin: 0.25rem 0 0 0;
   font-weight: 500;
 }
 
-.mvo-btn-cerrar {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-btn-cerrar {
   background: #f1f5f9;
   border: none;
   width: 40px;
@@ -103,48 +92,48 @@
   color: #64748b;
 }
 
-.mvo-btn-cerrar:hover {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-btn-cerrar:hover {
   background: #e2e8f0;
   color: #1e293b;
 }
 
-.mvo-body {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-body {
   padding: 2rem;
   overflow-y: auto;
   flex: 1;
 }
 
-.mvo-body::-webkit-scrollbar {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-body::-webkit-scrollbar {
   width: 8px;
 }
 
-.mvo-body::-webkit-scrollbar-track {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-body::-webkit-scrollbar-track {
   background: #f1f5f9;
 }
 
-.mvo-body::-webkit-scrollbar-thumb {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-body::-webkit-scrollbar-thumb {
   background: #cbd5e1;
   border-radius: 4px;
 }
 
-.mvo-body::-webkit-scrollbar-thumb:hover {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-body::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
 
-.mvo-contenido-principal {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-contenido-principal {
   display: grid;
   grid-template-columns: 1fr 380px;
   gap: 2rem;
   margin-bottom: 2rem;
 }
 
-.mvo-columna-izquierda {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-columna-izquierda {
   display: flex;
   flex-direction: column;
   gap: 2rem;
 }
 
-.mvo-operador-hero {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-operador-hero {
   background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
   border-radius: 16px;
   padding: 2rem;
@@ -158,7 +147,7 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
 }
 
-.mvo-operador-hero::before {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-operador-hero::before {
   content: '';
   position: absolute;
   top: -50%;
@@ -168,31 +157,31 @@
   border-radius: 50%;
 }
 
-.mvo-operador-hero-content {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-operador-hero-content {
   position: relative;
   z-index: 1;
 }
 
-.mvo-operador-titulo {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-operador-titulo {
   font-size: 1.75rem;
   font-weight: 700;
   margin: 0 0 0.5rem 0;
   color: #353232 !important;
 }
 
-.mvo-operador-subtitulo {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-operador-subtitulo {
   color: #313233;
   font-size: 1rem;
   margin: 0 0 2rem 0;
 }
 
-.mvo-specs-grid {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-specs-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
 }
 
-.mvo-operador-imagen-container {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-operador-imagen-container {
   position: relative;
   z-index: 1;
   display: flex;
@@ -204,7 +193,7 @@
   border: 2px solid rgba(59, 57, 57, 0.1);
 }
 
-.mvo-operador-foto {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-operador-foto {
   width: 100%;
   height: auto;
   max-height: 250px;
@@ -213,7 +202,7 @@
   filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
 }
 
-.mvo-operador-sin-foto {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-operador-sin-foto {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -225,17 +214,17 @@
   padding: 2rem;
 }
 
-.mvo-operador-sin-foto svg {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-operador-sin-foto svg {
   opacity: 0.5;
 }
 
-.mvo-spec-item {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-spec-item {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
 }
 
-.mvo-spec-label {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-spec-label {
   color: #696a6d;
   font-size: 0.75rem;
   text-transform: uppercase;
@@ -243,17 +232,17 @@
   font-weight: 600;
 }
 
-.mvo-spec-valor {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-spec-valor {
   color: rgb(56, 52, 52);
   font-size: 1.25rem;
   font-weight: 700;
 }
 
-.mvo-seccion-detalles {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-seccion-detalles {
   margin-bottom: 2rem;
 }
 
-.mvo-titulo-seccion {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-titulo-seccion {
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -265,17 +254,17 @@
   border-bottom: 2px solid #e2e8f0;
 }
 
-.mvo-titulo-seccion svg {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-titulo-seccion svg {
   color: #3b82f6;
 }
 
-.mvo-detalles-grid {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-detalles-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
 }
 
-.mvo-detalle-item {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-detalle-item {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 12px;
@@ -283,20 +272,20 @@
   transition: all 0.2s;
 }
 
-.mvo-detalle-item:hover {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-detalle-item:hover {
   background: white;
   border-color: #cbd5e1;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
 }
 
-.mvo-detalle-header {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-detalle-header {
   display: flex;
   align-items: center;
   gap: 0.75rem;
   margin-bottom: 0.5rem;
 }
 
-.mvo-detalle-icono {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-detalle-icono {
   width: 36px;
   height: 36px;
   background: white;
@@ -308,7 +297,7 @@
   flex-shrink: 0;
 }
 
-.mvo-detalle-label {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-detalle-label {
   font-size: 0.8rem;
   color: #64748b;
   font-weight: 600;
@@ -316,7 +305,7 @@
   letter-spacing: 0.3px;
 }
 
-.mvo-detalle-valor {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-detalle-valor {
   font-size: 1.1rem;
   color: #1e293b;
   font-weight: 700;
@@ -324,17 +313,17 @@
   margin-top: 0.25rem;
 }
 
-.mvo-detalle-valor.destacado {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-detalle-valor.destacado {
   color: #3b82f6;
 }
 
-.mvo-columna-derecha {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-columna-derecha {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
 }
 
-.mvo-card-estadistica {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-card-estadistica {
   background: white;
   border: 1px solid #e2e8f0;
   border-radius: 16px;
@@ -342,7 +331,7 @@
   box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
 }
 
-.mvo-card-header {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-card-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -351,7 +340,7 @@
   border-bottom: 1px solid #f1f5f9;
 }
 
-.mvo-card-titulo {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-card-titulo {
   font-size: 0.85rem;
   font-weight: 700;
   color: #64748b;
@@ -360,17 +349,17 @@
   margin: 0;
 }
 
-.mvo-card-icono {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-card-icono {
   color: #94a3b8;
 }
 
-.mvo-telefonos-lista {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-telefonos-lista {
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
 
-.mvo-telefono-item {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-telefono-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -379,13 +368,13 @@
   border-radius: 10px;
 }
 
-.mvo-telefono-label {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-telefono-label {
   font-size: 0.9rem;
   color: #64748b;
   font-weight: 600;
 }
 
-.mvo-telefono-valor {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-telefono-valor {
   font-size: 1rem;
   color: #1e293b;
   font-weight: 700;
@@ -394,13 +383,13 @@
   gap: 0.5rem;
 }
 
-.mvo-vigencia-container {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-vigencia-container {
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
 
-.mvo-vigencia-item {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-vigencia-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -409,19 +398,19 @@
   border-radius: 10px;
 }
 
-.mvo-vigencia-label {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-vigencia-label {
   font-size: 0.9rem;
   color: #64748b;
   font-weight: 600;
 }
 
-.mvo-vigencia-valor {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-vigencia-valor {
   font-size: 1rem;
   color: #1e293b;
   font-weight: 700;
 }
 
-.mvo-badge-vigencia {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-badge-vigencia {
   padding: 0.5rem 1rem;
   border-radius: 8px;
   font-size: 0.85rem;
@@ -430,28 +419,28 @@
   letter-spacing: 0.5px;
 }
 
-.mvo-badge-vigencia.vigente {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-badge-vigencia.vigente {
   background: #dcfce7;
   color: #166534;
 }
 
-.mvo-badge-vigencia.por-vencer {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-badge-vigencia.por-vencer {
   background: #fef3c7;
   color: #92400e;
 }
 
-.mvo-badge-vigencia.vencida {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-badge-vigencia.vencida {
   background: #fee2e2;
   color: #991b1b;
 }
 
-.mvo-documentos-grid {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-documentos-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
 }
 
-.mvo-documento-item {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-documento-item {
   background: #f8fafc;
   border: 2px dashed #cbd5e1;
   border-radius: 12px;
@@ -464,30 +453,30 @@
   transition: all 0.2s;
 }
 
-.mvo-documento-item:hover {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-documento-item:hover {
   background: white;
   border-color: #3b82f6;
   border-style: solid;
 }
 
-.mvo-documento-item svg {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-documento-item svg {
   color: #64748b;
 }
 
-.mvo-documento-item span {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-documento-item span {
   font-size: 0.9rem;
   color: #475569;
   font-weight: 600;
 }
 
-.mvo-botones-documento {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-botones-documento {
   display: flex;
   gap: 8px;
   width: 100%;
   margin-top: 8px;
 }
 
-.mvo-btn-descargar {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-btn-descargar {
   padding: 8px 14px;
   border: none;
   border-radius: 8px;
@@ -502,29 +491,29 @@
   flex: 1;
 }
 
-.mvo-btn-ver {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-btn-ver {
   background: #3b82f6;
   color: white;
 }
 
-.mvo-btn-ver:hover {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-btn-ver:hover {
   background: #2563eb;
   transform: translateY(-2px);
   box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
 }
 
-.mvo-btn-download {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-btn-download {
   background: #10b981;
   color: white;
 }
 
-.mvo-btn-download:hover {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-btn-download:hover {
   background: #059669;
   transform: translateY(-2px);
   box-shadow: 0 4px 8px rgba(16, 185, 129, 0.3);
 }
 
-.mvo-sin-documentos {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-sin-documentos {
   grid-column: 1 / -1;
   text-align: center;
   color: #94a3b8;
@@ -532,7 +521,7 @@
   padding: 2rem;
 }
 
-.mvo-comentarios-box {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-comentarios-box {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 12px;
@@ -542,7 +531,7 @@
   font-size: 0.95rem;
 }
 
-.mvo-footer {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-footer {
   padding: 1.5rem 2rem;
   border-top: 1px solid #e2e8f0;
   display: flex;
@@ -550,7 +539,7 @@
   background: #f8fafc;
 }
 
-.mvo-btn-cerrar-footer {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-btn-cerrar-footer {
   padding: 0.75rem 2rem;
   background: white;
   color: #475569;
@@ -562,68 +551,68 @@
   transition: all 0.2s;
 }
 
-.mvo-btn-cerrar-footer:hover {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-btn-cerrar-footer:hover {
   background: #ec150d;
   border-color: #cbd5e1;
   color: #ffffff;
 }
 
 @media (max-width: 1024px) {
-  .mvo-contenido-principal {
+  :where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-contenido-principal {
     grid-template-columns: 1fr;
   }
 
-  .mvo-operador-hero {
+  :where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-operador-hero {
     grid-template-columns: 1fr 250px;
   }
 
-  .mvo-columna-derecha {
+  :where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-columna-derecha {
     grid-template-columns: repeat(2, 1fr);
     display: grid;
   }
 }
 
 @media (max-width: 768px) {
-  .mvo-contenido {
+  :where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-contenido {
     width: 100%;
     max-height: 100vh;
     border-radius: 0;
   }
 
-  .mvo-header {
+  :where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-header {
     padding: 1.5rem;
   }
 
-  .mvo-body {
+  :where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-body {
     padding: 1.5rem;
   }
 
-  .mvo-operador-hero {
+  :where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-operador-hero {
     grid-template-columns: 1fr;
   }
 
-  .mvo-operador-imagen-container {
+  :where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-operador-imagen-container {
     order: -1;
   }
 
-  .mvo-specs-grid {
+  :where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-specs-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .mvo-detalles-grid {
+  :where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-detalles-grid {
     grid-template-columns: 1fr;
   }
 
-  .mvo-columna-derecha {
+  :where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-columna-derecha {
     grid-template-columns: 1fr;
   }
 
-  .mvo-documentos-grid {
+  :where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-documentos-grid {
     grid-template-columns: 1fr;
   }
 }
 
-.mvo-operador-imagen-container {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-operador-imagen-container {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -631,58 +620,58 @@
   background: transparent;
 }
 
-.mvo-operador-imagen-container .credencial-card {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-operador-imagen-container .credencial-card {
   transform: scale(0.85);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
   transition: all 0.3s ease;
 }
 
-.mvo-operador-imagen-container .credencial-card:hover {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-operador-imagen-container .credencial-card:hover {
   transform: scale(0.9);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
 }
 
-.mvo-operador-imagen-container .credencial-container {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-operador-imagen-container .credencial-container {
   padding: 0;
   margin: 0;
 }
 
 @media (max-width: 1024px) {
-  .mvo-operador-imagen-container .credencial-card {
+  :where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-operador-imagen-container .credencial-card {
     transform: scale(0.75);
   }
   
-  .mvo-operador-imagen-container .credencial-card:hover {
+  :where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-operador-imagen-container .credencial-card:hover {
     transform: scale(0.8);
   }
 }
 
 @media (max-width: 768px) {
-  .mvo-operador-imagen-container .credencial-card {
+  :where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-operador-imagen-container .credencial-card {
     transform: scale(0.65);
   }
   
-  .mvo-operador-imagen-container .credencial-card:hover {
+  :where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-operador-imagen-container .credencial-card:hover {
     transform: scale(0.7);
   }
 }
 
 @media (max-width: 480px) {
-  .mvo-operador-imagen-container .credencial-card {
+  :where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-operador-imagen-container .credencial-card {
     transform: scale(0.55);
   }
   
-  .mvo-operador-imagen-container .credencial-card:hover {
+  :where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-operador-imagen-container .credencial-card:hover {
     transform: scale(0.6);
   }
 }
 
-.mvo-operador-hero {
+:where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-operador-hero {
   min-height: 400px;
 }
 
 @media print {
-  .mvo-operador-imagen-container .credencial-card {
+  :where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-operador-imagen-container .credencial-card {
     transform: scale(1);
     page-break-inside: avoid;
   }

@@ -1,4 +1,7 @@
-import React, { useState, useEffect, use } from "react";
+import { useMemo } from 'react';
+import Select from "../../../components/ui/Select.jsx";
+import DataTable from "../../../components/ui/DataTable.jsx";
+import { useState } from 'react';
 import {
   Search,
   Edit,
@@ -25,39 +28,26 @@ const TablaRoles = ({
   const [paginaActual, setPaginaActual] = useState(1);
   const [registrosPorPagina, setRegistrosPorPagina] = useState(10);
   const [terminoBusqueda, setTerminoBusqueda] = useState("");
-  const [puntosCarga, setPuntosCarga] = useState('');
+
   const [rolUsuario] = useState((localStorage.getItem("rol") || "").split(",").filter(Boolean)[0] || "");
   const [permisos] = useState((localStorage.getItem("permisos") || "").split(",").filter(Boolean));
 
-  useEffect(() => {
-    if (cargando) {
-      const interval = setInterval(() => {
-        setPuntosCarga(prev => {
-          if (prev === '...') return '';
-          return prev + '.';
-        });
-      }, 500);
 
-      return () => clearInterval(interval);
-    } else {
-      setPuntosCarga('');
-    }
-  }, [cargando]);
 
-  const rolesFiltrados = roles.filter((rol) => {
+  const rolesFiltrados = useMemo(() => roles.filter((rol) => {
     const busqueda = terminoBusqueda.toLowerCase();
     return (
       rol.nombre?.toLowerCase().includes(busqueda) ||
       rol.id?.toString().includes(busqueda) ||
       rol.descripcion?.toLowerCase().includes(busqueda)
     );
-  });
+  }), [roles, terminoBusqueda]);
 
   const totalRegistros = rolesFiltrados.length;
   const totalPaginas = Math.ceil(totalRegistros / registrosPorPagina);
   const indiceInicio = (paginaActual - 1) * registrosPorPagina;
   const indiceFin = indiceInicio + registrosPorPagina;
-  const rolesPaginados = rolesFiltrados.slice(indiceInicio, indiceFin);
+  const rolesPaginados = useMemo(() => rolesFiltrados.slice(indiceInicio, indiceFin), [rolesFiltrados, indiceInicio, indiceFin]);
 
   const totalRoles = roles.length;
   const rolesActivos = roles.filter(
@@ -193,7 +183,7 @@ const TablaRoles = ({
         <div className="roles-controles-izquierda">
           <div className="roles-control-registros">
             <label htmlFor="roles-registros">Mostrar</label>
-            <select
+            <Select
               id="roles-registros"
               value={registrosPorPagina}
               onChange={(e) => {
@@ -206,7 +196,7 @@ const TablaRoles = ({
               <option value={10}>10</option>
               <option value={25}>25</option>
               <option value={50}>50</option>
-            </select>
+            </Select>
             <span>registros</span>
           </div>
         </div>
@@ -241,7 +231,7 @@ const TablaRoles = ({
 
       {cargando ? (
         <div className="roles-contenedor-tabla">
-          <table className="roles-tabla">
+          <DataTable className="roles-tabla">
             <thead>
               <tr className="roles-fila-encabezado">
                 <th>ID</th>
@@ -254,11 +244,11 @@ const TablaRoles = ({
             <tbody>
               <tr>
                 <td colSpan="5" className="roles-mensaje-cargando">
-                  Cargando la información de los roles{puntosCarga}
+                  Cargando la información de los roles{'…'}
                 </td>
               </tr>
             </tbody>
-          </table>
+          </DataTable>
         </div>
       ) : rolesPaginados.length === 0 ? (
         <div className="roles-estado-vacio">
@@ -275,7 +265,7 @@ const TablaRoles = ({
       ) : (
         <>
           <div className="roles-contenedor-tabla">
-            <table className="roles-tabla">
+            <DataTable className="roles-tabla">
               <thead>
                 <tr className="roles-fila-encabezado">
                   <th>ID</th>
@@ -375,7 +365,7 @@ const TablaRoles = ({
                   );
                 })}
               </tbody>
-            </table>
+            </DataTable>
           </div>
 
           <div className="roles-pie-tabla">

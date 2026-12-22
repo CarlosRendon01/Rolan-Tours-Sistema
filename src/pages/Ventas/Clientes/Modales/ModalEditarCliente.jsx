@@ -1,7 +1,9 @@
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
+import Form from "../../../../components/ui/Form.jsx";
 import { mostrarAviso } from '../../../../utils/dialogos.js';
 import ContactCustomFields from '../ContactCustomFields';
 import { clientContactFields, mergeClientContactFields } from '../contactFields';
-import React, { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Edit, User, Mail, Phone, FileText, Globe, MapPin, X, Save, AlertCircle } from 'lucide-react';
 import './ModalEditarCliente.css';
 
@@ -54,12 +56,12 @@ const ModalEditarCliente = ({ estaAbierto, cliente, alCerrar, alGuardar }) => {
 
     if (estaAbierto) {
       document.addEventListener('keydown', manejarTeclaEscape);
-      document.body.style.overflow = 'hidden';
+
     }
 
     return () => {
       document.removeEventListener('keydown', manejarTeclaEscape);
-      document.body.style.overflow = 'unset';
+
     };
   }, [estaAbierto, manejarCerrar]);
 
@@ -224,7 +226,7 @@ const ModalEditarCliente = ({ estaAbierto, cliente, alCerrar, alGuardar }) => {
   if (!estaAbierto || !cliente) return null;
 
   return (
-    <div className="superposicion-modal-editar" onClick={manejarCerrar}>
+    <ModalShell owner="ventas-clientes-modales-modaleditarcliente" className="superposicion-modal-editar" onClick={manejarCerrar}>
       <div className="contenido-modal-editar" onClick={(evento) => evento.stopPropagation()}>
         <div className="encabezado-modal-editar">
           <h2 className="titulo-modal-editar">
@@ -242,7 +244,7 @@ const ModalEditarCliente = ({ estaAbierto, cliente, alCerrar, alGuardar }) => {
           </button>
         </div>
 
-        <form onSubmit={manejarEnvio} className="cuerpo-modal-editar">
+        <Form onSubmit={manejarEnvio} className="cuerpo-modal-editar">
           <div className="cuadricula-formulario-editar">
             <div className="campo-formulario-editar">
               <label htmlFor="nombre" className="etiqueta-formulario-editar">
@@ -403,9 +405,9 @@ const ModalEditarCliente = ({ estaAbierto, cliente, alCerrar, alGuardar }) => {
               {guardando ? 'Guardando...' : 'Guardar'}
             </button>
           </div>
-        </form>
+        </Form>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 

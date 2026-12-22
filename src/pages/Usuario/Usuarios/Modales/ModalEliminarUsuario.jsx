@@ -1,5 +1,6 @@
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
 import { mostrarAviso } from '../../../../utils/dialogos.js';
-import React, { useState } from "react";
+import { useState } from 'react';
 import { AlertTriangle, X, Trash2 } from "lucide-react";
 import "./ModalEliminarUsuario.css";
 
@@ -87,7 +88,7 @@ const ModalEliminarUsuario = ({ usuario, alConfirmar }) => {
   }`.trim();
 
   return (
-    <div className="modal-overlay-simple" onClick={manejarCancelar}>
+    <ModalShell owner="usuario-usuarios-modales-modaleliminarusuario" className="modal-overlay-simple" onClick={manejarCancelar}>
       <div
         className="modal-container-simple"
         onClick={(e) => e.stopPropagation()}
@@ -141,7 +142,7 @@ const ModalEliminarUsuario = ({ usuario, alConfirmar }) => {
           </button>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 export default ModalEliminarUsuario;

@@ -1,3 +1,3 @@
-.editar-lead-grid{align-items:start}
-.editar-lead-grid>*{min-width:0}
-.editar-lead-grid .nuevo-cliente-custom{margin:0;min-width:0}
+:where([data-ui-component="ventas-clientes-modales-modaleditarlead"]) .editar-lead-grid{align-items:start}
+:where([data-ui-component="ventas-clientes-modales-modaleditarlead"]) .editar-lead-grid>*{min-width:0}
+:where([data-ui-component="ventas-clientes-modales-modaleditarlead"]) .editar-lead-grid .nuevo-cliente-custom{margin:0;min-width:0}

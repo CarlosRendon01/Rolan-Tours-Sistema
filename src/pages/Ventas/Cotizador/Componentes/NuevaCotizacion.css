@@ -1,4 +1,4 @@
-.btn-eliminar-extra {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .btn-eliminar-extra {
   background: none;
   border: none;
   color: #e74c3c;
@@ -7,11 +7,11 @@
   font-size: 1rem;
 }
 
-.btn-eliminar-extra:hover {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .btn-eliminar-extra:hover {
   color: #c0392b;
 }
 
-.cotizacion-boton-agregar {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .cotizacion-boton-agregar {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -28,45 +28,33 @@
   white-space: nowrap;
 }
 
-.cotizacion-boton-agregar:hover {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .cotizacion-boton-agregar:hover {
   transform: translateY(-1px);
   box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
   background: linear-gradient(135deg, #059669, #047857);
 }
 
-.cotizacion-boton-agregar:active {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .cotizacion-boton-agregar:active {
   transform: translateY(0);
   box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
 }
 
-.cotizacion-boton-agregar svg {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .cotizacion-boton-agregar svg {
   transition: transform 0.3s ease;
   width: 18px;
   height: 18px;
 }
 
-.cotizacion-boton-agregar:hover svg {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .cotizacion-boton-agregar:hover svg {
   transform: rotate(180deg);
 }
 
-.cotizacion-boton-agregar:active svg {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .cotizacion-boton-agregar:active svg {
   transform: rotate(360deg);
 }
 
 /* Modal */
-.modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(4px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 9999;
-  padding: 1rem;
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .modal-overlay {
   animation: fadeIn 0.2s ease-out;
 }
 
@@ -80,7 +68,7 @@
   }
 }
 
-.modal-contenido {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .modal-contenido {
   background: white !important;
   border-radius: 16px !important;
   width: 90% !important;
@@ -94,7 +82,7 @@
   transform: scale(0.85) !important;
 }
 
-.header-formulario {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .header-formulario {
   padding: 1.75rem 2.5rem;
   border-bottom: 1px solid #e5e7eb;
   background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
@@ -103,7 +91,7 @@
   flex-shrink: 0;
 }
 
-.header-formulario h2 {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .header-formulario h2 {
   margin: 0;
   text-align: center;
   color: white;
@@ -112,7 +100,7 @@
   letter-spacing: -0.5px;
 }
 
-.cotizacion-tabs {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .cotizacion-tabs {
   display: flex;
   background: linear-gradient(to bottom, #f8fafc 0%, #ffffff 100%);
   border-bottom: 1px solid #e5e7eb;
@@ -124,26 +112,26 @@
   scrollbar-color: #cbd5e1 #f1f5f9;
 }
 
-.cotizacion-tabs::-webkit-scrollbar {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .cotizacion-tabs::-webkit-scrollbar {
   height: 8px;
   width: 8px;
 }
 
-.cotizacion-tabs::-webkit-scrollbar-track {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .cotizacion-tabs::-webkit-scrollbar-track {
   background: #f1f5f9;
   border-radius: 4px;
 }
 
-.cotizacion-tabs::-webkit-scrollbar-thumb {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .cotizacion-tabs::-webkit-scrollbar-thumb {
   background: #cbd5e1;
   border-radius: 4px;
 }
 
-.cotizacion-tabs::-webkit-scrollbar-thumb:hover {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .cotizacion-tabs::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
 
-.cotizacion-tab-button {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .cotizacion-tab-button {
   flex: 1;
   min-width: fit-content;
   display: flex;
@@ -161,17 +149,17 @@
   white-space: nowrap;
 }
 
-.cotizacion-tab-button:hover:not(.active) {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .cotizacion-tab-button:hover:not(.active) {
   background: rgba(59, 130, 246, 0.05);
   color: #475569;
 }
 
-.cotizacion-tab-button.active {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .cotizacion-tab-button.active {
   color: #2563eb;
   background: white;
 }
 
-.cotizacion-tab-button.active::after {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .cotizacion-tab-button.active::after {
   content: "";
   position: absolute;
   bottom: -1px;
@@ -182,7 +170,7 @@
   border-radius: 3px 3px 0 0;
 }
 
-.formulario-cotizacion {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .formulario-cotizacion {
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -190,7 +178,7 @@
   overflow: hidden;
 }
 
-.paso-contenido {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .paso-contenido {
   flex: 1;
   overflow-y: auto;
   padding: 2rem;
@@ -199,26 +187,26 @@
   flex-direction: column;
 }
 
-.paso-contenido::-webkit-scrollbar {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .paso-contenido::-webkit-scrollbar {
   width: 6px;
 }
 
-.paso-contenido::-webkit-scrollbar-track {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .paso-contenido::-webkit-scrollbar-track {
   background: #f1f5f9;
   border-radius: 3px;
 }
 
-.paso-contenido::-webkit-scrollbar-thumb {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .paso-contenido::-webkit-scrollbar-thumb {
   background: #cbd5e1;
   border-radius: 3px;
 }
 
-.paso-contenido::-webkit-scrollbar-thumb:hover {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .paso-contenido::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
 
 /* Labels y campos */
-.formulario-cotizacion label {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .formulario-cotizacion label {
   font-weight: 600;
   font-size: 0.875rem;
   color: #475569;
@@ -227,9 +215,9 @@
   position: relative;
 }
 
-.formulario-cotizacion input,
-.formulario-cotizacion textarea,
-.formulario-cotizacion select {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .formulario-cotizacion input,
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .formulario-cotizacion textarea,
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .formulario-cotizacion select {
   width: 100%;
   padding: 0.75rem 1rem;
   border-radius: 10px;
@@ -243,26 +231,26 @@
   font-family: inherit;
 }
 
-.formulario-cotizacion input:hover,
-.formulario-cotizacion textarea:hover,
-.formulario-cotizacion select:hover {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .formulario-cotizacion input:hover,
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .formulario-cotizacion textarea:hover,
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .formulario-cotizacion select:hover {
   border-color: #9ca3af;
 }
 
-.formulario-cotizacion input:focus,
-.formulario-cotizacion textarea:focus,
-.formulario-cotizacion select:focus {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .formulario-cotizacion input:focus,
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .formulario-cotizacion textarea:focus,
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .formulario-cotizacion select:focus {
   border-color: #2563eb;
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
   background-color: white;
 }
 
-.formulario-cotizacion textarea {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .formulario-cotizacion textarea {
   resize: vertical;
   min-height: 100px;
 }
 
-.formulario-cotizacion select {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .formulario-cotizacion select {
   cursor: pointer;
   background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
   background-position: right 12px center;
@@ -274,38 +262,38 @@
   appearance: none;
 }
 
-.formulario-cotizacion input:read-only,
-.formulario-cotizacion input:disabled,
-.formulario-cotizacion textarea:disabled,
-.formulario-cotizacion select:disabled {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .formulario-cotizacion input:read-only,
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .formulario-cotizacion input:disabled,
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .formulario-cotizacion textarea:disabled,
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .formulario-cotizacion select:disabled {
   background-color: #f9fafb;
   color: #6b7280;
   cursor: not-allowed;
   border-color: #e5e7eb;
 }
 
-.formulario-cotizacion input:not(.campo-error):valid:not(:placeholder-shown),
-.formulario-cotizacion select:not(.campo-error):valid {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .formulario-cotizacion input:not(.campo-error):valid:not(:placeholder-shown),
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .formulario-cotizacion select:not(.campo-error):valid {
   border-color: #10b981;
 }
 
-.fila {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .fila {
   display: flex;
   gap: 1rem;
   justify-content: space-between;
 }
 
-.fila label {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .fila label {
   flex: 1;
 }
 
-.required {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .required {
   color: #ef4444;
   font-weight: 600;
   margin-left: 2px;
 }
 
-.mensaje-error {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .mensaje-error {
   display: flex;
   align-items: center;
   gap: 0.375rem;
@@ -319,7 +307,7 @@
   border-radius: 6px;
 }
 
-.icono-error {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .icono-error {
   font-size: 0.75rem;
   color: white;
   font-weight: bold;
@@ -333,17 +321,17 @@
   flex-shrink: 0;
 }
 
-.campo-error {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .campo-error {
   border-color: #ef4444 !important;
   background-color: #fef2f2 !important;
 }
 
-.campo-error:focus {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .campo-error:focus {
   border-color: #ef4444 !important;
   box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
 }
 
-.botones-navegacion {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .botones-navegacion {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -355,12 +343,12 @@
   margin-top: auto;
 }
 
-.botones-derecha {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .botones-derecha {
   display: flex;
   gap: 1rem;
 }
 
-.formulario-cotizacion button {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .formulario-cotizacion button {
   padding: 0.875rem 2rem;
   border: none;
   border-radius: 10px;
@@ -372,58 +360,58 @@
   white-space: nowrap;
 }
 
-.btn-siguiente,
-.btn-guardar {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .btn-siguiente,
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .btn-guardar {
   background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
   color: white;
   box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
 }
 
-.btn-siguiente:hover,
-.btn-guardar:hover {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .btn-siguiente:hover,
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .btn-guardar:hover {
   background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
   transform: translateY(-1px);
   box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
 }
 
-.btn-siguiente:active,
-.btn-guardar:active {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .btn-siguiente:active,
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .btn-guardar:active {
   transform: translateY(0);
 }
 
-.btn-anterior {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .btn-anterior {
   background-color: white;
   color: #374151;
   border: 2px solid #e5e7eb;
 }
 
-.btn-anterior:hover {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .btn-anterior:hover {
   background-color: #f9fafb;
   border-color: #cbd5e1;
   transform: translateY(-1px);
 }
 
-.btn-cancelar {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .btn-cancelar {
   background-color: white;
   color: #dc2626;
   border: 2px solid #dc2626;
 }
 
-.btn-cancelar:hover {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .btn-cancelar:hover {
   background-color: #dc2626;
   color: white;
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
 }
 
-.extras-grid {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .extras-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
   margin-bottom: 1.5rem;
 }
 
-.extras-seleccionados {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .extras-seleccionados {
   margin-top: 1.5rem;
   padding: 1.25rem;
   background: white;
@@ -431,20 +419,20 @@
   border: 2px solid #e5e7eb;
 }
 
-.extras-seleccionados h4 {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .extras-seleccionados h4 {
   margin: 0 0 1rem 0;
   color: #1e40af;
   font-size: 1rem;
   font-weight: 700;
 }
 
-.extras-lista {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .extras-lista {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
 }
 
-.extra-item {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .extra-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -455,14 +443,14 @@
   gap: 0.5rem;
 }
 
-.extra-tipo {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .extra-tipo {
   font-weight: 700;
   color: #475569;
   text-transform: capitalize;
   flex-shrink: 0;
 }
 
-.extra-valor {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .extra-valor {
   color: #2563eb;
   font-weight: 600;
   flex: 1;
@@ -471,13 +459,13 @@
   white-space: nowrap;
 }
 
-.extra-costo {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .extra-costo {
   color: #059669;
   font-weight: 700;
   flex-shrink: 0;
 }
 
-.extras-vacio {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .extras-vacio {
   text-align: center;
   color: #9ca3af;
   font-size: 0.875rem;
@@ -486,114 +474,111 @@
   margin: 0;
 }
 
-.total-container {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .total-container {
   margin-top: 1.5rem;
   padding-top: 1.5rem;
   border-top: 2px solid #e5e7eb;
 }
 
-.total-container label {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .total-container label {
   margin-bottom: 1rem;
 }
 
-.total-container input {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .total-container input {
   font-size: 1.25rem;
   font-weight: 700;
   color: #059669;
 }
 
 @media screen and (max-width: 768px) {
-  .modal-contenido {
+  :where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .modal-contenido {
     max-width: 95%;
     margin: 0.5rem;
   }
 
-  .header-formulario {
+  :where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .header-formulario {
     padding: 1.25rem 1.5rem;
   }
 
-  .header-formulario h2 {
+  :where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .header-formulario h2 {
     font-size: 1.25rem;
   }
 
-  .cotizacion-tab-button {
+  :where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .cotizacion-tab-button {
     padding: 0.75rem;
     font-size: 0.75rem;
   }
 
-  .paso-contenido {
+  :where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .paso-contenido {
     padding: 1.5rem;
   }
 
-  .fila {
+  :where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .fila {
     flex-direction: column;
     gap: 0;
   }
 
-  .botones-navegacion {
+  :where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .botones-navegacion {
     padding: 1.25rem 1.5rem;
     flex-direction: column-reverse;
   }
 
-  .botones-derecha {
+  :where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .botones-derecha {
     width: 100%;
     justify-content: space-between;
   }
 
-  .formulario-cotizacion button {
+  :where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .formulario-cotizacion button {
     flex: 1;
     min-width: auto;
   }
 
-  .extras-grid {
+  :where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .extras-grid {
     grid-template-columns: 1fr;
   }
 }
 
 @media screen and (max-width: 480px) {
-  .modal-overlay {
-    padding: 0;
-  }
 
-  .modal-contenido {
+  :where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .modal-contenido {
     max-height: 100vh;
     border-radius: 0;
     margin: 0;
     width: 100%;
   }
 
-  .header-formulario {
+  :where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .header-formulario {
     border-top-left-radius: 0;
     border-top-right-radius: 0;
     padding: 1rem 1.25rem;
   }
 
-  .header-formulario h2 {
+  :where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .header-formulario h2 {
     font-size: 1.125rem;
   }
 
-  .cotizacion-tab-button {
+  :where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .cotizacion-tab-button {
     padding: 0.625rem 0.5rem;
     font-size: 0.7rem;
   }
 
-  .paso-contenido {
+  :where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .paso-contenido {
     padding: 1.25rem;
   }
 
-  .botones-navegacion {
+  :where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .botones-navegacion {
     padding: 1rem 1.25rem;
   }
 }
 
 /* Toggle modo viaje */
-.modo-viaje-toggle {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .modo-viaje-toggle {
   display: flex;
   gap: 8px;
   margin: 12px 0;
 }
 
-.btn-modo {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .btn-modo {
   flex: 1;
   padding: 8px 16px;
   border: 2px solid #e2e8f0;
@@ -604,7 +589,7 @@
   transition: all 0.2s;
 }
 
-.btn-modo.active {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .btn-modo.active {
   border-color: #2563eb;
   background: #eff6ff;
   color: #2563eb;
@@ -612,41 +597,41 @@
 }
 
 /* Stops itinerario */
-.stops-container {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .stops-container {
   display: flex;
   flex-direction: column;
   gap: 12px;
   margin: 12px 0;
 }
 
-.stop-item {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .stop-item {
   border: 1px solid #e2e8f0;
   border-radius: 8px;
   padding: 12px;
   background: #f8fafc;
 }
 
-.stop-header {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .stop-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 10px;
 }
 
-.stop-numero {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .stop-numero {
   font-weight: 600;
   color: #2563eb;
   font-size: 0.9rem;
 }
 
-.btn-eliminar-stop {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .btn-eliminar-stop {
   background: none;
   border: none;
   cursor: pointer;
   font-size: 0.85rem;
 }
 
-.btn-agregar-stop {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .btn-agregar-stop {
   width: 100%;
   padding: 10px;
   border: 2px dashed #2563eb;
@@ -660,12 +645,12 @@
   transition: background 0.2s;
 }
 
-.btn-agregar-stop:hover {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .btn-agregar-stop:hover {
   background: #eff6ff;
 }
 
 /* Desglose */
-.desglose-container {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .desglose-container {
   border: 1px solid #e2e8f0;
   border-radius: 8px;
   padding: 16px;
@@ -673,34 +658,34 @@
   background: #f8fafc;
 }
 
-.desglose-container h4 {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .desglose-container h4 {
   font-size: 1rem;
   font-weight: 700;
   margin-bottom: 8px;
   color: #1e293b;
 }
 
-.desglose-vehiculo {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .desglose-vehiculo {
   font-size: 0.9rem;
   color: #2563eb;
   margin-bottom: 4px;
 }
 
-.desglose-info {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .desglose-info {
   font-size: 0.85rem;
   color: #64748b;
   margin-bottom: 12px;
 }
 
-.desglose-items,
-.desglose-totales {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .desglose-items,
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .desglose-totales {
   display: flex;
   flex-direction: column;
   gap: 4px;
   margin-bottom: 12px;
 }
 
-.desglose-item {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .desglose-item {
   display: flex;
   justify-content: space-between;
   font-size: 0.9rem;
@@ -709,23 +694,23 @@
   color: #475569;
 }
 
-.desglose-item.total {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .desglose-item.total {
   font-weight: 700;
   font-size: 1rem;
   color: #1e293b;
   border-bottom: none;
 }
 
-.desglose-ajustes {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .desglose-ajustes {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
   margin-bottom: 12px;
 }
 
-.formulario-cotizacion label div input,
-.formulario-cotizacion label div gmp-place-autocomplete,
-.paso-contenido label div input {
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .formulario-cotizacion label div input,
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .formulario-cotizacion label div gmp-place-autocomplete,
+:where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .paso-contenido label div input {
   color: #000000;
   background-color: #ffffff;
 }

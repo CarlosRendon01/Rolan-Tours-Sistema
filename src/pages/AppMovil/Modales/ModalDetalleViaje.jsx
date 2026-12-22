@@ -1,3 +1,4 @@
+import ModalShell from "../../../components/ui/ModalShell.jsx";
 import React, { useState, useEffect } from 'react';
 
 // ─── Estilos ─────────────────────────────────────────────────────────────────
@@ -369,7 +370,7 @@ export const ModalDetalleViaje = ({ visible, viaje, onClose, onCalificar }) => {
   return (
     <>
       <style>{css}</style>
-      <div className="mdv-overlay" onClick={onClose}>
+      <ModalShell owner="appmovil-modales-modaldetalleviaje" className="mdv-overlay" onClick={onClose}>
         <div className="mdv-modal" onClick={e => e.stopPropagation()} role="dialog" aria-modal="true">
 
           {/* Header */}
@@ -686,7 +687,7 @@ export const ModalDetalleViaje = ({ visible, viaje, onClose, onCalificar }) => {
           )}
 
         </div>
-      </div>
+      </ModalShell>
 
       {/* Lightbox */}
       {fotoSeleccionada && (

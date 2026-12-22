@@ -1,4 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import { useMemo } from 'react';
+import Select from "../../../../components/ui/Select.jsx";
+import DataTable from "../../../../components/ui/DataTable.jsx";
+import { useState } from 'react';
 import { Search, Edit, Eye, ChevronLeft, ChevronRight, Trash2, Truck, BarChart3, Plus } from 'lucide-react';
 import './TablaVehiculos.css';
 
@@ -15,38 +18,25 @@ const TablaVehiculos = ({
   const [paginaActual, setPaginaActual] = useState(1);
   const [registrosPorPagina, setRegistrosPorPagina] = useState(10);
   const [terminoBusqueda, setTerminoBusqueda] = useState('');
-  const [puntosCarga, setPuntosCarga] = useState('');
+
   const [rolUsuario] = useState(localStorage.getItem('rol') || '');
   const [permisos] = useState(localStorage.getItem('permisos') || '');
 
-  useEffect(() => {
-    if (cargando) {
-      const interval = setInterval(() => {
-        setPuntosCarga(prev => {
-          if (prev === '...') return '';
-          return prev + '.';
-        });
-      }, 500);
 
-      return () => clearInterval(interval);
-    } else {
-      setPuntosCarga('');
-    }
-  }, [cargando]);
 
-  const vehiculosFiltrados = vehiculos.filter(vehiculo => {
+  const vehiculosFiltrados = useMemo(() => vehiculos.filter(vehiculo => {
     const busqueda = terminoBusqueda.toLowerCase();
     return (
       vehiculo.nombre.toLowerCase().includes(busqueda) ||
       vehiculo.id.toString().includes(busqueda)
     );
-  });
+  }), [vehiculos, terminoBusqueda]);
 
   const totalRegistros = vehiculosFiltrados.length;
   const totalPaginas = Math.ceil(totalRegistros / registrosPorPagina);
   const indiceInicio = (paginaActual - 1) * registrosPorPagina;
   const indiceFin = indiceInicio + registrosPorPagina;
-  const vehiculosPaginados = vehiculosFiltrados.slice(indiceInicio, indiceFin);
+  const vehiculosPaginados = useMemo(() => vehiculosFiltrados.slice(indiceInicio, indiceFin), [vehiculosFiltrados, indiceInicio, indiceFin]);
 
   const totalVehiculos = vehiculos.length;
   const promedioRendimiento = vehiculos.length > 0
@@ -144,7 +134,7 @@ const TablaVehiculos = ({
       <div className="vehiculos-controles">
         <div className="vehiculos-control-registros">
           <label htmlFor="registros">Mostrar</label>
-          <select
+          <Select
             id="registros"
             value={registrosPorPagina}
             onChange={manejarCambioRegistros}
@@ -154,7 +144,7 @@ const TablaVehiculos = ({
             <option value={10}>10</option>
             <option value={25}>25</option>
             <option value={50}>50</option>
-          </select>
+          </Select>
           <span>registros</span>
         </div>
 
@@ -188,7 +178,7 @@ const TablaVehiculos = ({
 
       {cargando ? (
         <div className="vehiculos-contenedor-tabla">
-          <table className="vehiculos-tabla">
+          <DataTable className="vehiculos-tabla">
             <thead>
               <tr className="vehiculos-fila-encabezado">
                 <th>ID</th>
@@ -204,11 +194,11 @@ const TablaVehiculos = ({
             <tbody>
               <tr>
                 <td colSpan="8" className="vehiculos-mensaje-cargando">
-                  Cargando la información de los vehículos{puntosCarga}
+                  Cargando la información de los vehículos{'…'}
                 </td>
               </tr>
             </tbody>
-          </table>
+          </DataTable>
         </div>
       ) : vehiculosPaginados.length === 0 ? (
         <div className="vehiculos-estado-vacio">
@@ -225,7 +215,7 @@ const TablaVehiculos = ({
       ) : (
         <>
           <div className="vehiculos-contenedor-tabla">
-            <table className="vehiculos-tabla">
+            <DataTable className="vehiculos-tabla">
               <thead>
                 <tr className="vehiculos-fila-encabezado">
                   <th>ID</th>
@@ -325,7 +315,7 @@ const TablaVehiculos = ({
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </DataTable>
           </div>
 
           <div className="vehiculos-pie-tabla">

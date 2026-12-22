@@ -1,11 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import { lazyDialog } from "../../../components/ui/lazyDialog.jsx";
+import { useState, useEffect } from 'react';
 import axios from 'axios';
 import TablaHospedaje from './Componentes/TablaHospedaje';
-import PrincipalComponente from '../../Generales/Componentes/PrincipalComponente';
+
 import './HospedajePrincipal.css';
-import ModalAgregarHospedaje from './ModalesHospedaje/ModalAgregarHospedaje';
-import ModalVerHospedaje from './ModalesHospedaje/ModalVerHospedaje';
-import ModalEditarHospedaje from './ModalesHospedaje/ModalEditarHospedaje';
+const ModalAgregarHospedaje = lazyDialog(() => import("./ModalesHospedaje/ModalAgregarHospedaje"));
+const ModalVerHospedaje = lazyDialog(() => import("./ModalesHospedaje/ModalVerHospedaje"));
+const ModalEditarHospedaje = lazyDialog(() => import("./ModalesHospedaje/ModalEditarHospedaje"));
 import { modalEliminarHospedaje } from './ModalesHospedaje/ModalEliminarHospedaje';
 import { API_CONFIG } from "../../../config/api";
 
@@ -127,7 +128,7 @@ const HospedajePrincipal = () => {
                 else if (value instanceof File) {
                     formData.append(key, value);
                 }
-                else if (value !== null && val1ue !== undefined && value !== '') {
+                else if (value !== null && value !== undefined && value !== '') {
                     formData.append(key, value);
                 }
             });
@@ -196,7 +197,7 @@ const HospedajePrincipal = () => {
 
     if (error) {
         return (
-            <PrincipalComponente>
+            <>
                 <div className="hospedaje-error-container">
                     <div className="hospedaje-error-box">
                         <h2 className="hospedaje-error-title">
@@ -213,12 +214,12 @@ const HospedajePrincipal = () => {
                         </button>
                     </div>
                 </div>
-            </PrincipalComponente>
+            </>
         );
     }
 
     return (
-        <PrincipalComponente>
+        <>
             <div className="hospedaje-principal">
                 <TablaHospedaje
                     hospedajes={hospedajes}
@@ -254,7 +255,7 @@ const HospedajePrincipal = () => {
                     />
                 )}
             </div>
-        </PrincipalComponente>
+        </>
     );
 };
 

@@ -1,15 +1,4 @@
-.mvc-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(4px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-overlay {
   animation: mvcFadeIn 0.2s ease;
 }
 
@@ -23,7 +12,7 @@
   }
 }
 
-.mvc-contenido {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-contenido {
   background: white;
   border-radius: 16px;
   max-width: 1200px;
@@ -49,7 +38,7 @@
   }
 }
 
-.mvc-header {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-header {
   padding: 2rem;
   border-bottom: 1px solid #006eff;
   display: flex;
@@ -61,34 +50,34 @@
   border-top-right-radius: 12px;
 }
 
-.mvc-header-contenido {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-header-contenido {
   display: flex;
   align-items: center;
   gap: 1rem;
 }
 
-.mvc-icono-header {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-icono-header {
   color: #ffffff ;
   background: rgba(255, 255, 255, 0.2) ;
   padding: 12px;
   border-radius: 12px;
 }
 
-.mvc-header-contenido h2 {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-header-contenido h2 {
   margin: 0;
   font-size: 1.5rem;
   color: #ffffff ;
   font-weight: 700;
 }
 
-.mvc-subtitulo {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-subtitulo {
   color: #e2e8f0 ;
   font-size: 0.9rem;
   margin: 0.25rem 0 0 0;
   font-weight: 500;
 }
 
-.mvc-btn-cerrar {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-btn-cerrar {
   background: #f1f5f9;
   border: none;
   width: 40px;
@@ -102,48 +91,48 @@
   color: #64748b;
 }
 
-.mvc-btn-cerrar:hover {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-btn-cerrar:hover {
   background: #e2e8f0;
   color: #1e293b;
 }
 
-.mvc-body {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-body {
   padding: 2rem;
   overflow-y: auto;
   flex: 1;
 }
 
-.mvc-body::-webkit-scrollbar {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-body::-webkit-scrollbar {
   width: 8px;
 }
 
-.mvc-body::-webkit-scrollbar-track {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-body::-webkit-scrollbar-track {
   background: #f1f5f9;
 }
 
-.mvc-body::-webkit-scrollbar-thumb {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-body::-webkit-scrollbar-thumb {
   background: #cbd5e1;
   border-radius: 4px;
 }
 
-.mvc-body::-webkit-scrollbar-thumb:hover {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-body::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
 
-.mvc-contenido-principal {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-contenido-principal {
   display: grid;
   grid-template-columns: 1fr 380px;
   gap: 2rem;
   margin-bottom: 2rem;
 }
 
-.mvc-columna-izquierda {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-columna-izquierda {
   display: flex;
   flex-direction: column;
   gap: 2rem;
 }
 
-.mvc-coordinador-hero {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-coordinador-hero {
   background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
   border-radius: 16px;
   padding: 2rem;
@@ -157,7 +146,7 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
 }
 
-.mvc-coordinador-hero::before {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-coordinador-hero::before {
   content: '';
   position: absolute;
   top: -50%;
@@ -167,31 +156,31 @@
   border-radius: 50%;
 }
 
-.mvc-coordinador-hero-content {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-coordinador-hero-content {
   position: relative;
   z-index: 1;
 }
 
-.mvc-coordinador-titulo {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-coordinador-titulo {
   font-size: 1.75rem;
   font-weight: 700;
   margin: 0 0 0.5rem 0;
   color: #353232 !important;
 }
 
-.mvc-coordinador-subtitulo {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-coordinador-subtitulo {
   color: #313233;
   font-size: 1rem;
   margin: 0 0 2rem 0;
 }
 
-.mvc-specs-grid {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-specs-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
 }
 
-.mvc-coordinador-imagen-container {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-coordinador-imagen-container {
   position: relative;
   z-index: 1;
   display: flex;
@@ -203,7 +192,7 @@
   border: 2px solid rgba(59, 57, 57, 0.1);
 }
 
-.mvc-coordinador-foto {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-coordinador-foto {
   width: 100%;
   height: auto;
   max-height: 250px;
@@ -212,7 +201,7 @@
   filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
 }
 
-.mvc-coordinador-sin-foto {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-coordinador-sin-foto {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -224,17 +213,17 @@
   padding: 2rem;
 }
 
-.mvc-coordinador-sin-foto svg {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-coordinador-sin-foto svg {
   opacity: 0.5;
 }
 
-.mvc-spec-item {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-spec-item {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
 }
 
-.mvc-spec-label {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-spec-label {
   color: #696a6d;
   font-size: 0.75rem;
   text-transform: uppercase;
@@ -242,17 +231,17 @@
   font-weight: 600;
 }
 
-.mvc-spec-valor {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-spec-valor {
   color: rgb(56, 52, 52);
   font-size: 1.25rem;
   font-weight: 700;
 }
 
-.mvc-seccion-detalles {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-seccion-detalles {
   margin-bottom: 2rem;
 }
 
-.mvc-titulo-seccion {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-titulo-seccion {
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -264,17 +253,17 @@
   border-bottom: 2px solid #e2e8f0;
 }
 
-.mvc-titulo-seccion svg {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-titulo-seccion svg {
   color: #3b82f6;
 }
 
-.mvc-detalles-grid {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-detalles-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
 }
 
-.mvc-detalle-item {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-detalle-item {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 12px;
@@ -282,20 +271,20 @@
   transition: all 0.2s;
 }
 
-.mvc-detalle-item:hover {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-detalle-item:hover {
   background: white;
   border-color: #cbd5e1;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
 }
 
-.mvc-detalle-header {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-detalle-header {
   display: flex;
   align-items: center;
   gap: 0.75rem;
   margin-bottom: 0.5rem;
 }
 
-.mvc-detalle-icono {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-detalle-icono {
   width: 36px;
   height: 36px;
   background: white;
@@ -307,7 +296,7 @@
   flex-shrink: 0;
 }
 
-.mvc-detalle-label {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-detalle-label {
   font-size: 0.8rem;
   color: #64748b;
   font-weight: 600;
@@ -315,7 +304,7 @@
   letter-spacing: 0.3px;
 }
 
-.mvc-detalle-valor {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-detalle-valor {
   font-size: 1.1rem;
   color: #1e293b;
   font-weight: 700;
@@ -323,17 +312,17 @@
   margin-top: 0.25rem;
 }
 
-.mvc-detalle-valor.destacado {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-detalle-valor.destacado {
   color: #3b82f6;
 }
 
-.mvc-columna-derecha {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-columna-derecha {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
 }
 
-.mvc-card-estadistica {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-card-estadistica {
   background: white;
   border: 1px solid #e2e8f0;
   border-radius: 16px;
@@ -341,7 +330,7 @@
   box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
 }
 
-.mvc-card-header {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-card-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -350,7 +339,7 @@
   border-bottom: 1px solid #f1f5f9;
 }
 
-.mvc-card-titulo {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-card-titulo {
   font-size: 0.85rem;
   font-weight: 700;
   color: #64748b;
@@ -359,17 +348,17 @@
   margin: 0;
 }
 
-.mvc-card-icono {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-card-icono {
   color: #94a3b8;
 }
 
-.mvc-telefonos-lista {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-telefonos-lista {
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
 
-.mvc-telefono-item {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-telefono-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -378,13 +367,13 @@
   border-radius: 10px;
 }
 
-.mvc-telefono-label {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-telefono-label {
   font-size: 0.9rem;
   color: #64748b;
   font-weight: 600;
 }
 
-.mvc-telefono-valor {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-telefono-valor {
   font-size: 1rem;
   color: #1e293b;
   font-weight: 700;
@@ -393,7 +382,7 @@
   gap: 0.5rem;
 }
 
-.mvc-badge-certificacion {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-badge-certificacion {
   padding: 0.5rem 1rem;
   border-radius: 8px;
   font-size: 0.85rem;
@@ -405,23 +394,23 @@
   gap: 0.5rem;
 }
 
-.mvc-badge-certificacion.certificado {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-badge-certificacion.certificado {
   background: #dcfce7;
   color: #166534;
 }
 
-.mvc-badge-certificacion.no-certificado {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-badge-certificacion.no-certificado {
   background: #fee2e2;
   color: #991b1b;
 }
 
-.mvc-costo-container {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-costo-container {
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
 
-.mvc-costo-item {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-costo-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -430,25 +419,25 @@
   border-radius: 10px;
 }
 
-.mvc-costo-label {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-costo-label {
   font-size: 0.9rem;
   color: #64748b;
   font-weight: 600;
 }
 
-.mvc-costo-valor {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-costo-valor {
   font-size: 1.25rem;
   color: #10b981;
   font-weight: 700;
 }
 
-.mvc-documentos-grid {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-documentos-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
 }
 
-.mvc-documento-item {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-documento-item {
   background: #f8fafc;
   border: 2px dashed #cbd5e1;
   border-radius: 12px;
@@ -461,30 +450,30 @@
   transition: all 0.2s;
 }
 
-.mvc-documento-item:hover {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-documento-item:hover {
   background: white;
   border-color: #3b82f6;
   border-style: solid;
 }
 
-.mvc-documento-item svg {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-documento-item svg {
   color: #64748b;
 }
 
-.mvc-documento-item span {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-documento-item span {
   font-size: 0.9rem;
   color: #475569;
   font-weight: 600;
 }
 
-.mvc-botones-documento {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-botones-documento {
   display: flex;
   gap: 8px;
   width: 100%;
   margin-top: 8px;
 }
 
-.mvc-btn-descargar {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-btn-descargar {
   padding: 8px 14px;
   border: none;
   border-radius: 8px;
@@ -499,29 +488,29 @@
   flex: 1;
 }
 
-.mvc-btn-ver {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-btn-ver {
   background: #3b82f6;
   color: white;
 }
 
-.mvc-btn-ver:hover {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-btn-ver:hover {
   background: #2563eb;
   transform: translateY(-2px);
   box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
 }
 
-.mvc-btn-download {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-btn-download {
   background: #10b981;
   color: white;
 }
 
-.mvc-btn-download:hover {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-btn-download:hover {
   background: #059669;
   transform: translateY(-2px);
   box-shadow: 0 4px 8px rgba(16, 185, 129, 0.3);
 }
 
-.mvc-sin-documentos {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-sin-documentos {
   grid-column: 1 / -1;
   text-align: center;
   color: #94a3b8;
@@ -529,7 +518,7 @@
   padding: 2rem;
 }
 
-.mvc-comentarios-box {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-comentarios-box {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 12px;
@@ -539,7 +528,7 @@
   font-size: 0.95rem;
 }
 
-.mvc-footer {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-footer {
   padding: 1.5rem 2rem;
   border-top: 1px solid #e2e8f0;
   display: flex;
@@ -547,7 +536,7 @@
   background: #f8fafc;
 }
 
-.mvc-btn-cerrar-footer {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-btn-cerrar-footer {
   padding: 0.75rem 2rem;
   background: white;
   color: #475569;
@@ -559,63 +548,63 @@
   transition: all 0.2s;
 }
 
-.mvc-btn-cerrar-footer:hover {
+:where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-btn-cerrar-footer:hover {
   background: #ec150d;
   border-color: #cbd5e1;
   color: #ffffff;
 }
 
 @media (max-width: 1024px) {
-  .mvc-contenido-principal {
+  :where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-contenido-principal {
     grid-template-columns: 1fr;
   }
 
-  .mvc-coordinador-hero {
+  :where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-coordinador-hero {
     grid-template-columns: 1fr 250px;
   }
 
-  .mvc-columna-derecha {
+  :where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-columna-derecha {
     grid-template-columns: repeat(2, 1fr);
     display: grid;
   }
 }
 
 @media (max-width: 768px) {
-  .mvc-contenido {
+  :where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-contenido {
     width: 100%;
     max-height: 100vh;
     border-radius: 0;
   }
 
-  .mvc-header {
+  :where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-header {
     padding: 1.5rem;
   }
 
-  .mvc-body {
+  :where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-body {
     padding: 1.5rem;
   }
 
-  .mvc-coordinador-hero {
+  :where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-coordinador-hero {
     grid-template-columns: 1fr;
   }
 
-  .mvc-coordinador-imagen-container {
+  :where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-coordinador-imagen-container {
     order: -1;
   }
 
-  .mvc-specs-grid {
+  :where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-specs-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .mvc-detalles-grid {
+  :where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-detalles-grid {
     grid-template-columns: 1fr;
   }
 
-  .mvc-columna-derecha {
+  :where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-columna-derecha {
     grid-template-columns: 1fr;
   }
 
-  .mvc-documentos-grid {
+  :where([data-ui-component="operaciones-coordinadores-modalescoordinadores-modalvercoordinador"]) .mvc-documentos-grid {
     grid-template-columns: 1fr;
   }
 }

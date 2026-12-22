@@ -1,3 +1,5 @@
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
+import Form from "../../../../components/ui/Form.jsx";
 import { useState, useCallback } from 'react';
 import { X, Save, User, FileText, Image, Phone, Mail, Calendar, CreditCard } from 'lucide-react';
 import Swal from 'sweetalert2';
@@ -516,7 +518,7 @@ const ModalAgregarOperador = ({ onGuardar, onCerrar }) => {
 
   return (
     <div className="modal-agregar-operador-wrapper">
-      <div className="modal-agregar-overlay" onClick={onCerrar}>
+      <ModalShell owner="operaciones-operadores-modalesoperadores-modalagregaroperador" className="modal-agregar-overlay" onClick={onCerrar}>
         <div className="modal-agregar-contenido modal-agregar-xl" onClick={(e) => e.stopPropagation()}>
           <div className="modal-agregar-header">
             <h2>Agregar Nuevo Operador</h2>
@@ -562,12 +564,12 @@ const ModalAgregarOperador = ({ onGuardar, onCerrar }) => {
 
           <div className="modal-agregar-contenedor-principal">
             <div className="modal-agregar-columna-formulario">
-              <form onSubmit={handleSubmit} className="modal-agregar-form">
+              <Form onSubmit={handleSubmit} className="modal-agregar-form">
                 {seccionActiva === 'personales' && renderSeccionPersonales()}
                 {seccionActiva === 'contacto' && renderSeccionContacto()}
                 {seccionActiva === 'licencia' && renderSeccionLicencia()}
                 {seccionActiva === 'documentos' && renderSeccionDocumentos()}
-              </form>
+              </Form>
             </div>
 
             <div className="modal-agregar-columna-preview">
@@ -610,7 +612,7 @@ const ModalAgregarOperador = ({ onGuardar, onCerrar }) => {
             </div>
           </div>
         </div>
-      </div>
+      </ModalShell>
     </div>
   );
 };

@@ -1,12 +1,13 @@
+import { lazyDialog } from "../../../components/ui/lazyDialog.jsx";
 import { mostrarAviso } from '../../../utils/dialogos.js';
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from 'react';
 import axios from 'axios';
 import TablaRoles from "./TablaRoles";
-import PrincipalComponente from "../../Generales/Componentes/PrincipalComponente";
-import ModalAgregarRol from "./Modales/ModalAgregarRol";
-import ModalVerRol from "./Modales/ModalVerRoles";
-import ModalEditarRol from "./Modales/ModalEditarRol";
-import ModalEliminarRol from "./Modales/ModalEliminarRol";
+
+const ModalAgregarRol = lazyDialog(() => import("./Modales/ModalAgregarRol"));
+const ModalVerRol = lazyDialog(() => import("./Modales/ModalVerRoles"));
+const ModalEditarRol = lazyDialog(() => import("./Modales/ModalEditarRol"));
+const ModalEliminarRol = lazyDialog(() => import("./Modales/ModalEliminarRol"));
 import "./PrincipalRol.css";
 import { API_CONFIG } from "../../../config/api";
 
@@ -249,7 +250,7 @@ const RolesPrincipal = () => {
 
   if (error) {
     return (
-      <PrincipalComponente>
+      <>
         <div className="roles-error-container">
           <div className="roles-error-box">
             <h2 className="roles-error-title">
@@ -266,12 +267,12 @@ const RolesPrincipal = () => {
             </button>
           </div>
         </div>
-      </PrincipalComponente>
+      </>
     );
   }
 
   return (
-    <PrincipalComponente>
+    <>
       <div className="roles-principal">
         <TablaRoles
           roles={roles}
@@ -311,7 +312,7 @@ const RolesPrincipal = () => {
           />
         )}
       </div>
-    </PrincipalComponente>
+    </>
   );
 };
 

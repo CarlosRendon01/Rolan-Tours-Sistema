@@ -1,3 +1,4 @@
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
 import { mostrarAviso } from '../../../../utils/dialogos.js';
 import {
   X, User, Phone, Mail, Calendar, CreditCard,
@@ -139,7 +140,7 @@ const ModalVerGuia = ({ guia, onCerrar }) => {
     : (guia.idiomas ? guia.idiomas.split(',').map(i => i.trim()) : []);
 
   return (
-    <div className="mvg-overlay" onClick={onCerrar}>
+    <ModalShell owner="operaciones-guias-modalesguias-modalverguia" className="mvg-overlay" onClick={onCerrar}>
       <div className="mvg-contenido" onClick={(e) => e.stopPropagation()}>
         <div className="mvg-header">
           <div className="mvg-header-contenido">
@@ -596,7 +597,7 @@ const ModalVerGuia = ({ guia, onCerrar }) => {
           </button>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 export default ModalVerGuia;

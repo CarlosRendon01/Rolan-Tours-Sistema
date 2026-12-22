@@ -1,3 +1,6 @@
+import Select from "../../../../components/ui/Select.jsx";
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
+import Form from "../../../../components/ui/Form.jsx";
 import { useState, useEffect, useCallback } from 'react';
 import { X, Save, User, Briefcase, Image } from 'lucide-react';
 import './ModalEditarGuia.css';
@@ -445,7 +448,7 @@ const ModalEditarGuia = ({ guia, onGuardar, onCerrar }) => {
         <label htmlFor="institucion_seguro">
           Institución de Seguro <span className="meg-required">*</span>
         </label>
-        <select
+        <Select
           id="institucion_seguro"
           name="institucion_seguro"
           value={formData.institucion_seguro}
@@ -456,7 +459,7 @@ const ModalEditarGuia = ({ guia, onGuardar, onCerrar }) => {
           <option value="IMSS">IMSS</option>
           <option value="Privado">Seguro Privado</option>
           <option value="Otro">Otro</option>
-        </select>
+        </Select>
         <MensajeError nombreCampo="institucion_seguro" />
       </div>
 
@@ -543,7 +546,7 @@ const ModalEditarGuia = ({ guia, onGuardar, onCerrar }) => {
         <label htmlFor="estado_operativo">
           Estado Operativo <span className="meg-required">*</span>
         </label>
-        <select
+        <Select
           id="estado_operativo"
           name="estado_operativo"
           value={formData.estado_operativo}
@@ -551,7 +554,7 @@ const ModalEditarGuia = ({ guia, onGuardar, onCerrar }) => {
         >
           <option value="activo">Activo</option>
           <option value="inactivo">Inactivo</option>
-        </select>
+        </Select>
       </div>
 
       <div className="meg-form-group meg-form-group-full">
@@ -702,7 +705,7 @@ const ModalEditarGuia = ({ guia, onGuardar, onCerrar }) => {
   );
 
   return (
-    <div className="meg-overlay" onClick={onCerrar}>
+    <ModalShell owner="operaciones-guias-modalesguias-modaleditarguia" className="meg-overlay" onClick={onCerrar}>
       <div className="meg-contenido modal-xl" onClick={(e) => e.stopPropagation()}>
         <div className="meg-header">
           <h2>Editar Guía</h2>
@@ -738,11 +741,11 @@ const ModalEditarGuia = ({ guia, onGuardar, onCerrar }) => {
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="meg-form">
+        <Form onSubmit={handleSubmit} className="meg-form">
           {seccionActiva === 'personales' && renderSeccionPersonales()}
           {seccionActiva === 'profesionales' && renderSeccionProfesionales()}
           {seccionActiva === 'documentos' && renderSeccionDocumentos()}
-        </form>
+        </Form>
 
         <div className="meg-footer">
           <div className="meg-botones-izquierda">
@@ -763,7 +766,7 @@ const ModalEditarGuia = ({ guia, onGuardar, onCerrar }) => {
           </div>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 export default ModalEditarGuia;

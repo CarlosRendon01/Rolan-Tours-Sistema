@@ -1,4 +1,5 @@
-import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
+import { viewportStore } from './viewportStore';
+import { useState, useEffect, useMemo, useSyncExternalStore } from 'react';
 import { 
   PUNTOS_QUIEBRE,
   CONSULTAS_MEDIA,
@@ -20,154 +21,19 @@ import {
 } from './responsive.config.jsx';
 
 /**
- * Hook principal para manejo responsive - VERSIÓN MEJORADA
- * Sistema completo de detección de dispositivos con optimizaciones avanzadas
- * Incluye caché, debouncing inteligente y compatibilidad SSR
+ * Comparte una única suscripción al viewport y agrupa cambios por fotograma.
+ * Conserva la API utilizada por las pantallas y soporta renderizado sin window.
  */
 export const useResponsive = (opciones = {}) => {
-  const {
-    debounceMs = 100,
-    enableCache = true,
-    ssrFallback = { ancho: 1280, alto: 800 },
-    trackOrientation = true,
-    trackPixelRatio = true
-  } = opciones;
-
-  // Estados principales con valores SSR-friendly
-  const [dimensiones, setDimensiones] = useState(() => {
-    if (typeof window === 'undefined') return ssrFallback;
-    return {
-      ancho: window.innerWidth,
-      alto: window.innerHeight
-    };
-  });
-
-  const [orientacion, setOrientacion] = useState(() => {
-    if (typeof window === 'undefined') return 'landscape';
-    if (!trackOrientation) return null;
-    return window.innerHeight > window.innerWidth ? 'portrait' : 'landscape';
-  });
-
-  const [pixelRatio, setPixelRatio] = useState(() => {
-    if (typeof window === 'undefined') return 1;
-    if (!trackPixelRatio) return 1;
-    return window.devicePixelRatio || 1;
-  });
-
-  // Referencias para optimización
-  const timeoutRef = useRef(null);
-  const rafRef = useRef(null);
-  const ultimasDimensionesRef = useRef(dimensiones);
-  const cacheRef = useRef(new Map());
-
-  // Función de actualización optimizada con caché opcional
-  const actualizarDimensiones = useCallback(() => {
-    if (typeof window === 'undefined') return;
-    
-    const nuevasDimensiones = {
-      ancho: window.innerWidth,
-      alto: window.innerHeight
-    };
-    
-    // Registrar cambios de un píxel para respetar los cortes de las media queries.
-    const { ancho: anchoAnterior, alto: altoAnterior } = ultimasDimensionesRef.current;
-    
-    if (nuevasDimensiones.ancho === anchoAnterior &&
-        nuevasDimensiones.alto === altoAnterior) {
-      return;
-    }
-    
-    ultimasDimensionesRef.current = nuevasDimensiones;
-    setDimensiones(nuevasDimensiones);
-    
-    // Actualizar orientación si está habilitado el tracking
-    if (trackOrientation) {
-      const nuevaOrientacion = nuevasDimensiones.alto > nuevasDimensiones.ancho ? 'portrait' : 'landscape';
-      setOrientacion(prev => prev !== nuevaOrientacion ? nuevaOrientacion : prev);
-    }
-    
-    // Actualizar pixel ratio si está habilitado el tracking
-    if (trackPixelRatio) {
-      const nuevoPixelRatio = window.devicePixelRatio || 1;
-      setPixelRatio(prev => prev !== nuevoPixelRatio ? nuevoPixelRatio : prev);
-    }
-    
-    // Limpiar caché si hay cambios significativos
-    if (enableCache && cacheRef.current.size > 50) {
-      cacheRef.current.clear();
-    }
-  }, [trackOrientation, trackPixelRatio, enableCache]);
-
-  // Debounced resize handler con RequestAnimationFrame
-  const manejarResize = useCallback(() => {
-    // Cancelar operaciones pendientes
-    if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    if (rafRef.current) cancelAnimationFrame(rafRef.current);
-    
-    // Usar RAF para sincronización con el navegador
-    rafRef.current = requestAnimationFrame(() => {
-      timeoutRef.current = setTimeout(actualizarDimensiones, debounceMs);
-    });
-  }, [actualizarDimensiones, debounceMs]);
-
-  // Configurar event listeners con cleanup
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-
-    // Llamada inicial
-    actualizarDimensiones();
-    
-    // Event listeners optimizados
-    const opciones = { passive: true };
-    window.addEventListener('resize', manejarResize, opciones);
-    window.addEventListener('orientationchange', manejarResize, opciones);
-    
-    // Listener para cambios en pixel ratio (monitors externos, zoom, etc.)
-    if (trackPixelRatio && 'matchMedia' in window) {
-      const mediaQuery = window.matchMedia('(min-resolution: 1dppx)');
-      const handlePixelRatioChange = () => {
-        setPixelRatio(window.devicePixelRatio || 1);
-      };
-      
-      if (mediaQuery.addEventListener) {
-        mediaQuery.addEventListener('change', handlePixelRatioChange);
-      } else {
-        mediaQuery.addListener(handlePixelRatioChange);
-      }
-      
-      return () => {
-        window.removeEventListener('resize', manejarResize);
-        window.removeEventListener('orientationchange', manejarResize);
-        
-        if (mediaQuery.removeEventListener) {
-          mediaQuery.removeEventListener('change', handlePixelRatioChange);
-        } else {
-          mediaQuery.removeListener(handlePixelRatioChange);
-        }
-        
-        if (timeoutRef.current) clearTimeout(timeoutRef.current);
-        if (rafRef.current) cancelAnimationFrame(rafRef.current);
-      };
-    }
-
-    return () => {
-      window.removeEventListener('resize', manejarResize);
-      window.removeEventListener('orientationchange', manejarResize);
-      if (timeoutRef.current) clearTimeout(timeoutRef.current);
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
-    };
-  }, [manejarResize, actualizarDimensiones, trackPixelRatio]);
+  const { trackOrientation = true, trackPixelRatio = true } = opciones;
+  const dimensiones = useSyncExternalStore(viewportStore.subscribe, viewportStore.getSnapshot, viewportStore.getSnapshot);
+  const orientacion = trackOrientation ? (dimensiones.alto > dimensiones.ancho ? 'portrait' : 'landscape') : null;
+  const pixelRatio = trackPixelRatio ? dimensiones.pixelRatio : 1;
 
   // Valores calculados con memoización
   const valoresCalculados = useMemo(() => {
     const { ancho, alto } = dimensiones;
     const tipoDispositivo = obtenerTipoDispositivo(ancho);
-    
-    // Generar clave de caché
-    const cacheKey = `${ancho}_${alto}_${orientacion}_${pixelRatio}`;
-    if (enableCache && cacheRef.current.has(cacheKey)) {
-      return cacheRef.current.get(cacheKey);
-    }
     
     const resultado = {
       // Dimensiones básicas
@@ -267,13 +133,8 @@ export const useResponsive = (opciones = {}) => {
       }
     };
     
-    // Guardar en caché
-    if (enableCache) {
-      cacheRef.current.set(cacheKey, resultado);
-    }
-    
     return resultado;
-  }, [dimensiones, orientacion, pixelRatio, enableCache]);
+  }, [dimensiones, orientacion, pixelRatio]);
 
   return valoresCalculados;
 };

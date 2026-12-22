@@ -1,4 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import Select from "../../../../components/ui/Select.jsx";
+import DataTable from "../../../../components/ui/DataTable.jsx";
+import { useState } from 'react';
 import { Search, Edit, Eye, ChevronLeft, ChevronRight, Trash2, UserCheck, Users, Plus, Phone } from 'lucide-react';
 import './TablaGuias.css';
 
@@ -15,24 +17,11 @@ const TablaGuias = ({
   const [paginaActual, setPaginaActual] = useState(1);
   const [registrosPorPagina, setRegistrosPorPagina] = useState(10);
   const [terminoBusqueda, setTerminoBusqueda] = useState('');
-  const [puntosCarga, setPuntosCarga] = useState('');
+
   const [rolUsuario] = useState(localStorage.getItem('rol') || '');
   const [permisos] = useState(localStorage.getItem('permisos') || '');
 
-  useEffect(() => {
-    if (cargando) {
-      const interval = setInterval(() => {
-        setPuntosCarga(prev => {
-          if (prev === '...') return '';
-          return prev + '.';
-        });
-      }, 500);
 
-      return () => clearInterval(interval);
-    } else {
-      setPuntosCarga('');
-    }
-  }, [cargando]);
 
   const guiasFiltradas = guias.filter(guia => {
     const busqueda = terminoBusqueda.toLowerCase();
@@ -148,7 +137,7 @@ const TablaGuias = ({
       <div className="guias-controles">
         <div className="guias-control-registros">
           <label htmlFor="registros">Mostrar</label>
-          <select
+          <Select
             id="registros"
             value={registrosPorPagina}
             onChange={manejarCambioRegistros}
@@ -158,7 +147,7 @@ const TablaGuias = ({
             <option value={10}>10</option>
             <option value={25}>25</option>
             <option value={50}>50</option>
-          </select>
+          </Select>
           <span>registros</span>
         </div>
 
@@ -193,7 +182,7 @@ const TablaGuias = ({
 
       {cargando ? (
         <div className="guias-contenedor-tabla">
-          <table className="guias-tabla">
+          <DataTable className="guias-tabla">
             <thead>
               <tr className="guias-fila-encabezado">
                 <th>ID</th>
@@ -208,11 +197,11 @@ const TablaGuias = ({
             <tbody>
               <tr>
                 <td colSpan="7" className="guias-mensaje-cargando">
-                  Cargando la información de los guías turísticos{puntosCarga}
+                  Cargando la información de los guías turísticos{'…'}
                 </td>
               </tr>
             </tbody>
-          </table>
+          </DataTable>
         </div>
       ) : guiasPaginadas.length === 0 ? (
         <div className="guias-estado-vacio">
@@ -229,7 +218,7 @@ const TablaGuias = ({
       ) : (
         <>
           <div className="guias-contenedor-tabla">
-            <table className="guias-tabla">
+            <DataTable className="guias-tabla">
               <thead>
                 <tr className="guias-fila-encabezado">
                   <th>ID</th>
@@ -344,7 +333,7 @@ const TablaGuias = ({
                   );
                 })}
               </tbody>
-            </table>
+            </DataTable>
           </div>
 
           <div className="guias-pie-tabla">

@@ -1,5 +1,6 @@
+import ModalShell from "../../../components/ui/ModalShell.jsx";
 import { confirmarAccion } from '../../../utils/dialogos.js';
-import React, { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 
 // ─── Estilos ────────────────────────────────────────────────────────────────
 const css = `
@@ -431,7 +432,7 @@ export const ModalCalificarOperador = ({ visible, viaje, onClose, onGuardar }) =
   return (
     <>
       <style>{css}</style>
-      <div className="mco-overlay" onClick={handleCancelar}>
+      <ModalShell owner="appmovil-modales-modalcalificaroperador" className="mco-overlay" onClick={handleCancelar}>
         <div className="mco-modal" onClick={e => e.stopPropagation()} role="dialog" aria-modal="true">
 
           {/* Header */}
@@ -531,7 +532,7 @@ export const ModalCalificarOperador = ({ visible, viaje, onClose, onGuardar }) =
           </div>
 
         </div>
-      </div>
+      </ModalShell>
     </>
   );
 };

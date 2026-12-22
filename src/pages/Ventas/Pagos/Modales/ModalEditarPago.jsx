@@ -1,4 +1,7 @@
-import React, { useState, useEffect } from "react";
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
+import Form from "../../../../components/ui/Form.jsx";
+import Select from "../../../../components/ui/Select.jsx";
+import { useState, useEffect } from 'react';
 import { X, Save, AlertCircle } from "lucide-react";
 import axios from "axios";
 import Swal from "sweetalert2";
@@ -166,7 +169,7 @@ const ModalEditarPago = ({ estaAbierto, alCerrar, pago, alGuardar }) => {
   if (!estaAbierto || !pago) return null;
 
   return (
-    <div className="modal-editar-overlay" onClick={manejarCerrar}>
+    <ModalShell owner="ventas-pagos-modales-modaleditarpago" className="modal-editar-overlay" onClick={manejarCerrar}>
       <div
         className="modal-editar-contenedor"
         onClick={(e) => e.stopPropagation()}
@@ -194,7 +197,7 @@ const ModalEditarPago = ({ estaAbierto, alCerrar, pago, alGuardar }) => {
         </div>
 
         <div className="modal-editar-body">
-          <form
+          <Form
             className="modal-editar-formulario"
             onSubmit={(e) => e.preventDefault()}
           >
@@ -271,7 +274,7 @@ const ModalEditarPago = ({ estaAbierto, alCerrar, pago, alGuardar }) => {
               <label htmlFor="metodoPago" className="modal-editar-label">
                 Método de Pago
               </label>
-              <select
+              <Select
                 id="metodoPago"
                 name="metodoPago"
                 value={formulario.metodoPago}
@@ -287,7 +290,7 @@ const ModalEditarPago = ({ estaAbierto, alCerrar, pago, alGuardar }) => {
                 <option value="Tarjeta de Crédito">Tarjeta de Crédito</option>
                 <option value="Tarjeta de Débito">Tarjeta de Débito</option>
                 <option value="Cheque">Cheque</option>
-              </select>
+              </Select>
             </div>
 
             <div className="modal-editar-campo">
@@ -311,7 +314,7 @@ const ModalEditarPago = ({ estaAbierto, alCerrar, pago, alGuardar }) => {
                 </span>
               )}
             </div>
-          </form>
+          </Form>
         </div>
 
         <div className="modal-editar-footer">
@@ -338,7 +341,7 @@ const ModalEditarPago = ({ estaAbierto, alCerrar, pago, alGuardar }) => {
           </div>
         )}
       </div>
-    </div>
+    </ModalShell>
   );
 };
 

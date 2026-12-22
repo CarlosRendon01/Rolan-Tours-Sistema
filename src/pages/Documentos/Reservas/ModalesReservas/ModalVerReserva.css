@@ -1,15 +1,4 @@
-.mvg-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(4px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-overlay {
   animation: mvgFadeIn 0.2s ease;
 }
 
@@ -23,7 +12,7 @@
   }
 }
 
-.mvg-contenido {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-contenido {
   background: white;
   border-radius: 16px;
   max-width: 1200px;
@@ -49,7 +38,7 @@
   }
 }
 
-.mvg-header {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-header {
   padding: 2rem;
   border-bottom: 1px solid #006eff;
   display: flex;
@@ -61,34 +50,34 @@
   border-top-right-radius: 12px;
 }
 
-.mvg-header-contenido {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-header-contenido {
   display: flex;
   align-items: center;
   gap: 1rem;
 }
 
-.mvg-icono-header {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-icono-header {
   color: #ffffff !important;
   background: rgba(255, 255, 255, 0.2) !important;
   padding: 12px;
   border-radius: 12px;
 }
 
-.mvg-header-contenido h2 {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-header-contenido h2 {
   margin: 0;
   font-size: 1.5rem;
   color: #ffffff !important;
   font-weight: 700;
 }
 
-.mvg-subtitulo {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-subtitulo {
   color: #e2e8f0 !important;
   font-size: 0.9rem;
   margin: 0.25rem 0 0 0;
   font-weight: 500;
 }
 
-.mvg-btn-cerrar {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-btn-cerrar {
   background: #f1f5f9;
   border: none;
   width: 40px;
@@ -102,48 +91,48 @@
   color: #64748b;
 }
 
-.mvg-btn-cerrar:hover {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-btn-cerrar:hover {
   background: #e2e8f0;
   color: #1e293b;
 }
 
-.mvg-body {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-body {
   padding: 2rem;
   overflow-y: auto;
   flex: 1;
 }
 
-.mvg-body::-webkit-scrollbar {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-body::-webkit-scrollbar {
   width: 8px;
 }
 
-.mvg-body::-webkit-scrollbar-track {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-body::-webkit-scrollbar-track {
   background: #f1f5f9;
 }
 
-.mvg-body::-webkit-scrollbar-thumb {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-body::-webkit-scrollbar-thumb {
   background: #cbd5e1;
   border-radius: 4px;
 }
 
-.mvg-body::-webkit-scrollbar-thumb:hover {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-body::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
 
-.mvg-contenido-principal {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-contenido-principal {
   display: grid;
   grid-template-columns: 1fr 380px;
   gap: 2rem;
   margin-bottom: 2rem;
 }
 
-.mvg-columna-izquierda {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-columna-izquierda {
   display: flex;
   flex-direction: column;
   gap: 2rem;
 }
 
-.mvg-reserva-hero {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-reserva-hero {
   background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
   border-radius: 16px;
   padding: 2rem;
@@ -157,7 +146,7 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
 }
 
-.mvg-reserva-hero::before {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-reserva-hero::before {
   content: "";
   position: absolute;
   top: -50%;
@@ -167,31 +156,31 @@
   border-radius: 50%;
 }
 
-.mvg-reserva-hero-content {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-reserva-hero-content {
   position: relative;
   z-index: 1;
 }
 
-.mvg-reserva-titulo {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-reserva-titulo {
   font-size: 1.75rem;
   font-weight: 700;
   margin: 0 0 0.5rem 0;
   color: #353232 !important;
 }
 
-.mvg-reserva-subtitulo {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-reserva-subtitulo {
   color: #313233;
   font-size: 1rem;
   margin: 0 0 2rem 0;
 }
 
-.mvg-specs-grid {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-specs-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
 }
 
-.mvg-reserva-imagen-container {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-reserva-imagen-container {
   position: relative;
   z-index: 1;
   display: flex;
@@ -203,7 +192,7 @@
   border: 2px solid rgba(59, 57, 57, 0.1);
 }
 
-.mvg-reserva-foto {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-reserva-foto {
   width: 100%;
   height: auto;
   max-height: 250px;
@@ -212,7 +201,7 @@
   filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
 }
 
-.mvg-reserva-sin-foto {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-reserva-sin-foto {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -224,17 +213,17 @@
   padding: 2rem;
 }
 
-.mvg-reserva-sin-foto svg {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-reserva-sin-foto svg {
   opacity: 0.5;
 }
 
-.mvg-spec-item {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-spec-item {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
 }
 
-.mvg-spec-label {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-spec-label {
   color: #696a6d;
   font-size: 0.75rem;
   text-transform: uppercase;
@@ -242,17 +231,17 @@
   font-weight: 600;
 }
 
-.mvg-spec-valor {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-spec-valor {
   color: rgb(56, 52, 52);
   font-size: 1.25rem;
   font-weight: 700;
 }
 
-.mvg-seccion-detalles {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-seccion-detalles {
   margin-bottom: 2rem;
 }
 
-.mvg-titulo-seccion {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-titulo-seccion {
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -264,17 +253,17 @@
   border-bottom: 2px solid #e2e8f0;
 }
 
-.mvg-titulo-seccion svg {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-titulo-seccion svg {
   color: #3b82f6;
 }
 
-.mvg-detalles-grid {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-detalles-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
 }
 
-.mvg-detalle-item {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-detalle-item {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 12px;
@@ -282,20 +271,20 @@
   transition: all 0.2s;
 }
 
-.mvg-detalle-item:hover {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-detalle-item:hover {
   background: white;
   border-color: #cbd5e1;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
 }
 
-.mvg-detalle-header {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-detalle-header {
   display: flex;
   align-items: center;
   gap: 0.75rem;
   margin-bottom: 0.5rem;
 }
 
-.mvg-detalle-icono {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-detalle-icono {
   width: 36px;
   height: 36px;
   background: white;
@@ -307,7 +296,7 @@
   flex-shrink: 0;
 }
 
-.mvg-detalle-label {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-detalle-label {
   font-size: 0.8rem;
   color: #64748b;
   font-weight: 600;
@@ -315,7 +304,7 @@
   letter-spacing: 0.3px;
 }
 
-.mvg-detalle-valor {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-detalle-valor {
   font-size: 1.1rem;
   color: #1e293b;
   font-weight: 700;
@@ -323,17 +312,17 @@
   margin-top: 0.25rem;
 }
 
-.mvg-detalle-valor.destacado {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-detalle-valor.destacado {
   color: #3b82f6;
 }
 
-.mvg-columna-derecha {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-columna-derecha {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
 }
 
-.mvg-card-estadistica {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-card-estadistica {
   background: white;
   border: 1px solid #e2e8f0;
   border-radius: 16px;
@@ -341,7 +330,7 @@
   box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
 }
 
-.mvg-card-header {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-card-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -350,7 +339,7 @@
   border-bottom: 1px solid #f1f5f9;
 }
 
-.mvg-card-titulo {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-card-titulo {
   font-size: 0.85rem;
   font-weight: 700;
   color: #64748b;
@@ -359,17 +348,17 @@
   margin: 0;
 }
 
-.mvg-card-icono {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-card-icono {
   color: #94a3b8;
 }
 
-.mvg-telefonos-lista {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-telefonos-lista {
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
 
-.mvg-telefono-item {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-telefono-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -378,13 +367,13 @@
   border-radius: 10px;
 }
 
-.mvg-telefono-label {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-telefono-label {
   font-size: 0.9rem;
   color: #64748b;
   font-weight: 600;
 }
 
-.mvg-telefono-valor {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-telefono-valor {
   font-size: 1rem;
   color: #1e293b;
   font-weight: 700;
@@ -393,13 +382,13 @@
   gap: 0.5rem;
 }
 
-.mvg-idiomas-container {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-idiomas-container {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
 }
 
-.mvg-idioma-badge {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-idioma-badge {
   background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
   color: white;
   padding: 0.5rem 1rem;
@@ -412,13 +401,13 @@
   box-shadow: 0 2px 4px rgba(59, 130, 246, 0.2);
 }
 
-.mvg-experiencia-container {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-experiencia-container {
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
 
-.mvg-experiencia-item {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-experiencia-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -427,19 +416,19 @@
   border-radius: 10px;
 }
 
-.mvg-experiencia-label {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-experiencia-label {
   font-size: 0.9rem;
   color: #64748b;
   font-weight: 600;
 }
 
-.mvg-experiencia-valor {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-experiencia-valor {
   font-size: 1rem;
   color: #1e293b;
   font-weight: 700;
 }
 
-.mvg-especialidades-box {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-especialidades-box {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 12px;
@@ -449,13 +438,13 @@
   font-size: 0.95rem;
 }
 
-.mvg-documentos-grid {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-documentos-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
 }
 
-.mvg-documento-item {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-documento-item {
   background: #f8fafc;
   border: 2px dashed #cbd5e1;
   border-radius: 12px;
@@ -468,30 +457,30 @@
   transition: all 0.2s;
 }
 
-.mvg-documento-item:hover {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-documento-item:hover {
   background: white;
   border-color: #3b82f6;
   border-style: solid;
 }
 
-.mvg-documento-item svg {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-documento-item svg {
   color: #64748b;
 }
 
-.mvg-documento-item span {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-documento-item span {
   font-size: 0.9rem;
   color: #475569;
   font-weight: 600;
 }
 
-.mvg-botones-documento {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-botones-documento {
   display: flex;
   gap: 8px;
   width: 100%;
   margin-top: 8px;
 }
 
-.mvg-btn-descargar {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-btn-descargar {
   padding: 8px 14px;
   border: none;
   border-radius: 8px;
@@ -506,29 +495,29 @@
   flex: 1;
 }
 
-.mvg-btn-ver {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-btn-ver {
   background: #3b82f6;
   color: white;
 }
 
-.mvg-btn-ver:hover {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-btn-ver:hover {
   background: #2563eb;
   transform: translateY(-2px);
   box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
 }
 
-.mvg-btn-download {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-btn-download {
   background: #10b981;
   color: white;
 }
 
-.mvg-btn-download:hover {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-btn-download:hover {
   background: #059669;
   transform: translateY(-2px);
   box-shadow: 0 4px 8px rgba(16, 185, 129, 0.3);
 }
 
-.mvg-sin-documentos {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-sin-documentos {
   grid-column: 1 / -1;
   text-align: center;
   color: #94a3b8;
@@ -536,7 +525,7 @@
   padding: 2rem;
 }
 
-.mvg-comentarios-box {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-comentarios-box {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 12px;
@@ -546,7 +535,7 @@
   font-size: 0.95rem;
 }
 
-.mvg-footer {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-footer {
   padding: 1.5rem 2rem;
   border-top: 1px solid #e2e8f0;
   display: flex;
@@ -554,7 +543,7 @@
   background: #f8fafc;
 }
 
-.mvg-btn-cerrar-footer {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-btn-cerrar-footer {
   padding: 0.75rem 2rem;
   background: white;
   color: #475569;
@@ -566,12 +555,12 @@
   transition: all 0.2s;
 }
 
-.mvg-btn-cerrar-footer:hover {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-btn-cerrar-footer:hover {
   background: #ec150d;
   border-color: #cbd5e1;
   color: #ffffff;
 }
-.mvg-campo-valor {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-campo-valor {
   padding: 0.875rem 1rem;
   background-color: #f9fafb;
   border: 2px solid #e5e7eb;
@@ -583,7 +572,7 @@
   align-items: center;
 }
 
-.mvg-campo-destacado {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-campo-destacado {
   background-color: #eff6ff;
   border-color: #3b82f6;
   color: #1e40af;
@@ -591,28 +580,28 @@
   font-size: 1.1rem;
 }
 
-.mvg-campo-texto {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-campo-texto {
   white-space: pre-wrap;
   line-height: 1.6;
   min-height: 100px;
   align-items: flex-start;
 }
 
-.mvg-estado-pagado {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-estado-pagado {
   background-color: #d1fae5;
   border-color: #10b981;
   color: #065f46;
   font-weight: 600;
 }
 
-.mvg-estado-no-pagado {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-estado-no-pagado {
   background-color: #fee2e2;
   border-color: #ef4444;
   color: #991b1b;
   font-weight: 600;
 }
 
-.mvg-estado-pago-card {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-estado-pago-card {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -624,29 +613,29 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
-.mvg-icon-pagado {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-icon-pagado {
   color: #10b981;
 }
 
-.mvg-icon-no-pagado {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-icon-no-pagado {
   color: #ef4444;
 }
 
-.mvg-estado-texto {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-estado-texto {
   font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: 1px;
 }
 
-.mvg-estado-texto.pagado {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-estado-texto.pagado {
   color: #10b981;
 }
 
-.mvg-estado-texto.no-pagado {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-estado-texto.no-pagado {
   color: #ef4444;
 }
 
-.mvg-documento-preview {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-documento-preview {
   padding: 1.5rem;
   background-color: #f9fafb;
   border: 2px solid #e5e7eb;
@@ -656,30 +645,30 @@
   gap: 1rem;
 }
 
-.mvg-documento-info {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-documento-info {
   display: flex;
   align-items: center;
   gap: 1rem;
   color: #374151;
 }
 
-.mvg-documento-info svg {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-documento-info svg {
   color: #2563eb;
   flex-shrink: 0;
 }
 
-.mvg-documento-nombre {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-documento-nombre {
   font-size: 1rem;
   font-weight: 500;
   color: #374151;
 }
 
-.mvg-documento-acciones {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-documento-acciones {
   display: flex;
   gap: 0.75rem;
 }
 
-.mvg-btn-accion {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-btn-accion {
   flex: 1;
   display: flex;
   align-items: center;
@@ -694,29 +683,29 @@
   transition: all 0.2s;
 }
 
-.mvg-btn-accion.mvg-btn-ver {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-btn-accion.mvg-btn-ver {
   background: #3b82f6;
   color: white;
 }
 
-.mvg-btn-accion.mvg-btn-ver:hover {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-btn-accion.mvg-btn-ver:hover {
   background: #2563eb;
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
 }
 
-.mvg-btn-accion.mvg-btn-descargar {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-btn-accion.mvg-btn-descargar {
   background: #10b981;
   color: white;
 }
 
-.mvg-btn-accion.mvg-btn-descargar:hover {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-btn-accion.mvg-btn-descargar:hover {
   background: #059669;
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
 }
 
-.mvg-sin-documento {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-sin-documento {
   padding: 2rem;
   background-color: #f9fafb;
   border: 2px dashed #d1d5db;
@@ -730,74 +719,74 @@
   text-align: center;
 }
 
-.mvg-sin-documento svg {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-sin-documento svg {
   opacity: 0.4;
 }
 
-.mvg-sin-documento span {
+:where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-sin-documento span {
   font-size: 1rem;
   font-weight: 500;
 }
 
 @media (max-width: 1024px) {
-  .mvg-contenido-principal {
+  :where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-contenido-principal {
     grid-template-columns: 1fr;
   }
 
-  .mvg-reserva-hero {
+  :where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-reserva-hero {
     grid-template-columns: 1fr 250px;
   }
 
-  .mvg-columna-derecha {
+  :where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-columna-derecha {
     grid-template-columns: repeat(2, 1fr);
     display: grid;
   }
 }
 
 @media (max-width: 768px) {
-  .mvg-contenido {
+  :where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-contenido {
     width: 100%;
     max-height: 100vh;
     border-radius: 0;
   }
 
-  .mvg-header {
+  :where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-header {
     padding: 1.5rem;
   }
 
-  .mvg-body {
+  :where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-body {
     padding: 1.5rem;
   }
 
-  .mvg-reserva-hero {
+  :where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-reserva-hero {
     grid-template-columns: 1fr;
   }
 
-  .mvg-reserva-imagen-container {
+  :where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-reserva-imagen-container {
     order: -1;
   }
 
-  .mvg-specs-grid {
+  :where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-specs-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .mvg-detalles-grid {
+  :where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-detalles-grid {
     grid-template-columns: 1fr;
   }
 
-  .mvg-columna-derecha {
+  :where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-columna-derecha {
     grid-template-columns: 1fr;
   }
 
-  .mvg-documentos-grid {
+  :where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-documentos-grid {
     grid-template-columns: 1fr;
   }
 
-  .mvg-documento-acciones {
+  :where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-documento-acciones {
     flex-direction: column;
   }
 
-  .mvg-btn-accion {
+  :where([data-ui-component="documentos-reservas-modalesreservas-modalverreserva"]) .mvg-btn-accion {
     width: 100%;
   }
 }

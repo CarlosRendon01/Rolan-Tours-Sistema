@@ -1,3 +1,6 @@
+import Select from "../../../../components/ui/Select.jsx";
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
+import Form from "../../../../components/ui/Form.jsx";
 import { useState, useCallback } from 'react';
 import { X, Save, User, Briefcase, Image } from 'lucide-react';
 import Swal from 'sweetalert2';
@@ -417,7 +420,7 @@ const ModalAgregarGuia = ({ onGuardar, onCerrar }) => {
         <label htmlFor="institucion_seguro">
           Institución de Seguro <span className="modal-guia-required">*</span>
         </label>
-        <select
+        <Select
           id="institucion_seguro"
           name="institucion_seguro"
           value={formData.institucion_seguro}
@@ -428,7 +431,7 @@ const ModalAgregarGuia = ({ onGuardar, onCerrar }) => {
           <option value="IMSS">IMSS</option>
           <option value="Privado">Seguro Privado</option>
           <option value="Otro">Otro</option>
-        </select>
+        </Select>
         <MensajeError nombreCampo="institucion_seguro" />
       </div>
 
@@ -515,7 +518,7 @@ const ModalAgregarGuia = ({ onGuardar, onCerrar }) => {
         <label htmlFor="estado_operativo">
           Estado Operativo <span className="modal-guia-required">*</span>
         </label>
-        <select
+        <Select
           id="estado_operativo"
           name="estado_operativo"
           value={formData.estado_operativo}
@@ -523,7 +526,7 @@ const ModalAgregarGuia = ({ onGuardar, onCerrar }) => {
         >
           <option value="activo">Activo</option>
           <option value="inactivo">Inactivo</option>
-        </select>
+        </Select>
       </div>
 
       <div className="modal-guia-form-group modal-guia-form-group-full">
@@ -654,7 +657,7 @@ const ModalAgregarGuia = ({ onGuardar, onCerrar }) => {
   );
 
   return (
-    <div className="modal-guia-overlay" onClick={onCerrar}>
+    <ModalShell owner="operaciones-guias-modalesguias-modalagregarguia" className="modal-guia-overlay" onClick={onCerrar}>
       <div className="modal-guia-contenido modal-guia-xl" onClick={(e) => e.stopPropagation()}>
         <div className="modal-guia-header">
           <h2>Agregar Nuevo Guía</h2>
@@ -690,11 +693,11 @@ const ModalAgregarGuia = ({ onGuardar, onCerrar }) => {
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="modal-guia-form">
+        <Form onSubmit={handleSubmit} className="modal-guia-form">
           {seccionActiva === 'personales' && renderSeccionPersonales()}
           {seccionActiva === 'profesionales' && renderSeccionProfesionales()}
           {seccionActiva === 'documentos' && renderSeccionDocumentos()}
-        </form>
+        </Form>
 
         <div className="modal-guia-footer">
           <div className="modal-guia-botones-izquierda">
@@ -715,7 +718,7 @@ const ModalAgregarGuia = ({ onGuardar, onCerrar }) => {
           </div>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 export default ModalAgregarGuia;

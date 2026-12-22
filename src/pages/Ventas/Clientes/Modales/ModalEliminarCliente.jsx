@@ -1,4 +1,4 @@
-import React, { useEffect, useCallback } from 'react';
+import { useEffect, useCallback } from 'react';
 import Swal from 'sweetalert2';
 import './ModalEliminarCliente.css';
 

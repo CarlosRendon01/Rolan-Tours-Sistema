@@ -1,66 +1,66 @@
-.eliminar-prov-popup {
+:where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-popup {
   border-radius: 12px ;
   padding: 1.5rem ;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15) ;
   font-family: inherit ;
 }
 
-.eliminar-prov-popup-cargando {
+:where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-popup-cargando {
   border-radius: 16px ;
   padding: 2rem ;
 }
 
-.eliminar-prov-titulo {
+:where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-titulo {
   font-size: 1.25rem !important;
   font-weight: 700 !important;
   color: #1f2937 !important;
   margin-bottom: 0.25rem !important;
 }
 
-.eliminar-prov-titulo-exito {
+:where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-titulo-exito {
   font-size: 1.25rem;
   font-weight: 700 ;
   color: #10b981 ;
   margin-bottom: 0 ;
 }
 
-.eliminar-prov-titulo-error {
+:where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-titulo-error {
   font-size: 1.5rem ;
   font-weight: 700 ;
   color: #dc2626 ;
   margin-bottom: 0.5rem ;
 }
 
-.eliminar-prov-titulo-cargando {
+:where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-titulo-cargando {
   font-size: 1.25rem ;
   font-weight: 600 ;
   color: #4b5563 ;
 }
 
-.eliminar-prov-html {
+:where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-html {
   margin: 0 ;
   padding: 0.5rem 0 ;
 }
 
-.eliminar-prov-contenido {
+:where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-contenido {
   text-align: center;
 }
 
-.eliminar-prov-texto {
+:where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-texto {
   font-size: 0.875rem;
   color: #6b7280;
   margin-bottom: 0.5rem;
   line-height: 1.4;
 }
 
-.eliminar-prov-rol {
+:where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-rol {
   font-size: 1rem;
   color: #1f2937;
   margin: 0.5rem 0;
   font-weight: 600;
 }
 
-.eliminar-prov-tipo {
+:where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-tipo {
   display: inline-block;
   font-size: 0.75rem;
   padding: 0.25rem 0.75rem;
@@ -71,27 +71,27 @@
   letter-spacing: 0.5px;
 }
 
-.eliminar-prov-tipo.transporte {
+:where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-tipo.transporte {
   background: #dbeafe;
   color: #1e40af;
 }
 
-.eliminar-prov-tipo.hospedaje {
+:where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-tipo.hospedaje {
   background: #fce7f3;
   color: #9f1239;
 }
 
-.eliminar-prov-tipo.restaurante {
+:where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-tipo.restaurante {
   background: #fef3c7;
   color: #92400e;
 }
 
-.eliminar-prov-tipo.otro {
+:where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-tipo.otro {
   background: #f3e8ff;
   color: #6b21a8;
 }
 
-.eliminar-prov-advertencia {
+:where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-advertencia {
   display: flex;
   align-items: flex-start;
   gap: 0.625rem;
@@ -104,7 +104,7 @@
   text-align: left;
 }
 
-.eliminar-prov-advertencia-icono {
+:where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-advertencia-icono {
   width: 18px;
   height: 18px;
   color: #b45309;
@@ -112,7 +112,7 @@
   margin-top: 2px;
 }
 
-.eliminar-prov-advertencia p {
+:where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-advertencia p {
   font-size: 0.8125rem;
   color: #78350f;
   margin: 0;
@@ -120,45 +120,45 @@
   font-weight: 600;
 }
 
-.eliminar-prov-exito-contenido {
+:where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-exito-contenido {
   text-align: center;
 }
 
-.eliminar-prov-exito-texto {
+:where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-exito-texto {
   font-size: 1rem;
   color: #10b981;
   margin-bottom: 0.5rem;
   font-weight: 500;
 }
 
-.eliminar-prov-exito-detalle {
+:where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-exito-detalle {
   font-size: 0.875rem;
   color: #6b7280;
   margin-top: 0.5rem;
 }
 
-.eliminar-prov-icono {
+:where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-icono {
   border-color: #f59e0b !important;
   color: #f59e0b !important;
   font-size: 2.5rem !important;
   margin: 0.5rem auto !important;
 }
 
-.eliminar-prov-icono-exito {
+:where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-icono-exito {
   border-color: #10b981 ;
   color: #10b981 ;
 }
 
-.eliminar-prov-icono-error {
+:where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-icono-error {
   border-color: #ef4444 ;
   color: #ef4444 ;
 }
 
-.eliminar-prov-acciones {
+:where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-acciones {
   margin-top: 1rem;
 }
 
-.eliminar-prov-boton-confirmar {
+:where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-boton-confirmar {
   background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) ;
   color: white ;
   border: none ;
@@ -171,12 +171,12 @@
   box-shadow: 0 2px 4px rgba(239, 68, 68, 0.3) ;
 }
 
-.eliminar-prov-boton-confirmar:hover {
+:where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-boton-confirmar:hover {
   transform: translateY(-1px) ;
   box-shadow: 0 4px 8px rgba(239, 68, 68, 0.4) ;
 }
 
-.eliminar-prov-boton-cancelar {
+:where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-boton-cancelar {
   background: white ;
   color: #6b7280 ;
   border: 1.5px solid #e5e7eb ;
@@ -189,12 +189,12 @@
   margin-right: 0.5rem ;
 }
 
-.eliminar-prov-boton-cancelar:hover {
+:where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-boton-cancelar:hover {
   background: #f9fafb ;
   border-color: #d1d5db ;
 }
 
-.eliminar-prov-boton-exito {
+:where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-boton-exito {
   background: linear-gradient(135deg, #10b981 0%, #059669 100%) ;
   color: white ;
   border: none ;
@@ -207,12 +207,12 @@
   box-shadow: 0 2px 4px rgba(16, 185, 129, 0.3) ;
 }
 
-.eliminar-prov-boton-exito:hover {
+:where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-boton-exito:hover {
   transform: translateY(-1px) ;
   box-shadow: 0 4px 8px rgba(16, 185, 129, 0.4) ;
 }
 
-.eliminar-prov-boton-error {
+:where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-boton-error {
   background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
   color: white ;
   border: none ;
@@ -224,50 +224,50 @@
   transition: all 0.2s ease ;
 }
 
-.swal2-timer-progress-bar {
+:where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .swal2-timer-progress-bar {
   background: #10b981 ;
 }
 
-.swal2-show {
+:where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .swal2-show {
   animation: swal2-show 0.3s ;
 }
 
-.swal2-hide {
+:where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .swal2-hide {
   animation: swal2-hide 0.2s ;
 }
 
-.swal2-loading {
+:where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .swal2-loading {
   border-color: #10b981 transparent #10b981 transparent ;
 }
 
 @media (max-width: 640px) {
-  .eliminar-prov-popup {
+  :where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-popup {
     padding: 1.25rem !important;
     width: 90% !important;
     max-width: 350px !important;
   }
 
-  .eliminar-prov-titulo,
-  .eliminar-prov-titulo-exito {
+  :where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-titulo,
+:where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-titulo-exito {
     font-size: 1.125rem ;
   }
 
-  .eliminar-prov-rol {
+  :where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-rol {
     font-size: 0.9375rem ;
   }
 
-  .eliminar-prov-advertencia {
+  :where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-advertencia {
     padding: 0.625rem;
     gap: 0.5rem;
   }
 
-  .eliminar-prov-advertencia p {
+  :where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-advertencia p {
     font-size: 0.75rem;
   }
 
-  .eliminar-prov-boton-confirmar,
-  .eliminar-prov-boton-cancelar,
-  .eliminar-prov-boton-exito {
+  :where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-boton-confirmar,
+:where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-boton-cancelar,
+:where([data-ui-component="usuario-roles-modales-modaleliminarrol"]) .eliminar-prov-boton-exito {
     padding: 0.5rem 1.25rem ;
     font-size: 0.8125rem ;
   }

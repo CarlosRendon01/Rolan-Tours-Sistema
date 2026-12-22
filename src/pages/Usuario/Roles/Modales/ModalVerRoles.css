@@ -21,22 +21,11 @@
   }
 }
 
-.mvr-overlay {
-  position: fixed ;
-  top: 0 ;
-  left: 0 ;
-  right: 0 ;
-  bottom: 0 ;
-  background: rgba(0, 0, 0, 0.5) ;
-  display: flex ;
-  align-items: center ;
-  justify-content: center ;
-  z-index: 9999 ;
-  padding: 1rem ;
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-overlay {
   animation: fadeIn 0.2s ease-out ;
 }
 
-.mvr-contenido {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-contenido {
   background: white ;
   border-radius: 16px ;
   width: 90% ;
@@ -50,7 +39,7 @@
   transform: scale(0.85) !important;
 }
 
-.mvr-header {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-header {
   padding: 2rem 2.5rem;
   border-bottom: 1px solid #e5e7eb;
   display: flex;
@@ -61,14 +50,14 @@
   border-top-right-radius: 1rem;
 }
 
-.mvr-header h2 {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-header h2 {
   margin: 0;
   font-size: 2rem;
   font-weight: 700;
   color: white;
 }
 
-.mvr-btn-cerrar {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-btn-cerrar {
   background: rgba(255, 255, 255, 0.2);
   border: none;
   border-radius: 10px;
@@ -82,18 +71,18 @@
   transition: all 0.2s;
 }
 
-.mvr-btn-cerrar:hover {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-btn-cerrar:hover {
   background: rgba(255, 255, 255, 0.3);
   transform: scale(1.05);
 }
 
-.mvr-tabs {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-tabs {
   display: flex;
   background: linear-gradient(to bottom, #f8fafc 0%, #ffffff 100%);
   border-bottom: 1px solid #e5e7eb;
 }
 
-.mvr-tab-button {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-tab-button {
   flex: 1;
   display: flex;
   align-items: center;
@@ -110,17 +99,17 @@
   position: relative;
 }
 
-.mvr-tab-button:hover:not(.active) {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-tab-button:hover:not(.active) {
   background: rgba(16, 185, 129, 0.05);
   color: #475569;
 }
 
-.mvr-tab-button.active {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-tab-button.active {
   background: white;
   color: #2563eb;
 }
 
-.mvr-tab-button.active::after {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-tab-button.active::after {
   content: "";
   position: absolute;
   bottom: -1px;
@@ -131,23 +120,23 @@
   border-radius: 3px 3px 0 0;
 }
 
-.mvr-content {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-content {
   flex: 1;
   overflow: auto;
 }
 
-.mvr-seccion-general {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-seccion-general {
   display: grid;
   gap: 1.5rem;
   padding: 1.5rem;
 }
 
-.mvr-form-group {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-form-group {
   display: flex;
   flex-direction: column;
 }
 
-.mvr-form-group label {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-form-group label {
   display: block;
   margin-bottom: 0.5rem;
   font-weight: 600;
@@ -155,7 +144,7 @@
   font-size: 0.875rem;
 }
 
-.mvr-campo-readonly {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-campo-readonly {
   width: 100%;
   padding: 0.75rem 1rem;
   border: 2px solid #e5e7eb;
@@ -166,17 +155,17 @@
   font-weight: 500;
 }
 
-.mvr-campo-readonly.textarea {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-campo-readonly.textarea {
   min-height: 80px;
 }
 
-.mvr-grid-dos-columnas {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-grid-dos-columnas {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1.5rem;
 }
 
-.mvr-estado-badge {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-estado-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -186,21 +175,21 @@
   font-size: 0.875rem;
 }
 
-.mvr-estado-badge.activo {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-estado-badge.activo {
   background: #d1fae5;
   color: #059669;
 }
 
-.mvr-estado-badge.inactivo {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-estado-badge.inactivo {
   background: #fee2e2;
   color: #dc2626;
 }
 
-.mvr-seccion-permisos {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-seccion-permisos {
   padding: 1.5rem;
 }
 
-.mvr-permisos-header {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-permisos-header {
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -211,39 +200,39 @@
   border: 2px solid #bae6fd;
 }
 
-.mvr-permisos-header h3 {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-permisos-header h3 {
   margin: 0;
   font-size: 1.25rem;
   color: #0c4a6e;
   font-weight: 700;
 }
 
-.mvr-permisos-header p {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-permisos-header p {
   margin: 0.25rem 0 0 0;
   color: #075985;
   font-size: 0.875rem;
 }
 
-.mvr-modulos-grid {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-modulos-grid {
   display: grid;
   gap: 1rem;
 }
 
-.mvr-modulo-card {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-modulo-card {
   border: 2px solid #e5e7eb;
   border-radius: 0.75rem;
   overflow: hidden;
 }
 
-.mvr-modulo-card.activo {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-modulo-card.activo {
   opacity: 1;
 }
 
-.mvr-modulo-card.inactivo {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-modulo-card.inactivo {
   opacity: 0.5;
 }
 
-.mvr-modulo-header {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-modulo-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -251,17 +240,17 @@
   background: #f9fafb;
 }
 
-.mvr-modulo-header.activo {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-modulo-header.activo {
   background: var(--modulo-color-light);
 }
 
-.mvr-modulo-info {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-modulo-info {
   display: flex;
   align-items: center;
   gap: 1rem;
 }
 
-.mvr-modulo-icono {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-modulo-icono {
   width: 44px;
   height: 44px;
   border-radius: 0.5rem;
@@ -271,27 +260,27 @@
   color: white;
 }
 
-.mvr-modulo-icono.activo {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-modulo-icono.activo {
   background: var(--modulo-color);
 }
 
-.mvr-modulo-icono.inactivo {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-modulo-icono.inactivo {
   background: #cbd5e1;
 }
 
-.mvr-modulo-nombre h4 {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-modulo-nombre h4 {
   margin: 0;
   font-size: 1.125rem;
   font-weight: 700;
 }
 
-.mvr-modulo-nombre p {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-modulo-nombre p {
   margin: 0.25rem 0 0 0;
   font-size: 0.875rem;
   color: #6b7280;
 }
 
-.mvr-modulo-badge {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-modulo-badge {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -301,17 +290,17 @@
   font-size: 0.875rem;
 }
 
-.mvr-modulo-badge.activo {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-modulo-badge.activo {
   background: #d1fae5;
   color: #059669;
 }
 
-.mvr-modulo-badge.inactivo {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-modulo-badge.inactivo {
   background: #fee2e2;
   color: #dc2626;
 }
 
-.mvr-modulo-permisos {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-modulo-permisos {
   display: flex;
   gap: 0.75rem;
   padding: 1rem;
@@ -319,12 +308,12 @@
   border-top: 1px solid #e5e7eb;
 }
 
-.mvr-submodulos {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-submodulos {
   padding: 1rem;
   background: #fafafa;
 }
 
-.mvr-submodulo {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-submodulo {
   margin-bottom: 0.75rem;
   padding: 0.75rem;
   background: white;
@@ -332,31 +321,31 @@
   border-radius: 0.5rem;
 }
 
-.mvr-submodulo.activo {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-submodulo.activo {
   opacity: 1;
 }
 
-.mvr-submodulo.inactivo {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-submodulo.inactivo {
   opacity: 0.6;
 }
 
-.mvr-submodulo-header {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-submodulo-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 0.75rem;
 }
 
-.mvr-submodulo-header.sin-permisos {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-submodulo-header.sin-permisos {
   margin-bottom: 0;
 }
 
-.mvr-submodulo-nombre {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-submodulo-nombre {
   font-weight: 600;
   font-size: 0.9rem;
 }
 
-.mvr-submodulo-badge {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-submodulo-badge {
   display: flex;
   align-items: center;
   gap: 0.375rem;
@@ -366,24 +355,24 @@
   font-weight: 600;
 }
 
-.mvr-submodulo-badge.activo {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-submodulo-badge.activo {
   background: #d1fae5;
   color: #059669;
 }
 
-.mvr-submodulo-badge.inactivo {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-submodulo-badge.inactivo {
   background: #fee2e2;
   color: #dc2626;
 }
 
-.mvr-submodulo-permisos {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-submodulo-permisos {
   display: flex;
   gap: 0.5rem;
   padding-top: 0.75rem;
   border-top: 1px solid #e5e7eb;
 }
 
-.mvr-permiso-indicador {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-permiso-indicador {
   flex: 1;
   display: flex;
   align-items: center;
@@ -396,26 +385,26 @@
   border: 2px solid;
 }
 
-.mvr-permiso-indicador.small {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-permiso-indicador.small {
   gap: 0.375rem;
   padding: 0.5rem 0.75rem;
   border-radius: 6px;
   font-size: 0.75rem;
 }
 
-.mvr-permiso-indicador.activo {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-permiso-indicador.activo {
   background: #f0f9ff;
   border-color: #3b82f6;
   color: #1e40af;
 }
 
-.mvr-permiso-indicador.inactivo {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-permiso-indicador.inactivo {
   background: #f9fafb;
   border-color: #e5e7eb;
   color: #9ca3af;
 }
 
-.mvr-footer {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-footer {
   padding: 2rem 2.5rem;
   border-top: 1px solid #e5e7eb;
   display: flex;
@@ -425,7 +414,7 @@
   border-bottom-right-radius: 1rem;
 }
 
-.mvr-btn-cerrar-footer {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-btn-cerrar-footer {
   padding: 0.875rem 2rem ;
   border: 2px solid #949393 ;
   background: white ;
@@ -437,93 +426,90 @@
   transition: all 0.2s ;
 }
 
-.mvr-btn-cerrar-footer:hover {
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-btn-cerrar-footer:hover {
   background: #ef4444 ;
   border-color: #ef4444 ;
   color: white ;
 }
 
 @media (max-width: 768px) {
-  .mvr-contenido {
+  :where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-contenido {
     max-height: 95vh;
     margin: 0.5rem;
   }
 
-  .mvr-header {
+  :where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-header {
     padding: 1.5rem;
   }
 
-  .mvr-header h2 {
+  :where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-header h2 {
     font-size: 1.5rem;
   }
 
-  .mvr-tab-button {
+  :where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-tab-button {
     flex-direction: column;
     padding: 0.75rem 0.5rem;
     font-size: 0.875rem;
     gap: 0.25rem;
   }
 
-  .mvr-seccion-general,
-  .mvr-seccion-permisos {
+  :where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-seccion-general,
+:where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-seccion-permisos {
     padding: 1rem;
   }
 
-  .mvr-grid-dos-columnas {
+  :where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-grid-dos-columnas {
     grid-template-columns: 1fr;
   }
 
-  .mvr-footer {
+  :where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-footer {
     padding: 1.5rem;
   }
 
-  .mvr-modulo-header {
+  :where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-modulo-header {
     flex-direction: column;
     gap: 1rem;
     text-align: center;
   }
 
-  .mvr-modulo-info {
+  :where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-modulo-info {
     flex-direction: column;
   }
 
-  .mvr-modulo-permisos {
+  :where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-modulo-permisos {
     flex-direction: column;
   }
 
-  .mvr-submodulo-permisos {
+  :where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-submodulo-permisos {
     flex-wrap: wrap;
   }
 }
 
 @media (max-width: 480px) {
-  .mvr-overlay {
-    padding: 0;
-  }
 
-  .mvr-contenido {
+  :where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-contenido {
     max-height: 100vh;
     border-radius: 0;
     margin: 0;
   }
 
-  .mvr-header {
+  :where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-header {
     border-top-left-radius: 0;
     border-top-right-radius: 0;
     padding: 1rem;
   }
 
-  .mvr-header h2 {
+  :where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-header h2 {
     font-size: 1.25rem;
   }
 
-  .mvr-footer {
+  :where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-footer {
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
     padding: 1rem;
   }
 
-  .mvr-tab-button {
+  :where([data-ui-component="usuario-roles-modales-modalverroles"]) .mvr-tab-button {
     font-size: 0.75rem;
   }
 }

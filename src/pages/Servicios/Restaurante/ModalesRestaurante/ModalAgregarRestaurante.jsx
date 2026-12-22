@@ -1,3 +1,6 @@
+import Select from "../../../../components/ui/Select.jsx";
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
+import Form from "../../../../components/ui/Form.jsx";
 import { useState, useCallback } from 'react';
 import { X, Save, UtensilsCrossed, Package, MapPin, FileText } from 'lucide-react';
 import Swal from 'sweetalert2';
@@ -268,7 +271,7 @@ const ModalAgregarRestaurante = ({ onGuardar, onCerrar, proveedores = [] }) => {
         <label htmlFor="tipo_servicio">
           Tipo de Servicio <span className="modal-resto-required">*</span>
         </label>
-        <select
+        <Select
           id="tipo_servicio"
           name="tipo_servicio"
           value={formData.tipo_servicio}
@@ -279,7 +282,7 @@ const ModalAgregarRestaurante = ({ onGuardar, onCerrar, proveedores = [] }) => {
           {tiposServicio.map(tipo => (
             <option key={tipo} value={tipo}>{tipo}</option>
           ))}
-        </select>
+        </Select>
         <MensajeError nombreCampo="tipo_servicio" />
       </div>
 
@@ -287,7 +290,7 @@ const ModalAgregarRestaurante = ({ onGuardar, onCerrar, proveedores = [] }) => {
         <label htmlFor="categoria">
           Categoría <span className="modal-resto-required">*</span>
         </label>
-        <select
+        <Select
           id="categoria"
           name="categoria"
           value={formData.categoria}
@@ -298,7 +301,7 @@ const ModalAgregarRestaurante = ({ onGuardar, onCerrar, proveedores = [] }) => {
           {categorias.map(cat => (
             <option key={cat} value={cat}>{cat}</option>
           ))}
-        </select>
+        </Select>
         <MensajeError nombreCampo="categoria" />
       </div>
 
@@ -344,7 +347,7 @@ const ModalAgregarRestaurante = ({ onGuardar, onCerrar, proveedores = [] }) => {
         <label htmlFor="tipo_paquete">
           Tipo de Paquete <span className="modal-resto-required">*</span>
         </label>
-        <select
+        <Select
           id="tipo_paquete"
           name="tipo_paquete"
           value={formData.tipo_paquete}
@@ -355,7 +358,7 @@ const ModalAgregarRestaurante = ({ onGuardar, onCerrar, proveedores = [] }) => {
           {tiposPaquete.map(tipo => (
             <option key={tipo} value={tipo}>{tipo}</option>
           ))}
-        </select>
+        </Select>
         <MensajeError nombreCampo="tipo_paquete" />
       </div>
 
@@ -395,7 +398,7 @@ const ModalAgregarRestaurante = ({ onGuardar, onCerrar, proveedores = [] }) => {
         <label htmlFor="moneda">
           Moneda <span className="modal-resto-required">*</span>
         </label>
-        <select
+        <Select
           id="moneda"
           name="moneda"
           value={formData.moneda}
@@ -404,7 +407,7 @@ const ModalAgregarRestaurante = ({ onGuardar, onCerrar, proveedores = [] }) => {
           {monedas.map(m => (
             <option key={m} value={m}>{m}</option>
           ))}
-        </select>
+        </Select>
       </div>
 
       <div className="modal-resto-form-group modal-resto-form-group-full">
@@ -443,7 +446,7 @@ const ModalAgregarRestaurante = ({ onGuardar, onCerrar, proveedores = [] }) => {
         <label htmlFor="empresa_proveedora_id">
           Restaurante/Proveedor
         </label>
-        <select
+        <Select
           id="empresa_proveedora_id"
           name="empresa_proveedora_id"
           value={formData.empresa_proveedora_id}
@@ -455,7 +458,7 @@ const ModalAgregarRestaurante = ({ onGuardar, onCerrar, proveedores = [] }) => {
               {p.nombre_razon_social || p.nombre}
             </option>
           ))}
-        </select>
+        </Select>
       </div>
 
       <div className="modal-resto-form-group">
@@ -521,7 +524,7 @@ const ModalAgregarRestaurante = ({ onGuardar, onCerrar, proveedores = [] }) => {
         <label htmlFor="estado">
           Estado
         </label>
-        <select
+        <Select
           id="estado"
           name="estado"
           value={formData.estado}
@@ -530,7 +533,7 @@ const ModalAgregarRestaurante = ({ onGuardar, onCerrar, proveedores = [] }) => {
           {estados.map(e => (
             <option key={e} value={e}>{e}</option>
           ))}
-        </select>
+        </Select>
       </div>
 
       <div className="modal-resto-form-group">
@@ -569,7 +572,7 @@ const ModalAgregarRestaurante = ({ onGuardar, onCerrar, proveedores = [] }) => {
   );
 
   return (
-    <div className="modal-resto-overlay" onClick={onCerrar}>
+    <ModalShell owner="servicios-restaurante-modalesrestaurante-modalagregarrestaurante" className="modal-resto-overlay" onClick={onCerrar}>
       <div className="modal-resto-contenido modal-resto-xl" onClick={(e) => e.stopPropagation()}>
         <div className="modal-resto-header">
           <h2>Agregar Nuevo Servicio de Restaurante</h2>
@@ -613,12 +616,12 @@ const ModalAgregarRestaurante = ({ onGuardar, onCerrar, proveedores = [] }) => {
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="modal-resto-form">
+        <Form onSubmit={handleSubmit} className="modal-resto-form">
           {seccionActiva === 'generales' && renderSeccionGenerales()}
           {seccionActiva === 'paquete' && renderSeccionPaquete()}
           {seccionActiva === 'ubicacion' && renderSeccionUbicacion()}
           {seccionActiva === 'documentos' && renderSeccionDocumentos()}
-        </form>
+        </Form>
 
         <div className="modal-resto-footer">
           <div className="modal-resto-botones-izquierda">
@@ -639,7 +642,7 @@ const ModalAgregarRestaurante = ({ onGuardar, onCerrar, proveedores = [] }) => {
           </div>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 export default ModalAgregarRestaurante;

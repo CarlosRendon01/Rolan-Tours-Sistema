@@ -1,5 +1,8 @@
+import Select from "../../../../components/ui/Select.jsx";
+import DataTable from "../../../../components/ui/DataTable.jsx";
+import { lazyDialog } from "../../../../components/ui/lazyDialog.jsx";
 import { mostrarAviso } from '../../../../utils/dialogos.js';
-import React, { useState, useMemo, useReducer, useEffect } from "react";
+import { useState, useMemo, useReducer, useEffect } from 'react';
 import axios from "axios";
 import {
   Search,
@@ -18,12 +21,12 @@ import {
   RotateCcw,
 } from "lucide-react";
 import "./GestionPagos.css";
-import ModalVerPago from "../Modales/ModalVerPago";
-import ModalEditarPago from "../Modales/ModalEditarPago";
-import ModalReactivarPago from "../Modales/ModalReactivarPago";
-import ModalEliminarDefinitivo from "../Modales/ModalEliminarDefinitivo";
+const ModalVerPago = lazyDialog(() => import("../Modales/ModalVerPago"));
+const ModalEditarPago = lazyDialog(() => import("../Modales/ModalEditarPago"));
+const ModalReactivarPago = lazyDialog(() => import("../Modales/ModalReactivarPago"));
+const ModalEliminarDefinitivo = lazyDialog(() => import("../Modales/ModalEliminarDefinitivo"));
 import { modalEliminarPago } from "../Modales/modalEliminarPago";
-import ModalCrearTodosDesdePago from "../Modales/ModalCrearTodosDesdePago";
+const ModalCrearTodosDesdePago = lazyDialog(() => import("../Modales/ModalCrearTodosDesdePago"));
 import { API_CONFIG } from "../../../../config/api";
 
 const estadoInicial = {
@@ -159,7 +162,7 @@ const GestionPagos = ({ vistaActual, onCambiarVista }) => {
   const totalPaginas = Math.ceil(totalRegistros / registrosPorPagina);
   const indiceInicio = (paginaActual - 1) * registrosPorPagina;
   const indiceFinal = indiceInicio + registrosPorPagina;
-  const datosPaginados = datosFiltrados.slice(indiceInicio, indiceFinal);
+  const datosPaginados = useMemo(() => datosFiltrados.slice(indiceInicio, indiceFinal), [datosFiltrados, indiceInicio, indiceFinal]);
 
   const cambiarPagina = (nuevaPagina) => {
     if (nuevaPagina >= 1 && nuevaPagina <= totalPaginas) {
@@ -343,7 +346,7 @@ const GestionPagos = ({ vistaActual, onCambiarVista }) => {
           <div className="pagos-seccion-izquierda">
             <div className="pagos-control-registros">
               <label htmlFor="registros">Mostrar</label>
-              <select
+              <Select
                 id="registros"
                 value={registrosPorPagina}
                 onChange={manejarCambioRegistros}
@@ -354,14 +357,14 @@ const GestionPagos = ({ vistaActual, onCambiarVista }) => {
                 <option value={25}>25</option>
                 <option value={50}>50</option>
                 <option value={100}>100</option>
-              </select>
+              </Select>
               <span>registros</span>
             </div>
 
             <div className="pagos-filtro-estado">
               <Filter size={16} />
               <label htmlFor="filtro-vista">Vista:</label>
-              <select
+              <Select
                 id="filtro-vista"
                 value={vistaActual}
                 onChange={onCambiarVista}
@@ -371,14 +374,14 @@ const GestionPagos = ({ vistaActual, onCambiarVista }) => {
                 <option value="abonos">Pagos por Abonos</option>
                 <option value="recibos">Gestión de Recibos</option>
                 <option value="facturas">Gestión de Facturas</option>
-              </select>
+              </Select>
             </div>
 
             {rolUsuario === "admin" && (
               <div className="pagos-filtro-estado">
                 <Eye size={16} />
                 <label htmlFor="filtro-visibilidad">Estado:</label>
-                <select
+                <Select
                   id="filtro-visibilidad"
                   value={filtroVisibilidad}
                   onChange={manejarFiltroVisibilidad}
@@ -387,7 +390,7 @@ const GestionPagos = ({ vistaActual, onCambiarVista }) => {
                   <option value="activos">Activos</option>
                   <option value="eliminados">Eliminados</option>
                   <option value="todos">Todos</option>
-                </select>
+                </Select>
               </div>
             )}
           </div>
@@ -466,7 +469,7 @@ const GestionPagos = ({ vistaActual, onCambiarVista }) => {
               </p>
             </div>
           ) : (
-            <table className="pagos-tabla">
+            <DataTable className="pagos-tabla">
               <thead>
                 <tr className="pagos-fila-encabezado">
                   <th>ID</th>
@@ -620,7 +623,7 @@ const GestionPagos = ({ vistaActual, onCambiarVista }) => {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </DataTable>
           )}
         </div>
 

@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from "react";
+import { lazyDialog } from "../../components/ui/lazyDialog.jsx";
+import { useState, useEffect } from 'react';
 import axios from 'axios';
-import PrincipalComponente from "../Generales/Componentes/PrincipalComponente";
+
 import CardVehiculo from "./Componentes/CardVehiculo";
-import ModalMantenimiento from "./ModalesMantenimiento/ModalMantenimiento";
-import ModalRegistrarMantenimiento from "./ModalesMantenimiento/ModalRegistrarMantenimiento";
+const ModalMantenimiento = lazyDialog(() => import("./ModalesMantenimiento/ModalMantenimiento"));
+const ModalRegistrarMantenimiento = lazyDialog(() => import("./ModalesMantenimiento/ModalRegistrarMantenimiento"));
 import {
   Search,
   Filter,
@@ -204,7 +205,7 @@ const MantenimientoPrincipal = () => {
   };
 
   return (
-    <PrincipalComponente>
+    <>
       <div className="mantenimiento-principal">
         <div className="mantenimiento-encabezado">
           <div className="mantenimiento-seccion-logo">
@@ -368,7 +369,7 @@ const MantenimientoPrincipal = () => {
           />
         )}
       </div>
-    </PrincipalComponente>
+    </>
   );
 };
 export default MantenimientoPrincipal;

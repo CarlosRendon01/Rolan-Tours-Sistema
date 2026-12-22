@@ -1,4 +1,4 @@
-import React from "react";
+
 import PrincipalComponente from "../../Generales/Componentes/PrincipalComponente";
 import Cotizaciones from "./Cotizaciones";
 const PrincipalCotizacion = () => {

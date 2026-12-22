@@ -1,5 +1,6 @@
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
 import { mostrarAviso } from '../../../../utils/dialogos.js';
-import React, { useState } from "react";
+import { useState } from 'react';
 import { RotateCcw, X, Info } from "lucide-react";
 import "./ModalRestaurarOrden.css";
 
@@ -86,7 +87,7 @@ const ModalRestaurarOrden = ({ orden, alConfirmar, alCancelar }) => {
   if (!orden) return null;
 
   return (
-    <div className="modal-restaurar-overlay" onClick={manejarCancelar}>
+    <ModalShell owner="documentos-ordenservicio-modales-modalrestaurarorden" className="modal-restaurar-overlay" onClick={manejarCancelar}>
       <div
         className="modal-restaurar-contenedor"
         onClick={(e) => e.stopPropagation()}
@@ -158,7 +159,7 @@ const ModalRestaurarOrden = ({ orden, alConfirmar, alCancelar }) => {
           </button>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 export default ModalRestaurarOrden;

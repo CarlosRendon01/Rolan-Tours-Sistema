@@ -1,4 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import { useMemo } from 'react';
+import Select from "../../../../components/ui/Select.jsx";
+import DataTable from "../../../../components/ui/DataTable.jsx";
+import { useState } from 'react';
 import { Search, Edit, Eye, ChevronLeft, ChevronRight, Trash2, Building2, Store, Plus, Phone, CreditCard } from 'lucide-react';
 import './TablaProveedores.css';
 
@@ -15,26 +18,13 @@ const TablaProveedores = ({
   const [paginaActual, setPaginaActual] = useState(1);
   const [registrosPorPagina, setRegistrosPorPagina] = useState(10);
   const [terminoBusqueda, setTerminoBusqueda] = useState('');
-  const [puntosCarga, setPuntosCarga] = useState('');
+
   const [rolUsuario] = useState(localStorage.getItem('rol') || '');
   const [permisos] = useState(localStorage.getItem('permisos') || '');
 
-  useEffect(() => {
-    if (cargando) {
-      const interval = setInterval(() => {
-        setPuntosCarga(prev => {
-          if (prev === '...') return '';
-          return prev + '.';
-        });
-      }, 500);
 
-      return () => clearInterval(interval);
-    } else {
-      setPuntosCarga('');
-    }
-  }, [cargando]);
 
-  const proveedoresFiltrados = proveedores.filter(proveedor => {
+  const proveedoresFiltrados = useMemo(() => proveedores.filter(proveedor => {
     const busqueda = terminoBusqueda.toLowerCase();
     return (
       proveedor.nombre_razon_social?.toLowerCase().includes(busqueda) ||
@@ -42,13 +32,13 @@ const TablaProveedores = ({
       proveedor.rfc?.toLowerCase().includes(busqueda) ||
       proveedor.nombre_contacto?.toLowerCase().includes(busqueda)
     );
-  });
+  }), [proveedores, terminoBusqueda]);
 
   const totalRegistros = proveedoresFiltrados.length;
   const totalPaginas = Math.ceil(totalRegistros / registrosPorPagina);
   const indiceInicio = (paginaActual - 1) * registrosPorPagina;
   const indiceFin = indiceInicio + registrosPorPagina;
-  const proveedoresPaginados = proveedoresFiltrados.slice(indiceInicio, indiceFin);
+  const proveedoresPaginados = useMemo(() => proveedoresFiltrados.slice(indiceInicio, indiceFin), [proveedoresFiltrados, indiceInicio, indiceFin]);
 
   const totalProveedores = proveedores.length;
   const proveedoresActivos = proveedores.filter(p => p.activo === true).length;
@@ -160,7 +150,7 @@ const TablaProveedores = ({
       <div className="proveedores-controles">
         <div className="proveedores-control-registros">
           <label htmlFor="proveedores-registros">Mostrar</label>
-          <select
+          <Select
             id="proveedores-registros"
             value={registrosPorPagina}
             onChange={manejarCambioRegistros}
@@ -170,7 +160,7 @@ const TablaProveedores = ({
             <option value={10}>10</option>
             <option value={25}>25</option>
             <option value={50}>50</option>
-          </select>
+          </Select>
           <span>registros</span>
         </div>
 
@@ -204,7 +194,7 @@ const TablaProveedores = ({
 
       {cargando ? (
         <div className="proveedores-contenedor-tabla">
-          <table className="proveedores-tabla">
+          <DataTable className="proveedores-tabla">
             <thead>
               <tr className="proveedores-fila-encabezado">
                 <th>ID</th>
@@ -219,11 +209,11 @@ const TablaProveedores = ({
             <tbody>
               <tr>
                 <td colSpan="7" className="proveedores-mensaje-cargando">
-                  Cargando la información de los proveedores{puntosCarga}
+                  Cargando la información de los proveedores{'…'}
                 </td>
               </tr>
             </tbody>
-          </table>
+          </DataTable>
         </div>
       ) : proveedoresPaginados.length === 0 ? (
         <div className="proveedores-estado-vacio">
@@ -240,7 +230,7 @@ const TablaProveedores = ({
       ) : (
         <>
           <div className="proveedores-contenedor-tabla">
-            <table className="proveedores-tabla">
+            <DataTable className="proveedores-tabla">
               <thead>
                 <tr className="proveedores-fila-encabezado">
                   <th>ID</th>
@@ -365,7 +355,7 @@ const TablaProveedores = ({
                   );
                 })}
               </tbody>
-            </table>
+            </DataTable>
           </div>
 
           <div className="proveedores-pie-tabla">

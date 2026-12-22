@@ -1,5 +1,6 @@
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
 import { mostrarAviso } from '../../../../utils/dialogos.js';
-import React, { useState } from "react";
+import { useState } from 'react';
 import axios from "axios";
 import { X, XCircle, Trash2 } from "lucide-react";
 import "./ModalEliminarDefinitivo.css";
@@ -51,7 +52,7 @@ const ModalEliminarDefinitivo = ({
   };
 
   return (
-    <div className="modal-overlay-eliminar" onClick={manejarCancelar}>
+    <ModalShell owner="ventas-pagos-modales-modaleliminardefinitivo" className="modal-overlay-eliminar" onClick={manejarCancelar}>
       <div
         className="modal-contenido-eliminar"
         onClick={(e) => e.stopPropagation()}
@@ -145,7 +146,7 @@ const ModalEliminarDefinitivo = ({
           </button>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 

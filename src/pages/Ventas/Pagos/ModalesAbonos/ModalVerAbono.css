@@ -1,15 +1,4 @@
-.modal-ver-abono-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-  padding: 1rem;
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-overlay {
   animation: fadeIn 0.2s ease-out;
 }
 
@@ -22,7 +11,7 @@
   }
 }
 
-.modal-ver-abono-contenedor {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-contenedor {
   background: white;
   border-radius: 16px;
   width: 90%;
@@ -48,7 +37,7 @@
   }
 }
 
-.modal-ver-abono-header {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-header {
   padding: 2rem 2.5rem;
   border-bottom: 1px solid #e5e7eb;
   display: flex;
@@ -63,27 +52,27 @@
   margin: 0;
 }
 
-.modal-ver-abono-header-contenido {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-header-contenido {
   display: flex;
   align-items: center;
   gap: 1rem;
 }
 
-.modal-ver-abono-titulo {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-titulo {
   margin: 0;
   font-size: 2rem;
   font-weight: 700;
   color: white;
 }
 
-.modal-ver-abono-subtitulo {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-subtitulo {
   font-size: 0.875rem;
   margin: 0.5rem 0 0 0;
   opacity: 0.9;
   color: white;
 }
 
-.modal-ver-abono-boton-cerrar {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-boton-cerrar {
   background: rgba(255, 255, 255, 0.2);
   border: none;
   border-radius: 10px;
@@ -99,12 +88,12 @@
   padding: 0;
 }
 
-.modal-ver-abono-boton-cerrar:hover {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-boton-cerrar:hover {
   background: rgba(255, 255, 255, 0.3);
   transform: scale(1.05);
 }
 
-.modal-ver-abono-tabs {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-tabs {
   display: flex;
   background: linear-gradient(to bottom, #f8fafc 0%, #ffffff 100%);
   border-bottom: 1px solid #e5e7eb;
@@ -113,7 +102,7 @@
   z-index: 9;
 }
 
-.modal-ver-abono-tab {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-tab {
   flex: 1;
   display: flex;
   align-items: center;
@@ -130,17 +119,17 @@
   position: relative;
 }
 
-.modal-ver-abono-tab:hover:not(.activa) {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-tab:hover:not(.activa) {
   background: rgba(59, 130, 246, 0.05);
   color: #475569;
 }
 
-.modal-ver-abono-tab.activa {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-tab.activa {
   color: #2563eb;
   background: white;
 }
 
-.modal-ver-abono-tab.activa::after {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-tab.activa::after {
   content: "";
   position: absolute;
   bottom: -1px;
@@ -151,7 +140,7 @@
   border-radius: 3px 3px 0 0;
 }
 
-.modal-ver-abono-tab-badge {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-tab-badge {
   background: rgba(37, 99, 235, 0.1);
   color: #2563eb;
   padding: 0.25rem 0.625rem;
@@ -160,19 +149,19 @@
   font-weight: 700;
 }
 
-.modal-ver-abono-tab.activa .modal-ver-abono-tab-badge {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-tab.activa .modal-ver-abono-tab-badge {
   background: #2563eb;
   color: white;
 }
 
-.modal-ver-abono-contenido {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-contenido {
   flex: 1;
   overflow-y: auto;
   padding: 2.5rem;
   background: white;
 }
 
-.modal-ver-abono-tab-contenido {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-tab-contenido {
   animation: slideInTab 0.3s ease;
 }
 
@@ -187,7 +176,7 @@
   }
 }
 
-.modal-ver-abono-seccion-estado {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-seccion-estado {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -200,7 +189,7 @@
   border: 1px solid #e5e7eb;
 }
 
-.modal-ver-abono-badge-estado {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-badge-estado {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -213,25 +202,25 @@
   border: 2px solid;
 }
 
-.modal-ver-abono-badge-estado.estado-finalizado {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-badge-estado.estado-finalizado {
   background-color: #d1fae5;
   border-color: #10b981;
   color: #065f46;
 }
 
-.modal-ver-abono-badge-estado.estado-en-proceso {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-badge-estado.estado-en-proceso {
   background-color: #dbeafe;
   border-color: #3b82f6;
   color: #1e40af;
 }
 
-.modal-ver-abono-badge-estado.estado-vencido {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-badge-estado.estado-vencido {
   background-color: #fee2e2;
   border-color: #ef4444;
   color: #991b1b;
 }
 
-.modal-ver-abono-fecha-creacion {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-fecha-creacion {
   font-size: 0.875rem;
   color: #6b7280;
   text-align: center;
@@ -240,15 +229,15 @@
   gap: 0.375rem;
 }
 
-.modal-ver-abono-seccion {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-seccion {
   margin-bottom: 2rem;
 }
 
-.modal-ver-abono-seccion:last-child {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-seccion:last-child {
   margin-bottom: 0;
 }
 
-.modal-ver-abono-titulo-seccion {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-titulo-seccion {
   margin: 0 0 1.5rem 0;
   font-size: 1.25rem;
   font-weight: 700;
@@ -261,7 +250,7 @@
   gap: 0.625rem;
 }
 
-.modal-ver-abono-titulo-seccion::after {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-titulo-seccion::after {
   content: "";
   position: absolute;
   bottom: -3px;
@@ -271,13 +260,13 @@
   background-color: #2563eb;
 }
 
-.modal-ver-abono-grid {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 1.25rem;
 }
 
-.modal-ver-abono-campo {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-campo {
   background: #f9fafb;
   border: 2px solid #e5e7eb;
   border-radius: 10px;
@@ -285,13 +274,13 @@
   transition: all 0.2s ease;
 }
 
-.modal-ver-abono-campo:hover {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-campo:hover {
   border-color: #2563eb;
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
   background: white;
 }
 
-.modal-ver-abono-campo label {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-campo label {
   font-size: 0.875rem;
   font-weight: 600;
   color: #64748b;
@@ -301,20 +290,20 @@
   gap: 0.375rem;
 }
 
-.modal-ver-abono-valor {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-valor {
   font-size: 1rem;
   color: #1e293b;
   font-weight: 500;
   word-break: break-word;
 }
 
-.modal-ver-abono-valor-destacado {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-valor-destacado {
   font-size: 1.125rem;
   font-weight: 700;
   color: #2563eb;
 }
 
-.modal-ver-abono-progreso-contenedor {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-progreso-contenedor {
   background: linear-gradient(to bottom, #f8fafc 0%, #ffffff 100%);
   border: 2px solid #e5e7eb;
   border-radius: 10px;
@@ -322,26 +311,26 @@
   margin-bottom: 1.5rem;
 }
 
-.modal-ver-abono-progreso-info {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-progreso-info {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 1rem;
 }
 
-.modal-ver-abono-progreso-texto {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-progreso-texto {
   font-size: 0.875rem;
   font-weight: 600;
   color: #64748b;
 }
 
-.modal-ver-abono-progreso-porcentaje {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-progreso-porcentaje {
   font-size: 1.5rem;
   font-weight: 700;
   color: #2563eb;
 }
 
-.modal-ver-abono-barra-progreso {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-barra-progreso {
   width: 100%;
   height: 12px;
   background: #e5e7eb;
@@ -349,20 +338,20 @@
   overflow: hidden;
 }
 
-.modal-ver-abono-barra-progreso-relleno {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-barra-progreso-relleno {
   height: 100%;
   background: linear-gradient(90deg, #2563eb 0%, #3b82f6 100%);
   border-radius: 6px;
   transition: width 0.5s ease-in-out;
 }
 
-.modal-ver-abono-estadisticas-grid {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-estadisticas-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 1.25rem;
 }
 
-.modal-ver-abono-tarjeta-stat {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-tarjeta-stat {
   background: #f9fafb;
   border: 2px solid #e5e7eb;
   border-radius: 10px;
@@ -370,20 +359,20 @@
   transition: all 0.2s ease;
 }
 
-.modal-ver-abono-tarjeta-stat:hover {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-tarjeta-stat:hover {
   border-color: #2563eb;
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
   background: white;
   transform: translateY(-2px);
 }
 
-.modal-ver-abono-stat-contenido {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-stat-contenido {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
 }
 
-.modal-ver-abono-stat-label {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-stat-label {
   font-size: 0.875rem;
   color: #64748b;
   font-weight: 600;
@@ -392,35 +381,35 @@
   gap: 0.5rem;
 }
 
-.modal-ver-abono-stat-valor {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-stat-valor {
   font-size: 1.5rem;
   font-weight: 700;
   color: #1f2937;
 }
 
-.modal-ver-abono-tarjeta-stat.destacado {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-tarjeta-stat.destacado {
   background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
   border: 2px solid #10b981;
 }
 
-.modal-ver-abono-tarjeta-stat.destacado:hover {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-tarjeta-stat.destacado:hover {
   border-color: #059669;
   box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
 }
 
-.modal-ver-abono-tarjeta-stat.destacado .modal-ver-abono-stat-valor {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-tarjeta-stat.destacado .modal-ver-abono-stat-valor {
   color: #065f46;
   font-size: 1.75rem;
 }
 
-.modal-ver-abono-info-adicional {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-info-adicional {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 1rem;
   margin-top: 1.5rem;
 }
 
-.modal-ver-abono-info-item {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-info-item {
   background: #f9fafb;
   border: 2px solid #e5e7eb;
   border-radius: 10px;
@@ -432,32 +421,32 @@
   transition: all 0.2s ease;
 }
 
-.modal-ver-abono-info-item:hover {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-info-item:hover {
   border-color: #2563eb;
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
   background: white;
 }
 
-.modal-ver-abono-info-label {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-info-label {
   font-size: 0.875rem;
   color: #64748b;
   font-weight: 600;
 }
 
-.modal-ver-abono-info-valor {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-info-valor {
   font-size: 1rem;
   font-weight: 700;
   color: #1f2937;
 }
 
-.modal-ver-abono-info-valor.destacado {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-info-valor.destacado {
   display: flex;
   align-items: center;
   gap: 0.375rem;
   color: #d97706;
 }
 
-.modal-ver-abono-sin-abonos {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-sin-abonos {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -470,19 +459,19 @@
   border: 2px dashed #e5e7eb;
 }
 
-.modal-ver-abono-sin-abonos p {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-sin-abonos p {
   margin: 1rem 0 0 0;
   font-size: 1rem;
   font-weight: 500;
 }
 
-.modal-ver-abono-historial {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-historial {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
 }
 
-.modal-ver-abono-item-historial {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-item-historial {
   background: white;
   border: 2px solid #e5e7eb;
   border-radius: 12px;
@@ -490,19 +479,19 @@
   transition: all 0.2s ease;
 }
 
-.modal-ver-abono-item-historial:hover {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-item-historial:hover {
   border-color: #2563eb;
   box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1);
   transform: translateY(-2px);
 }
 
-.modal-ver-abono-item-historial.eliminado {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-item-historial.eliminado {
   background: #fef2f2;
   border-color: #fca5a5;
   opacity: 0.8;
 }
 
-.modal-ver-abono-historial-header {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-historial-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -511,7 +500,7 @@
   gap: 1rem;
 }
 
-.modal-ver-abono-historial-numero {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-historial-numero {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -524,7 +513,7 @@
   flex-shrink: 0;
 }
 
-.modal-ver-abono-historial-monto {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-historial-monto {
   font-size: 1.5rem;
   font-weight: 700;
   color: #10b981;
@@ -532,7 +521,7 @@
     "Courier New", monospace;
 }
 
-.modal-ver-abono-historial-fecha {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-historial-fecha {
   display: flex;
   align-items: center;
   gap: 0.375rem;
@@ -541,13 +530,13 @@
   font-weight: 500;
 }
 
-.modal-ver-abono-historial-contenido {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-historial-contenido {
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
 
-.modal-ver-abono-historial-info {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-historial-info {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -555,7 +544,7 @@
   flex-wrap: wrap;
 }
 
-.modal-ver-abono-historial-metodo {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-historial-metodo {
   font-size: 0.875rem;
   color: #64748b;
   font-weight: 600;
@@ -564,13 +553,13 @@
   gap: 0.5rem;
 }
 
-.modal-ver-abono-referencia {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-referencia {
   font-size: 0.75rem;
   color: #9ca3af;
   font-style: italic;
 }
 
-.modal-ver-abono-historial-observaciones {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-historial-observaciones {
   font-size: 0.875rem;
   color: #6b7280;
   padding: 1rem;
@@ -580,7 +569,7 @@
   line-height: 1.5;
 }
 
-.modal-ver-abono-botones-accion {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-botones-accion {
   display: flex;
   gap: 0.75rem;
   margin-top: 1rem;
@@ -589,7 +578,7 @@
   flex-wrap: wrap;
 }
 
-.modal-ver-abono-boton-accion {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-boton-accion {
   padding: 0.625rem 1.25rem;
   border: none;
   border-radius: 8px;
@@ -602,40 +591,40 @@
   transition: all 0.2s ease;
 }
 
-.modal-ver-abono-boton-eliminar {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-boton-eliminar {
   background: #ef4444;
   color: white;
 }
 
-.modal-ver-abono-boton-eliminar:hover {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-boton-eliminar:hover {
   background: #dc2626;
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
 }
 
-.modal-ver-abono-boton-restaurar {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-boton-restaurar {
   background: #10b981;
   color: white;
 }
 
-.modal-ver-abono-boton-restaurar:hover {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-boton-restaurar:hover {
   background: #059669;
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
 }
 
-.modal-ver-abono-boton-eliminar-definitivo {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-boton-eliminar-definitivo {
   background: #dc2626;
   color: white;
 }
 
-.modal-ver-abono-boton-eliminar-definitivo:hover {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-boton-eliminar-definitivo:hover {
   background: #991b1b;
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
 }
 
-.modal-ver-abono-observaciones-contenido {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-observaciones-contenido {
   padding: 1.25rem;
   background: #f9fafb;
   border-radius: 10px;
@@ -646,7 +635,7 @@
   word-break: break-word;
 }
 
-.modal-ver-abono-footer {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-footer {
   padding: 2rem 2.5rem;
   border-top: 1px solid #e5e7eb;
   display: flex;
@@ -661,7 +650,7 @@
   z-index: 10;
 }
 
-.modal-ver-abono-boton-secundario {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-boton-secundario {
   padding: 0.875rem 2rem;
   border: 2px solid #d1d5db;
   background: white;
@@ -673,7 +662,7 @@
   transition: all 0.2s;
 }
 
-.modal-ver-abono-boton-secundario:hover {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-boton-secundario:hover {
   background: #ef4444;
   border-color: #ef4444;
   color: white;
@@ -681,95 +670,87 @@
   box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
 }
 
-.modal-ver-abono-contenido::-webkit-scrollbar {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-contenido::-webkit-scrollbar {
   width: 6px;
 }
 
-.modal-ver-abono-contenido::-webkit-scrollbar-track {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-contenido::-webkit-scrollbar-track {
   background: #f1f5f9;
 }
 
-.modal-ver-abono-contenido::-webkit-scrollbar-thumb {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-contenido::-webkit-scrollbar-thumb {
   background: #cbd5e1;
   border-radius: 3px;
 }
 
-.modal-ver-abono-contenido::-webkit-scrollbar-thumb:hover {
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-contenido::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
 
 @media (max-width: 768px) {
-  .modal-ver-abono-overlay {
-    padding: 1rem;
-    align-items: center;
-    justify-content: center;
-  }
 
-  .modal-ver-abono-contenedor {
+  :where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-contenedor {
     max-height: 85vh;
     border-radius: 16px;
   }
 
-  .modal-ver-abono-header {
+  :where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-header {
     padding: 1.5rem;
   }
 
-  .modal-ver-abono-titulo {
+  :where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-titulo {
     font-size: 1.5rem;
   }
 
-  .modal-ver-abono-tabs {
+  :where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-tabs {
     top: 72px;
   }
 
-  .modal-ver-abono-tab {
+  :where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-tab {
     flex-direction: column;
     padding: 0.75rem 0.5rem;
     font-size: 0.875rem;
     gap: 0.25rem;
   }
 
-  .modal-ver-abono-contenido {
+  :where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-contenido {
     padding: 1.5rem;
   }
 
-  .modal-ver-abono-grid,
-  .modal-ver-abono-estadisticas-grid,
-  .modal-ver-abono-info-adicional {
+  :where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-grid,
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-estadisticas-grid,
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-info-adicional {
     grid-template-columns: 1fr;
   }
 
-  .modal-ver-abono-footer {
+  :where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-footer {
     padding: 1rem 1.5rem;
   }
 
-  .modal-ver-abono-botones-accion {
+  :where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-botones-accion {
     flex-direction: column;
   }
 
-  .modal-ver-abono-boton-accion {
+  :where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-boton-accion {
     width: 100%;
     justify-content: center;
   }
 }
 
 @media (max-width: 480px) {
-  .modal-ver-abono-overlay {
-    padding: 0;
-  }
 
-  .modal-ver-abono-contenedor {
+  :where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-contenedor {
     max-height: 100vh;
     border-radius: 0;
     margin: 0;
   }
 
-  .modal-ver-abono-header {
+  :where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-header {
     border-top-left-radius: 0;
     border-top-right-radius: 0;
   }
 
-  .modal-ver-abono-footer {
+  :where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-footer {
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
   }

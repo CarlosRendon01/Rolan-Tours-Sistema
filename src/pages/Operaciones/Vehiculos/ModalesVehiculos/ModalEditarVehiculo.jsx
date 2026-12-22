@@ -1,3 +1,5 @@
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
+import Form from "../../../../components/ui/Form.jsx";
 import { useState, useEffect, useCallback } from 'react';
 import { X, Save, Car, FileText, Image } from 'lucide-react';
 import './ModalEditarVehiculo.css';
@@ -667,7 +669,7 @@ const ModalEditarVehiculo = ({ vehiculo, onGuardar, onCerrar }) => {
   );
 
   return (
-    <div className="mev-overlay" onClick={onCerrar}>
+    <ModalShell owner="operaciones-vehiculos-modalesvehiculos-modaleditarvehiculo" className="mev-overlay" onClick={onCerrar}>
       <div className="mev-contenido modal-xl" onClick={(e) => e.stopPropagation()}>
         <div className="mev-header">
           <h2>Editar Vehículo</h2>
@@ -703,11 +705,11 @@ const ModalEditarVehiculo = ({ vehiculo, onGuardar, onCerrar }) => {
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="mev-form">
+        <Form onSubmit={handleSubmit} className="mev-form">
           {seccionActiva === 'basicos' && renderSeccionBasicos()}
           {seccionActiva === 'adicionales' && renderSeccionAdicionales()}
           {seccionActiva === 'documentos' && renderSeccionDocumentos()}
-        </form>
+        </Form>
 
         <div className="mev-footer">
           <div className="mev-botones-izquierda">
@@ -728,7 +730,7 @@ const ModalEditarVehiculo = ({ vehiculo, onGuardar, onCerrar }) => {
           </div>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 export default ModalEditarVehiculo;

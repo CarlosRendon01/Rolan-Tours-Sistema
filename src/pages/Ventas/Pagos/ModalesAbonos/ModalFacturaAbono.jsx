@@ -1,4 +1,5 @@
-import React, { useState, useRef } from "react";
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
+import { useState, useRef } from 'react';
 import axios from "axios";
 import {
   X,
@@ -261,7 +262,7 @@ const ModalFacturaAbono = ({
   };
 
   return (
-    <div className="modal-factura-overlay" onClick={manejarCerrar}>
+    <ModalShell owner="ventas-pagos-modalesabonos-modalfacturaabono" className="modal-factura-overlay" onClick={manejarCerrar}>
       <div
         className="modal-factura-contenedor"
         onClick={(e) => e.stopPropagation()}
@@ -551,7 +552,7 @@ const ModalFacturaAbono = ({
           </div>
         )}
       </div>
-    </div>
+    </ModalShell>
   );
 };
 

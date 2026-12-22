@@ -1,16 +1,5 @@
 
-.mvr-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(4px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-overlay {
   animation: mvrFadeIn 0.2s ease;
 }
 
@@ -24,7 +13,7 @@
   }
 }
 
-.mvr-contenido {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-contenido {
   background: white;
   border-radius: 16px;
   max-width: 1200px;
@@ -50,7 +39,7 @@
   }
 }
 
-.mvr-header {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-header {
   padding: 2rem;
   border-bottom: 1px solid #006eff;
   display: flex;
@@ -62,34 +51,34 @@
   border-top-right-radius: 12px;
 }
 
-.mvr-header-contenido {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-header-contenido {
   display: flex;
   align-items: center;
   gap: 1rem;
 }
 
-.mvr-icono-header {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-icono-header {
   color: #ffffff !important;
   background: rgba(255, 255, 255, 0.2) !important;
   padding: 12px;
   border-radius: 12px;
 }
 
-.mvr-header-contenido h2 {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-header-contenido h2 {
   margin: 0;
   font-size: 1.5rem;
   color: #ffffff ;
   font-weight: 700;
 }
 
-.mvr-subtitulo {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-subtitulo {
   color: #e2e8f0 ;
   font-size: 0.9rem;
   margin: 0.25rem 0 0 0;
   font-weight: 500;
 }
 
-.mvr-btn-cerrar {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-btn-cerrar {
   background: #f1f5f9;
   border: none;
   width: 40px;
@@ -103,48 +92,48 @@
   color: #64748b;
 }
 
-.mvr-btn-cerrar:hover {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-btn-cerrar:hover {
   background: #e2e8f0;
   color: #1e293b;
 }
 
-.mvr-body {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-body {
   padding: 2rem;
   overflow-y: auto;
   flex: 1;
 }
 
-.mvr-body::-webkit-scrollbar {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-body::-webkit-scrollbar {
   width: 8px;
 }
 
-.mvr-body::-webkit-scrollbar-track {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-body::-webkit-scrollbar-track {
   background: #f1f5f9;
 }
 
-.mvr-body::-webkit-scrollbar-thumb {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-body::-webkit-scrollbar-thumb {
   background: #cbd5e1;
   border-radius: 4px;
 }
 
-.mvr-body::-webkit-scrollbar-thumb:hover {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-body::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
 
-.mvr-contenido-principal {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-contenido-principal {
   display: grid;
   grid-template-columns: 1fr 380px;
   gap: 2rem;
   margin-bottom: 2rem;
 }
 
-.mvr-columna-izquierda {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-columna-izquierda {
   display: flex;
   flex-direction: column;
   gap: 2rem;
 }
 
-.mvr-servicio-hero {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-servicio-hero {
   background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
   border-radius: 16px;
   padding: 2rem;
@@ -158,7 +147,7 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
 }
 
-.mvr-servicio-hero::before {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-servicio-hero::before {
   content: '';
   position: absolute;
   top: -50%;
@@ -168,31 +157,31 @@
   border-radius: 50%;
 }
 
-.mvr-servicio-hero-content {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-servicio-hero-content {
   position: relative;
   z-index: 1;
 }
 
-.mvr-servicio-titulo {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-servicio-titulo {
   font-size: 1.75rem;
   font-weight: 700;
   margin: 0 0 0.5rem 0;
   color: #353232 !important;
 }
 
-.mvr-servicio-subtitulo {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-servicio-subtitulo {
   color: #313233;
   font-size: 1rem;
   margin: 0 0 2rem 0;
 }
 
-.mvr-specs-grid {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-specs-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
 }
 
-.mvr-servicio-imagen-container {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-servicio-imagen-container {
   position: relative;
   z-index: 1;
   display: flex;
@@ -204,7 +193,7 @@
   border: 2px solid rgba(59, 57, 57, 0.1);
 }
 
-.mvr-servicio-foto {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-servicio-foto {
   width: 100%;
   height: auto;
   max-height: 250px;
@@ -213,7 +202,7 @@
   filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
 }
 
-.mvr-servicio-sin-foto {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-servicio-sin-foto {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -225,17 +214,17 @@
   padding: 2rem;
 }
 
-.mvr-servicio-sin-foto svg {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-servicio-sin-foto svg {
   opacity: 0.5;
 }
 
-.mvr-spec-item {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-spec-item {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
 }
 
-.mvr-spec-label {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-spec-label {
   color: #696a6d;
   font-size: 0.75rem;
   text-transform: uppercase;
@@ -243,17 +232,17 @@
   font-weight: 600;
 }
 
-.mvr-spec-valor {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-spec-valor {
   color: rgb(56, 52, 52);
   font-size: 1.25rem;
   font-weight: 700;
 }
 
-.mvr-seccion-detalles {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-seccion-detalles {
   margin-bottom: 2rem;
 }
 
-.mvr-titulo-seccion {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-titulo-seccion {
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -265,17 +254,17 @@
   border-bottom: 2px solid #e2e8f0;
 }
 
-.mvr-titulo-seccion svg {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-titulo-seccion svg {
   color: #3b82f6;
 }
 
-.mvr-detalles-grid {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-detalles-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
 }
 
-.mvr-detalle-item {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-detalle-item {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 12px;
@@ -283,20 +272,20 @@
   transition: all 0.2s;
 }
 
-.mvr-detalle-item:hover {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-detalle-item:hover {
   background: white;
   border-color: #cbd5e1;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
 }
 
-.mvr-detalle-header {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-detalle-header {
   display: flex;
   align-items: center;
   gap: 0.75rem;
   margin-bottom: 0.5rem;
 }
 
-.mvr-detalle-icono {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-detalle-icono {
   width: 36px;
   height: 36px;
   background: white;
@@ -308,7 +297,7 @@
   flex-shrink: 0;
 }
 
-.mvr-detalle-label {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-detalle-label {
   font-size: 0.8rem;
   color: #64748b;
   font-weight: 600;
@@ -316,7 +305,7 @@
   letter-spacing: 0.3px;
 }
 
-.mvr-detalle-valor {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-detalle-valor {
   font-size: 1.1rem;
   color: #1e293b;
   font-weight: 700;
@@ -324,11 +313,11 @@
   margin-top: 0.25rem;
 }
 
-.mvr-detalle-valor.destacado {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-detalle-valor.destacado {
   color: #3b82f6;
 }
 
-.mvr-badge-estado {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-badge-estado {
   padding: 0.5rem 1rem;
   border-radius: 8px;
   font-size: 0.85rem;
@@ -338,28 +327,28 @@
   display: inline-block;
 }
 
-.mvr-badge-estado.activo {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-badge-estado.activo {
   background: #dcfce7;
   color: #166534;
 }
 
-.mvr-badge-estado.inactivo {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-badge-estado.inactivo {
   background: #fee2e2;
   color: #991b1b;
 }
 
-.mvr-badge-estado.mantenimiento {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-badge-estado.mantenimiento {
   background: #fef3c7;
   color: #92400e;
 }
 
-.mvr-columna-derecha {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-columna-derecha {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
 }
 
-.mvr-card-estadistica {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-card-estadistica {
   background: white;
   border: 1px solid #e2e8f0;
   border-radius: 16px;
@@ -367,7 +356,7 @@
   box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
 }
 
-.mvr-card-header {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-card-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -376,7 +365,7 @@
   border-bottom: 1px solid #f1f5f9;
 }
 
-.mvr-card-titulo {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-card-titulo {
   font-size: 0.85rem;
   font-weight: 700;
   color: #64748b;
@@ -385,17 +374,17 @@
   margin: 0;
 }
 
-.mvr-card-icono {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-card-icono {
   color: #94a3b8;
 }
 
-.mvr-ubicacion-lista {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-ubicacion-lista {
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
 
-.mvr-ubicacion-item {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-ubicacion-item {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -404,7 +393,7 @@
   border-radius: 10px;
 }
 
-.mvr-ubicacion-label {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-ubicacion-label {
   font-size: 0.8rem;
   color: #64748b;
   font-weight: 600;
@@ -412,7 +401,7 @@
   letter-spacing: 0.3px;
 }
 
-.mvr-ubicacion-valor {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-ubicacion-valor {
   font-size: 0.95rem;
   color: #1e293b;
   font-weight: 600;
@@ -421,13 +410,13 @@
   gap: 0.5rem;
 }
 
-.mvr-proveedor-lista {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-proveedor-lista {
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
 
-.mvr-proveedor-item {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-proveedor-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -436,25 +425,25 @@
   border-radius: 10px;
 }
 
-.mvr-proveedor-label {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-proveedor-label {
   font-size: 0.9rem;
   color: #64748b;
   font-weight: 600;
 }
 
-.mvr-proveedor-valor {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-proveedor-valor {
   font-size: 1rem;
   color: #1e293b;
   font-weight: 700;
 }
 
-.mvr-disponibilidad-container {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-disponibilidad-container {
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
 
-.mvr-disponibilidad-item {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-disponibilidad-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -463,13 +452,13 @@
   border-radius: 10px;
 }
 
-.mvr-disponibilidad-label {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-disponibilidad-label {
   font-size: 0.9rem;
   color: #64748b;
   font-weight: 600;
 }
 
-.mvr-disponibilidad-valor {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-disponibilidad-valor {
   font-size: 1rem;
   color: #1e293b;
   font-weight: 700;
@@ -478,7 +467,7 @@
   gap: 0.5rem;
 }
 
-.mvr-badge-disponibilidad {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-badge-disponibilidad {
   padding: 0.5rem 1rem;
   border-radius: 8px;
   font-size: 0.85rem;
@@ -487,23 +476,23 @@
   letter-spacing: 0.5px;
 }
 
-.mvr-badge-disponibilidad.disponible {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-badge-disponibilidad.disponible {
   background: #dcfce7;
   color: #166534;
 }
 
-.mvr-badge-disponibilidad.no-disponible {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-badge-disponibilidad.no-disponible {
   background: #fee2e2;
   color: #991b1b;
 }
 
-.mvr-documentos-grid {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-documentos-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
 }
 
-.mvr-documento-item {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-documento-item {
   background: #f8fafc;
   border: 2px dashed #cbd5e1;
   border-radius: 12px;
@@ -516,30 +505,30 @@
   transition: all 0.2s;
 }
 
-.mvr-documento-item:hover {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-documento-item:hover {
   background: white;
   border-color: #3b82f6;
   border-style: solid;
 }
 
-.mvr-documento-item svg {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-documento-item svg {
   color: #64748b;
 }
 
-.mvr-documento-item span {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-documento-item span {
   font-size: 0.9rem;
   color: #475569;
   font-weight: 600;
 }
 
-.mvr-botones-documento {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-botones-documento {
   display: flex;
   gap: 8px;
   width: 100%;
   margin-top: 8px;
 }
 
-.mvr-btn-descargar {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-btn-descargar {
   padding: 8px 14px;
   border: none;
   border-radius: 8px;
@@ -554,29 +543,29 @@
   flex: 1;
 }
 
-.mvr-btn-ver {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-btn-ver {
   background: #3b82f6;
   color: white;
 }
 
-.mvr-btn-ver:hover {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-btn-ver:hover {
   background: #2563eb;
   transform: translateY(-2px);
   box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
 }
 
-.mvr-btn-download {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-btn-download {
   background: #10b981;
   color: white;
 }
 
-.mvr-btn-download:hover {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-btn-download:hover {
   background: #059669;
   transform: translateY(-2px);
   box-shadow: 0 4px 8px rgba(16, 185, 129, 0.3);
 }
 
-.mvr-sin-documentos {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-sin-documentos {
   grid-column: 1 / -1;
   text-align: center;
   color: #94a3b8;
@@ -584,7 +573,7 @@
   padding: 2rem;
 }
 
-.mvr-comentarios-box {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-comentarios-box {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 12px;
@@ -594,7 +583,7 @@
   font-size: 0.95rem;
 }
 
-.mvr-footer {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-footer {
   padding: 1.5rem 2rem;
   border-top: 1px solid #e2e8f0;
   display: flex;
@@ -602,7 +591,7 @@
   background: #f8fafc;
 }
 
-.mvr-btn-cerrar-footer {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-btn-cerrar-footer {
   padding: 0.75rem 2rem;
   background: white;
   color: #475569;
@@ -614,63 +603,63 @@
   transition: all 0.2s;
 }
 
-.mvr-btn-cerrar-footer:hover {
+:where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-btn-cerrar-footer:hover {
   background: #ec150d;
   border-color: #cbd5e1;
   color: #ffffff;
 }
 
 @media (max-width: 1024px) {
-  .mvr-contenido-principal {
+  :where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-contenido-principal {
     grid-template-columns: 1fr;
   }
 
-  .mvr-servicio-hero {
+  :where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-servicio-hero {
     grid-template-columns: 1fr 250px;
   }
 
-  .mvr-columna-derecha {
+  :where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-columna-derecha {
     grid-template-columns: repeat(2, 1fr);
     display: grid;
   }
 }
 
 @media (max-width: 768px) {
-  .mvr-contenido {
+  :where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-contenido {
     width: 100%;
     max-height: 100vh;
     border-radius: 0;
   }
 
-  .mvr-header {
+  :where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-header {
     padding: 1.5rem;
   }
 
-  .mvr-body {
+  :where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-body {
     padding: 1.5rem;
   }
 
-  .mvr-servicio-hero {
+  :where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-servicio-hero {
     grid-template-columns: 1fr;
   }
 
-  .mvr-servicio-imagen-container {
+  :where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-servicio-imagen-container {
     order: -1;
   }
 
-  .mvr-specs-grid {
+  :where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-specs-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .mvr-detalles-grid {
+  :where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-detalles-grid {
     grid-template-columns: 1fr;
   }
 
-  .mvr-columna-derecha {
+  :where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-columna-derecha {
     grid-template-columns: 1fr;
   }
 
-  .mvr-documentos-grid {
+  :where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-documentos-grid {
     grid-template-columns: 1fr;
   }
 }

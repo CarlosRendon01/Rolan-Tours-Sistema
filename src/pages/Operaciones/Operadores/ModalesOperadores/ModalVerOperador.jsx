@@ -1,3 +1,4 @@
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
 import {
   X, User, Phone, Mail, Calendar, CreditCard,
   FileText, Hash, Shield, Clock, Eye, Download,
@@ -124,7 +125,7 @@ const ModalVerOperador = ({ operador, onCerrar }) => {
   const IconoLicencia = estadoLicencia.icono;
   const IconoExamen = estadoExamen.icono;
   return (
-    <div className="mvo-overlay" onClick={onCerrar}>
+    <ModalShell owner="operaciones-operadores-modalesoperadores-modalveroperador" className="mvo-overlay" onClick={onCerrar}>
       <div className="mvo-contenido" onClick={(e) => e.stopPropagation()}>
         <div className="mvo-header">
           <div className="mvo-header-contenido">
@@ -468,7 +469,7 @@ const ModalVerOperador = ({ operador, onCerrar }) => {
           </button>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 export default ModalVerOperador;

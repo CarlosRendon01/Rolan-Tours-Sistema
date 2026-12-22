@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import ModalShell from "../../components/ui/ModalShell.jsx";
+import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import axios from 'axios';
 import {
@@ -259,7 +260,7 @@ const CalendarioViajes = ({ onActualizarEstadisticas }) => {
     if (!mostrarModal || !eventoSeleccionado) return null;
 
     return createPortal(
-      <div
+      <ModalShell owner="dashboard-calendarioviajes"
         className="calendario-superposicion-modal"
         onClick={cerrarModal}
         style={{
@@ -356,7 +357,7 @@ const CalendarioViajes = ({ onActualizarEstadisticas }) => {
             </div>
           </div>
         </div>
-      </div>,
+      </ModalShell>,
       document.body
     );
   };

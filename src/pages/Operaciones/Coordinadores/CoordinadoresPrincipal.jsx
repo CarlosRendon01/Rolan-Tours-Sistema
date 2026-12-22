@@ -1,11 +1,12 @@
+import { lazyDialog } from "../../../components/ui/lazyDialog.jsx";
 import { mostrarAviso } from '../../../utils/dialogos.js';
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import axios from 'axios';
 import TablaCoordinadores from './Componentes/TablaCoordinadores';
-import PrincipalComponente from '../../Generales/Componentes/PrincipalComponente';
-import ModalAgregarCoordinador from './ModalesCoordinadores/ModalAgregarCoordinador';
-import ModalVerCoordinador from './ModalesCoordinadores/ModalVerCoordinador';
-import ModalEditarCoordinador from './ModalesCoordinadores/ModalEditarCoordinador';
+
+const ModalAgregarCoordinador = lazyDialog(() => import("./ModalesCoordinadores/ModalAgregarCoordinador"));
+const ModalVerCoordinador = lazyDialog(() => import("./ModalesCoordinadores/ModalVerCoordinador"));
+const ModalEditarCoordinador = lazyDialog(() => import("./ModalesCoordinadores/ModalEditarCoordinador"));
 import { modalEliminarCoordinador } from './ModalesCoordinadores/ModalEliminarCoordinador';
 import './CoordinadoresPrincipal.css';
 import { API_CONFIG } from '../../../config/api';
@@ -115,14 +116,14 @@ const CoordinadoresPrincipal = () => {
                 formData.append('contacto_emergencia', nuevoCoordinador.contacto_emergencia);
                 formData.append('ciudad', nuevoCoordinador.ciudad);
                 formData.append('estado', nuevoCoordinador.estado);
-                if (coordinadorActualizado.nss) formData.append('nss', coordinadorActualizado.nss);
-                if (coordinadorActualizado.institucion_seguro) formData.append('institucion_seguro', coordinadorActualizado.institucion_seguro);
-                if (coordinadorActualizado.idiomas) formData.append('idiomas', coordinadorActualizado.idiomas);
-                if (coordinadorActualizado.comentarios) formData.append('comentarios', coordinadorActualizado.comentarios);
+                if (nuevoCoordinador.nss) formData.append('nss', nuevoCoordinador.nss);
+                if (nuevoCoordinador.institucion_seguro) formData.append('institucion_seguro', nuevoCoordinador.institucion_seguro);
+                if (nuevoCoordinador.idiomas) formData.append('idiomas', nuevoCoordinador.idiomas);
+                if (nuevoCoordinador.comentarios) formData.append('comentarios', nuevoCoordinador.comentarios);
                 formData.append('costo_dia', parseFloat(nuevoCoordinador.costo_dia) || 0);
                 formData.append('experiencia_anos', parseInt(nuevoCoordinador.experiencia_anos) || 0);
                 formData.append('especialidades', nuevoCoordinador.especialidades);
-                formData.append('certificacion_oficial', coordinadorActualizado.certificacion_oficial ? '1' : '0');
+                formData.append('certificacion_oficial', nuevoCoordinador.certificacion_oficial ? '1' : '0');
 
                 if (nuevoCoordinador.foto_coordinador instanceof File) {
                     formData.append('foto_coordinador', nuevoCoordinador.foto_coordinador);
@@ -299,7 +300,7 @@ const CoordinadoresPrincipal = () => {
 
     if (error) {
         return (
-            <PrincipalComponente>
+            <>
                 <div className="coordinadores-error-container">
                     <div className="coordinadores-error-box">
                         <h2 className="coordinadores-error-title">
@@ -316,12 +317,12 @@ const CoordinadoresPrincipal = () => {
                         </button>
                     </div>
                 </div>
-            </PrincipalComponente>
+            </>
         );
     }
 
     return (
-        <PrincipalComponente>
+        <>
             <div className="coordinadores-principal">
                 <TablaCoordinadores
                     coordinadores={coordinadores}
@@ -356,7 +357,7 @@ const CoordinadoresPrincipal = () => {
                     />
                 )}
             </div>
-        </PrincipalComponente>
+        </>
     );
 };
 

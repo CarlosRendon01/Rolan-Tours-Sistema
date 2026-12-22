@@ -1,15 +1,4 @@
-.modal-proveedor-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 9999;
-  padding: 1rem;
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-overlay {
   animation: fadeIn 0.2s ease-out;
 }
 
@@ -23,7 +12,7 @@
   }
 }
 
-.modal-proveedor-contenido {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-contenido {
   background: white;
   border-radius: 16px;
   width: 90%;
@@ -37,7 +26,7 @@
   transform: scale(0.8) !important;
 }
 
-.modal-proveedor-xl {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-xl {
   max-width: 1400px;
 }
 
@@ -53,7 +42,7 @@
   }
 }
 
-.modal-proveedor-header {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-header {
   padding: 2rem 2.5rem;
   border-bottom: 1px solid #e5e7eb;
   display: flex;
@@ -68,14 +57,14 @@
   margin: 0;
 }
 
-.modal-proveedor-header h2 {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-header h2 {
   margin: 0;
   font-size: 2rem;
   font-weight: 700;
   color: white;
 }
 
-.modal-proveedor-btn-cerrar {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-btn-cerrar {
   background: rgba(255, 255, 255, 0.2);
   border: none;
   border-radius: 10px;
@@ -91,12 +80,12 @@
   padding: 0;
 }
 
-.modal-proveedor-btn-cerrar:hover {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-btn-cerrar:hover {
   background: rgba(255, 255, 255, 0.3);
   transform: scale(1.05);
 }
 
-.modal-proveedor-tabs {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-tabs {
   display: flex;
   background: linear-gradient(to bottom, #faf5ff 0%, #ffffff 100%);
   border-bottom: 1px solid #e9d5ff;
@@ -105,7 +94,7 @@
   z-index: 9;
 }
 
-.modal-proveedor-tab-button {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-tab-button {
   flex: 1;
   display: flex;
   align-items: center;
@@ -122,17 +111,17 @@
   position: relative;
 }
 
-.modal-proveedor-tab-button:hover:not(.active) {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-tab-button:hover:not(.active) {
   background: rgba(124, 58, 237, 0.05);
   color: #475569;
 }
 
-.modal-proveedor-tab-button.active {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-tab-button.active {
   color: #2563eb;
   background: white;
 }
 
-.modal-proveedor-tab-button.active::after {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-tab-button.active::after {
   content: '';
   position: absolute;
   bottom: -1px;
@@ -143,13 +132,13 @@
   border-radius: 3px 3px 0 0;
 }
 
-.modal-proveedor-form {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-form {
   flex: 1;
   overflow-y: auto;
   padding: 2.5rem;
 }
 
-.modal-proveedor-seccion-titulo {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-seccion-titulo {
   margin: 0 0 2rem 0;
   font-size: 1.5rem;
   font-weight: 700;
@@ -159,7 +148,7 @@
   position: relative;
 }
 
-.modal-proveedor-seccion-titulo::after {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-seccion-titulo::after {
   content: "";
   position: absolute;
   bottom: -3px;
@@ -169,30 +158,30 @@
   background-color: #2563eb;
 }
 
-.modal-proveedor-form-grid {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-form-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1.5rem;
   margin-bottom: 2rem;
 }
 
-.modal-proveedor-form-grid-documentos {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-form-grid-documentos {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
   margin-bottom: 2rem;
 }
 
-.modal-proveedor-form-group {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-form-group {
   display: flex;
   flex-direction: column;
 }
 
-.modal-proveedor-form-group-full {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-form-group-full {
   grid-column: 1 / -1;
 }
 
-.modal-proveedor-form-group label {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-form-group label {
   display: block;
   margin-bottom: 0.625rem;
   font-size: 1rem;
@@ -203,15 +192,15 @@
   gap: 0.25rem;
 }
 
-.modal-proveedor-required {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-required {
   color: #ef4444;
   font-weight: 600;
   margin-left: 2px;
 }
 
-.modal-proveedor-form-group input,
-.modal-proveedor-form-group textarea,
-.modal-proveedor-form-group select {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-form-group input,
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-form-group textarea,
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-form-group select {
   width: 100%;
   padding: 0.875rem 1rem;
   border: 2px solid #d1d5db;
@@ -224,12 +213,12 @@
   font-family: inherit;
 }
 
-.modal-proveedor-form-group textarea {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-form-group textarea {
   resize: vertical;
   min-height: 100px;
 }
 
-.modal-proveedor-form-group select {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-form-group select {
   cursor: pointer;
   appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M10.293 3.293L6 7.586 1.707 3.293A1 1 0 00.293 4.707l5 5a1 1 0 001.414 0l5-5a1 1 0 10-1.414-1.414z'/%3E%3C/svg%3E");
@@ -238,35 +227,35 @@
   padding-right: 3rem;
 }
 
-.modal-proveedor-form-group input:hover,
-.modal-proveedor-form-group textarea:hover,
-.modal-proveedor-form-group select:hover {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-form-group input:hover,
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-form-group textarea:hover,
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-form-group select:hover {
   border-color: #9ca3af;
 }
 
-.modal-proveedor-form-group input:focus,
-.modal-proveedor-form-group textarea:focus,
-.modal-proveedor-form-group select:focus {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-form-group input:focus,
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-form-group textarea:focus,
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-form-group select:focus {
   border-color: #2563eb;
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
 
-.modal-proveedor-form-group input:not(.modal-proveedor-input-error):valid:not(:placeholder-shown) {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-form-group input:not(.modal-proveedor-input-error):valid:not(:placeholder-shown) {
   border-color: #10b981;
 }
 
-.modal-proveedor-form-group input.modal-proveedor-input-error,
-.modal-proveedor-form-group select.modal-proveedor-input-error {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-form-group input.modal-proveedor-input-error,
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-form-group select.modal-proveedor-input-error {
   border-color: #ef4444;
 }
 
-.modal-proveedor-form-group input.modal-proveedor-input-error:focus,
-.modal-proveedor-form-group select.modal-proveedor-input-error:focus {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-form-group input.modal-proveedor-input-error:focus,
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-form-group select.modal-proveedor-input-error:focus {
   border-color: #ef4444;
   box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
 }
 
-.modal-proveedor-error-mensaje {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-error-mensaje {
   margin: 0.5rem 0 0 0;
   font-size: 0.875rem;
   color: #ef4444;
@@ -276,7 +265,7 @@
   font-weight: 500;
 }
 
-.modal-proveedor-icono-error {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-icono-error {
   font-size: 0.75rem;
   color: white;
   font-weight: bold;
@@ -290,12 +279,12 @@
   flex-shrink: 0;
 }
 
-.modal-proveedor-form-group-file {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-form-group-file {
   display: flex;
   flex-direction: column;
 }
 
-.modal-proveedor-form-group-file label {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-form-group-file label {
   display: flex;
   align-items: center;
   gap: 0.625rem;
@@ -306,7 +295,7 @@
   margin-bottom: 0.625rem;
 }
 
-.modal-proveedor-form-group-file input[type="file"] {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-form-group-file input[type="file"] {
   width: 100%;
   padding: 0.875rem 1rem;
   border: 2px dashed #d1d5db;
@@ -318,12 +307,12 @@
   color: #6b7280;
 }
 
-.modal-proveedor-form-group-file input[type="file"]:hover {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-form-group-file input[type="file"]:hover {
   border-color: #2563eb;
   background: #f9fafb;
 }
 
-.modal-proveedor-form-group-file input[type="file"]:focus {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-form-group-file input[type="file"]:focus {
   outline: none;
   border-color: #2563eb;
   border-style: solid;
@@ -331,7 +320,7 @@
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
 
-.modal-proveedor-file-name {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-file-name {
   font-size: 0.875rem;
   color: #059669;
   font-weight: 600;
@@ -346,7 +335,7 @@
   margin-top: 0.625rem;
 }
 
-.modal-proveedor-footer {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-footer {
   padding: 2rem 2.5rem;
   border-top: 1px solid #e9d5ff;
   display: flex;
@@ -362,17 +351,17 @@
   margin-top: auto;
 }
 
-.modal-proveedor-botones-izquierda {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-botones-izquierda {
   display: flex;
   gap: 1rem;
 }
 
-.modal-proveedor-botones-derecha {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-botones-derecha {
   display: flex;
   gap: 1rem;
 }
 
-.modal-proveedor-btn-cancelar {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-btn-cancelar {
   padding: 0.875rem 2rem;
   border: 2px solid #ffffff;
   background: white;
@@ -384,13 +373,13 @@
   transition: all 0.2s;
 }
 
-.modal-proveedor-btn-cancelar:hover {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-btn-cancelar:hover {
   background: #ef4444;
   border-color: #ef4444;
   color: white;
 }
 
-.modal-proveedor-btn-guardar {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-btn-guardar {
   display: flex;
   align-items: center;
   gap: 0.625rem;
@@ -406,23 +395,23 @@
   box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
 }
 
-.modal-proveedor-btn-guardar:hover {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-btn-guardar:hover {
   background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
   transform: translateY(-1px);
   box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
 }
 
-.modal-proveedor-btn-guardar:active {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-btn-guardar:active {
   transform: translateY(0);
 }
 
-.modal-proveedor-btn-guardar.loading {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-btn-guardar.loading {
   position: relative;
   color: transparent;
   pointer-events: none;
 }
 
-.modal-proveedor-btn-guardar.loading::after {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-btn-guardar.loading::after {
   content: "";
   position: absolute;
   width: 16px;
@@ -443,126 +432,123 @@
   }
 }
 
-.modal-proveedor-contenido::-webkit-scrollbar,
-.modal-proveedor-form::-webkit-scrollbar {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-contenido::-webkit-scrollbar,
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-form::-webkit-scrollbar {
   width: 6px;
 }
 
-.modal-proveedor-contenido::-webkit-scrollbar-track,
-.modal-proveedor-form::-webkit-scrollbar-track {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-contenido::-webkit-scrollbar-track,
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-form::-webkit-scrollbar-track {
   background: #faf5ff;
 }
 
-.modal-proveedor-contenido::-webkit-scrollbar-thumb,
-.modal-proveedor-form::-webkit-scrollbar-thumb {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-contenido::-webkit-scrollbar-thumb,
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-form::-webkit-scrollbar-thumb {
   background: #868080;
   border-radius: 3px;
 }
 
-.modal-proveedor-contenido::-webkit-scrollbar-thumb:hover,
-.modal-proveedor-form::-webkit-scrollbar-thumb:hover {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-contenido::-webkit-scrollbar-thumb:hover,
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-form::-webkit-scrollbar-thumb:hover {
   background: #5596f7;
 }
 
 @media (max-width: 768px) {
-  .modal-proveedor-contenido {
+  :where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-contenido {
     max-height: 95vh;
     margin: 0.5rem;
   }
 
-  .modal-proveedor-header {
+  :where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-header {
     padding: 1rem 1.5rem;
   }
 
-  .modal-proveedor-header h2 {
+  :where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-header h2 {
     font-size: 1.25rem;
   }
 
-  .modal-proveedor-tabs {
+  :where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-tabs {
     top: 61px;
   }
 
-  .modal-proveedor-tab-button {
+  :where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-tab-button {
     flex-direction: column;
     padding: 0.75rem 0.5rem;
     font-size: 0.75rem;
     gap: 0.25rem;
   }
 
-  .modal-proveedor-tab-button svg {
+  :where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-tab-button svg {
     width: 16px;
     height: 16px;
   }
 
-  .modal-proveedor-form {
+  :where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-form {
     padding: 1.5rem;
   }
 
-  .modal-proveedor-form-grid,
-  .modal-proveedor-form-grid-documentos {
+  :where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-form-grid,
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-form-grid-documentos {
     grid-template-columns: 1fr;
     gap: 1rem;
   }
 
-  .modal-proveedor-footer {
+  :where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-footer {
     padding: 1rem 1.5rem;
     flex-direction: column-reverse;
   }
 
-  .modal-proveedor-botones-izquierda,
-  .modal-proveedor-botones-derecha {
+  :where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-botones-izquierda,
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-botones-derecha {
     width: 100%;
     justify-content: space-between;
   }
 
-  .modal-proveedor-btn-cancelar,
-  .modal-proveedor-btn-guardar {
+  :where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-btn-cancelar,
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-btn-guardar {
     flex: 1;
     justify-content: center;
   }
 }
 
 @media (max-width: 480px) {
-  .modal-proveedor-overlay {
-    padding: 0;
-  }
 
-  .modal-proveedor-contenido {
+  :where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-contenido {
     max-height: 100vh;
     border-radius: 0;
     margin: 0;
   }
 
-  .modal-proveedor-header {
+  :where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-header {
     border-top-left-radius: 0;
     border-top-right-radius: 0;
   }
 
-  .modal-proveedor-footer {
+  :where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .modal-proveedor-footer {
     border-bottom-left-radius: 0;
     border-bottom-right-radius: 0;
   }
 }
 
 
-.swal-proveedor-popup {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .swal-proveedor-popup {
   border-radius: 20px;
   box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
 }
 
-.swal-proveedor-title {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .swal-proveedor-title {
   font-size: 1.8rem;
   font-weight: 700;
   color: #111827;
   padding-top: 1rem;
 }
 
-.swal-proveedor-html {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .swal-proveedor-html {
   margin: 1.5rem 0;
   font-size: 1.1rem;
 }
 
-.swal-proveedor-confirm {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .swal-proveedor-confirm {
   font-size: 1.1rem;
   font-weight: 600;
   padding: 0.875rem 2.5rem;
@@ -572,7 +558,7 @@
   transition: all 0.2s ease;
 }
 
-.swal-proveedor-confirm:hover {
+:where([data-ui-component="operaciones-proveedores-modalesproveedores-modalagregarproovedor"]) .swal-proveedor-confirm:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(58, 142, 237, 0.4);
 }

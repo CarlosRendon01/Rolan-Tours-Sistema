@@ -1,11 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import { lazyDialog } from "../../../components/ui/lazyDialog.jsx";
+import { useState, useEffect } from 'react';
 import axios from 'axios';
 import TablaOperadores from './Componentes/TablaOperadores';
-import PrincipalComponente from '../../Generales/Componentes/PrincipalComponente';
+
 import './OperadoresPrincipal.css';
-import ModalAgregarOperador from './ModalesOperadores/ModalAgregarOperador';
-import ModalVerOperador from './ModalesOperadores/ModalVerOperador';
-import ModalEditarOperador from './ModalesOperadores/ModalEditarOperador';
+const ModalAgregarOperador = lazyDialog(() => import("./ModalesOperadores/ModalAgregarOperador"));
+const ModalVerOperador = lazyDialog(() => import("./ModalesOperadores/ModalVerOperador"));
+const ModalEditarOperador = lazyDialog(() => import("./ModalesOperadores/ModalEditarOperador"));
 import { modalEliminarOperador } from './ModalesOperadores/ModalEliminarOperador';
 import { API_CONFIG } from '../../../config/api';
 
@@ -222,7 +223,7 @@ const OperadoresPrincipal = () => {
 
     if (error) {
         return (
-            <PrincipalComponente>
+            <>
                 <div className="error-container">
                     <div className="error-box">
                         <h2 className="error-title">
@@ -239,12 +240,12 @@ const OperadoresPrincipal = () => {
                         </button>
                     </div>
                 </div>
-            </PrincipalComponente>
+            </>
         );
     }
 
     return (
-        <PrincipalComponente>
+        <>
             <div className="operadores-principal">
                 <TablaOperadores
                     operadores={operadores}
@@ -279,7 +280,7 @@ const OperadoresPrincipal = () => {
                     />
                 )}
             </div>
-        </PrincipalComponente>
+        </>
     );
 };
 

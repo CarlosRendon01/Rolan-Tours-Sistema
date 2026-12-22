@@ -1,4 +1,7 @@
-import React, { useState } from "react";
+import Select from "../../../../components/ui/Select.jsx";
+import DataTable from "../../../../components/ui/DataTable.jsx";
+import { lazyDialog } from "../../../../components/ui/lazyDialog.jsx";
+import { useState } from 'react';
 import axios from "axios";
 import {
   Search,
@@ -15,10 +18,10 @@ import {
   User,
 } from "lucide-react";
 import "./TablaReservas.css";
-import ModalEliminarReserva from "../ModalesReservas/ModalEliminarReserva";
-import ModalEditarReserva from "../ModalesReservas/ModalEditarReserva";
-import ModalVerReserva from "../ModalesReservas/ModalVerReserva";
-import ModalDocumentoWord from "../../../../components/ModalDocumentoWord";
+const ModalEliminarReserva = lazyDialog(() => import("../ModalesReservas/ModalEliminarReserva"));
+const ModalEditarReserva = lazyDialog(() => import("../ModalesReservas/ModalEditarReserva"));
+const ModalVerReserva = lazyDialog(() => import("../ModalesReservas/ModalVerReserva"));
+const ModalDocumentoWord = lazyDialog(() => import("../../../../components/ModalDocumentoWord"));
 import { API_CONFIG } from "../../../../config/api";
 
 const TablaReservas = ({
@@ -265,7 +268,7 @@ const TablaReservas = ({
       <div className="reservas-controles">
         <div className="reservas-control-registros">
           <label htmlFor="registros">Mostrar</label>
-          <select
+          <Select
             id="registros"
             value={registrosPorPagina}
             onChange={manejarCambioRegistros}
@@ -275,7 +278,7 @@ const TablaReservas = ({
             <option value={10}>10</option>
             <option value={25}>25</option>
             <option value={50}>50</option>
-          </select>
+          </Select>
           <span>registros</span>
         </div>
 
@@ -357,7 +360,7 @@ const TablaReservas = ({
             </p>
           </div>
         ) : (
-          <table className="reservas-tabla">
+          <DataTable className="reservas-tabla">
             <thead>
               <tr className="reservas-fila-encabezado">
                 <th>FOLIO</th>
@@ -494,7 +497,7 @@ const TablaReservas = ({
                 </tr>
               ))}
             </tbody>
-          </table>
+          </DataTable>
         )}
       </div>
       {!cargando && reservasPaginadas.length > 0 && (

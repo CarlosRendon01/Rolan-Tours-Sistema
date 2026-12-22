@@ -1,3 +1,4 @@
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
 import {
   X, Home, DollarSign, MapPin, Calendar, Hash,
   Building, Users, Package, CheckCircle, XCircle,
@@ -66,7 +67,7 @@ const ModalVerHospedaje = ({ hospedaje, onCerrar }) => {
     : [];
 
   return (
-    <div className="mvh-overlay" onClick={onCerrar}>
+    <ModalShell owner="servicios-hospedaje-modaleshospedaje-modalverhospedaje" className="mvh-overlay" onClick={onCerrar}>
       <div className="mvh-contenido" onClick={(e) => e.stopPropagation()}>
         <div className="mvh-header">
           <div className="mvh-header-contenido">
@@ -484,7 +485,7 @@ const ModalVerHospedaje = ({ hospedaje, onCerrar }) => {
           </button>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 export default ModalVerHospedaje;

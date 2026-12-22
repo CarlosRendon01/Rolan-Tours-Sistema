@@ -1,4 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import { useMemo } from 'react';
+import Select from "../../../../components/ui/Select.jsx";
+import DataTable from "../../../../components/ui/DataTable.jsx";
+import { useState } from 'react';
 import { Search, Edit, Eye, ChevronLeft, ChevronRight, Trash2, UserCheck, Users, Plus, Phone } from 'lucide-react';
 import './TablaOperadores.css';
 
@@ -15,26 +18,13 @@ const TablaOperadores = ({
   const [paginaActual, setPaginaActual] = useState(1);
   const [registrosPorPagina, setRegistrosPorPagina] = useState(10);
   const [terminoBusqueda, setTerminoBusqueda] = useState('');
-  const [puntosCarga, setPuntosCarga] = useState('');
+
   const [rolUsuario] = useState(localStorage.getItem("rol") || "");
   const [permisos] = useState(localStorage.getItem("permisos") || "");
 
-  useEffect(() => {
-    if (cargando) {
-      const interval = setInterval(() => {
-        setPuntosCarga(prev => {
-          if (prev === '...') return '';
-          return prev + '.';
-        });
-      }, 500);
 
-      return () => clearInterval(interval);
-    } else {
-      setPuntosCarga('');
-    }
-  }, [cargando]);
 
-  const operadoresFiltrados = operadores.filter(operador => {
+  const operadoresFiltrados = useMemo(() => operadores.filter(operador => {
     const busqueda = terminoBusqueda.toLowerCase();
     const nombreCompleto = `${operador.nombre} ${operador.apellidoPaterno} ${operador.apellidoMaterno}`.toLowerCase();
     return (
@@ -42,13 +32,13 @@ const TablaOperadores = ({
       operador.id.toString().includes(busqueda) ||
       operador.numeroLicencia.toLowerCase().includes(busqueda)
     );
-  });
+  }), [operadores, terminoBusqueda]);
 
   const totalRegistros = operadoresFiltrados.length;
   const totalPaginas = Math.ceil(totalRegistros / registrosPorPagina);
   const indiceInicio = (paginaActual - 1) * registrosPorPagina;
   const indiceFin = indiceInicio + registrosPorPagina;
-  const operadoresPaginados = operadoresFiltrados.slice(indiceInicio, indiceFin);
+  const operadoresPaginados = useMemo(() => operadoresFiltrados.slice(indiceInicio, indiceFin), [operadoresFiltrados, indiceInicio, indiceFin]);
 
   const totalOperadores = operadores.length;
   const operadoresActivos = operadores.filter(op => {
@@ -161,7 +151,7 @@ const TablaOperadores = ({
       <div className="operadores-controles">
         <div className="operadores-control-registros">
           <label htmlFor="registros">Mostrar</label>
-          <select
+          <Select
             id="registros"
             value={registrosPorPagina}
             onChange={manejarCambioRegistros}
@@ -171,7 +161,7 @@ const TablaOperadores = ({
             <option value={10}>10</option>
             <option value={25}>25</option>
             <option value={50}>50</option>
-          </select>
+          </Select>
           <span>registros</span>
         </div>
 
@@ -206,7 +196,7 @@ const TablaOperadores = ({
 
       {cargando ? (
         <div className="operadores-contenedor-tabla">
-          <table className="operadores-tabla">
+          <DataTable className="operadores-tabla">
             <thead>
               <tr className="operadores-fila-encabezado">
                 <th>ID</th>
@@ -221,11 +211,11 @@ const TablaOperadores = ({
             <tbody>
               <tr>
                 <td colSpan="7" className="operadores-mensaje-cargando">
-                  Cargando la información de los operadores{puntosCarga}
+                  Cargando la información de los operadores{'…'}
                 </td>
               </tr>
             </tbody>
-          </table>
+          </DataTable>
         </div>
       ) : operadoresPaginados.length === 0 ? (
         <div className="operadores-estado-vacio">
@@ -242,7 +232,7 @@ const TablaOperadores = ({
       ) : (
         <>
           <div className="operadores-contenedor-tabla">
-            <table className="operadores-tabla">
+            <DataTable className="operadores-tabla">
               <thead>
                 <tr className="operadores-fila-encabezado">
                   <th>ID</th>
@@ -345,7 +335,7 @@ const TablaOperadores = ({
                   );
                 })}
               </tbody>
-            </table>
+            </DataTable>
           </div>
 
           <div className="operadores-pie-tabla">

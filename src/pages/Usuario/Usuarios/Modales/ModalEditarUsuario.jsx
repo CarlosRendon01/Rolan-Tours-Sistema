@@ -1,3 +1,5 @@
+import Select from "../../../../components/ui/Select.jsx";
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
 import { mostrarAviso } from '../../../../utils/dialogos.js';
 import { useState, useCallback, useEffect } from "react";
 import { X, Save, User, Mail, Phone, Shield, Camera, CheckSquare, Square } from "lucide-react";
@@ -335,7 +337,7 @@ const ModalEditarUsuario = ({ usuario, onGuardar, onCerrar, roles = [] }) => {
 
         <div className="modal-editar-usuario-form-group">
           <label htmlFor="genero">Género</label>
-          <select
+          <Select
             id="genero"
             name="genero"
             value={formData.genero}
@@ -347,12 +349,12 @@ const ModalEditarUsuario = ({ usuario, onGuardar, onCerrar, roles = [] }) => {
                 {genero}
               </option>
             ))}
-          </select>
+          </Select>
         </div>
 
         <div className="modal-editar-usuario-form-group">
           <label htmlFor="estado">Estado</label>
-          <select
+          <Select
             id="estado"
             name="estado"
             value={formData.estado}
@@ -364,7 +366,7 @@ const ModalEditarUsuario = ({ usuario, onGuardar, onCerrar, roles = [] }) => {
                 {estado}
               </option>
             ))}
-          </select>
+          </Select>
         </div>
 
         <div className="modal-editar-usuario-form-group modal-editar-usuario-form-group-full">
@@ -450,7 +452,7 @@ const ModalEditarUsuario = ({ usuario, onGuardar, onCerrar, roles = [] }) => {
   );
 
   return (
-    <div className="modal-editar-usuario-overlay" onClick={onCerrar}>
+    <ModalShell owner="usuario-usuarios-modales-modaleditarusuario" className="modal-editar-usuario-overlay" onClick={onCerrar}>
       <div
         className="modal-editar-usuario-contenido"
         onClick={(e) => e.stopPropagation()}
@@ -514,7 +516,7 @@ const ModalEditarUsuario = ({ usuario, onGuardar, onCerrar, roles = [] }) => {
           </div>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 export default ModalEditarUsuario;

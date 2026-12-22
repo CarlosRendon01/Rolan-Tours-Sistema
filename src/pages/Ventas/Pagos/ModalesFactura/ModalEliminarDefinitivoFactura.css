@@ -1,15 +1,4 @@
-.modal-eliminar-def-fact-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.7);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-  backdrop-filter: blur(6px);
+:where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-overlay {
   animation: modalEliminarDefFactFadeIn 0.2s ease-out;
 }
 
@@ -22,7 +11,7 @@
   }
 }
 
-.modal-eliminar-def-fact-contenedor {
+:where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-contenedor {
   background: white;
   border-radius: 16px;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
@@ -47,7 +36,7 @@
   }
 }
 
-.modal-eliminar-def-fact-header {
+:where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-header {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -56,7 +45,7 @@
   background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
 }
 
-.modal-eliminar-def-fact-icono-header {
+:where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-icono-header {
   width: 48px;
   height: 48px;
   border-radius: 12px;
@@ -68,11 +57,11 @@
   flex-shrink: 0;
 }
 
-.modal-eliminar-def-fact-titulo-seccion {
+:where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-titulo-seccion {
   flex: 1;
 }
 
-.modal-eliminar-def-fact-titulo {
+:where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-titulo {
   font-size: 20px;
   font-weight: 700;
   color: #7f1d1d;
@@ -80,14 +69,14 @@
   line-height: 1.3;
 }
 
-.modal-eliminar-def-fact-subtitulo {
+:where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-subtitulo {
   font-size: 13px;
   color: #991b1b;
   margin: 4px 0 0 0;
   font-weight: 500;
 }
 
-.modal-eliminar-def-fact-boton-cerrar {
+:where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-boton-cerrar {
   width: 36px;
   height: 36px;
   border-radius: 8px;
@@ -102,18 +91,18 @@
   flex-shrink: 0;
 }
 
-.modal-eliminar-def-fact-boton-cerrar:hover {
+:where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-boton-cerrar:hover {
   background: #fef2f2;
   color: #dc2626;
 }
 
-.modal-eliminar-def-fact-contenido {
+:where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-contenido {
   flex: 1;
   overflow-y: auto;
   padding: 24px;
 }
 
-.modal-eliminar-def-fact-alerta-critica {
+:where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-alerta-critica {
   display: flex;
   gap: 12px;
   padding: 16px;
@@ -123,27 +112,27 @@
   margin-bottom: 24px;
 }
 
-.modal-eliminar-def-fact-alerta-critica svg {
+:where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-alerta-critica svg {
   color: #dc2626;
   flex-shrink: 0;
   margin-top: 2px;
 }
 
-.modal-eliminar-def-fact-alerta-titulo {
+:where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-alerta-titulo {
   font-size: 14px;
   font-weight: 700;
   color: #991b1b;
   margin: 0 0 6px 0;
 }
 
-.modal-eliminar-def-fact-alerta-texto {
+:where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-alerta-texto {
   font-size: 13px;
   color: #7f1d1d;
   margin: 0;
   line-height: 1.6;
 }
 
-.modal-eliminar-def-fact-factura-info {
+:where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-factura-info {
   background: #fef2f2;
   border: 2px solid #fecaca;
   border-radius: 12px;
@@ -151,7 +140,7 @@
   margin-bottom: 24px;
 }
 
-.modal-eliminar-def-fact-info-item {
+:where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-info-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -159,40 +148,40 @@
   border-bottom: 1px solid #fecaca;
 }
 
-.modal-eliminar-def-fact-info-item:last-child {
+:where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-info-item:last-child {
   border-bottom: none;
 }
 
-.modal-eliminar-def-fact-info-item.modal-eliminar-def-fact-full-width {
+:where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-info-item.modal-eliminar-def-fact-full-width {
   flex-direction: column;
   align-items: flex-start;
   gap: 6px;
 }
 
-.modal-eliminar-def-fact-info-label {
+:where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-info-label {
   font-size: 13px;
   font-weight: 500;
   color: #991b1b;
 }
 
-.modal-eliminar-def-fact-info-value {
+:where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-info-value {
   font-size: 14px;
   font-weight: 600;
   color: #7f1d1d;
   text-align: right;
 }
 
-.modal-eliminar-def-fact-info-value.modal-eliminar-def-fact-destacado {
+:where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-info-value.modal-eliminar-def-fact-destacado {
   color: #dc2626;
   font-size: 16px;
   font-weight: 700;
 }
 
-.modal-eliminar-def-fact-form-group {
+:where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-form-group {
   margin-bottom: 24px;
 }
 
-.modal-eliminar-def-fact-form-label {
+:where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-form-label {
   display: block;
   font-size: 14px;
   font-weight: 600;
@@ -200,7 +189,7 @@
   margin-bottom: 8px;
 }
 
-.modal-eliminar-def-fact-form-textarea {
+:where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-form-textarea {
   width: 100%;
   padding: 12px;
   border: 2px solid #fecaca;
@@ -213,13 +202,13 @@
   background: white;
 }
 
-.modal-eliminar-def-fact-form-textarea:focus {
+:where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-form-textarea:focus {
   outline: none;
   border-color: #dc2626;
   box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
 }
 
-.modal-eliminar-def-fact-form-ayuda {
+:where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-form-ayuda {
   display: block;
   font-size: 12px;
   color: #991b1b;
@@ -227,7 +216,7 @@
   font-weight: 500;
 }
 
-.modal-eliminar-def-fact-footer {
+:where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-footer {
   display: flex;
   gap: 12px;
   padding: 20px 24px;
@@ -235,8 +224,8 @@
   background: #fef2f2;
 }
 
-.modal-eliminar-def-fact-boton-secundario,
-.modal-eliminar-def-fact-boton-peligro {
+:where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-boton-secundario,
+:where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-boton-peligro {
   flex: 1;
   padding: 12px 20px;
   border-radius: 8px;
@@ -251,36 +240,36 @@
   border: none;
 }
 
-.modal-eliminar-def-fact-boton-secundario {
+:where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-boton-secundario {
   background: white;
   color: #64748b;
   border: 1px solid #d1d5db;
 }
 
-.modal-eliminar-def-fact-boton-secundario:hover:not(:disabled) {
+:where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-boton-secundario:hover:not(:disabled) {
   background: #f9fafb;
   border-color: #9ca3af;
   color: #1e293b;
 }
 
-.modal-eliminar-def-fact-boton-peligro {
+:where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-boton-peligro {
   background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
   color: white;
   box-shadow: 0 4px 6px -1px rgba(239, 68, 68, 0.3);
 }
 
-.modal-eliminar-def-fact-boton-peligro:hover:not(:disabled) {
+:where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-boton-peligro:hover:not(:disabled) {
   transform: translateY(-2px);
   box-shadow: 0 8px 16px rgba(239, 68, 68, 0.4);
 }
 
-.modal-eliminar-def-fact-boton-secundario:disabled,
-.modal-eliminar-def-fact-boton-peligro:disabled {
+:where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-boton-secundario:disabled,
+:where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-boton-peligro:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
-.modal-eliminar-def-fact-icono-girando {
+:where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-icono-girando {
   animation: girarIcono 1s linear infinite;
 }
 
@@ -294,56 +283,56 @@
 }
 
 @media (max-width: 640px) {
-  .modal-eliminar-def-fact-contenedor {
+  :where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-contenedor {
     width: 95%;
     max-height: 95vh;
   }
 
-  .modal-eliminar-def-fact-header {
+  :where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-header {
     padding: 20px;
   }
 
-  .modal-eliminar-def-fact-contenido {
+  :where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-contenido {
     padding: 20px;
   }
 
-  .modal-eliminar-def-fact-titulo {
+  :where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-titulo {
     font-size: 18px;
   }
 
-  .modal-eliminar-def-fact-info-item {
+  :where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-info-item {
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
   }
 
-  .modal-eliminar-def-fact-info-value {
+  :where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-info-value {
     text-align: left;
   }
 
-  .modal-eliminar-def-fact-footer {
+  :where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-footer {
     flex-direction: column;
     padding: 16px 20px;
   }
 
-  .modal-eliminar-def-fact-alerta-critica {
+  :where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-alerta-critica {
     padding: 14px;
   }
 }
 
-.modal-eliminar-def-fact-contenido::-webkit-scrollbar {
+:where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-contenido::-webkit-scrollbar {
   width: 6px;
 }
 
-.modal-eliminar-def-fact-contenido::-webkit-scrollbar-track {
+:where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-contenido::-webkit-scrollbar-track {
   background: #fef2f2;
 }
 
-.modal-eliminar-def-fact-contenido::-webkit-scrollbar-thumb {
+:where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-contenido::-webkit-scrollbar-thumb {
   background: #fca5a5;
   border-radius: 3px;
 }
 
-.modal-eliminar-def-fact-contenido::-webkit-scrollbar-thumb:hover {
+:where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-contenido::-webkit-scrollbar-thumb:hover {
   background: #f87171;
 }

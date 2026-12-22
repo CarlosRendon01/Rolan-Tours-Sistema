@@ -1,0 +1,80 @@
+/* Shared visual contract. Module CSS keeps only its content-specific layout. */
+:root {
+  --ui-bg: #fff;
+  --ui-surface: #f8fafc;
+  --ui-header: #eff6ff;
+  --ui-text: #1e293b;
+  --ui-muted: #64748b;
+  --ui-border: #dbe2ea;
+  --ui-accent: #dc2626;
+  --ui-radius: 8px;
+}
+body.modo-oscuro {
+  --ui-bg: #1e293b;
+  --ui-surface: #253247;
+  --ui-header: #334155;
+  --ui-text: #f1f5f9;
+  --ui-muted: #cbd5e1;
+  --ui-border: #475569;
+}
+:root .ui-table-scroll { width:100%; max-width:100%; min-width:0; overflow-x:auto; overscroll-behavior-x:contain; }
+:root .ui-table-scroll > table.ui-table { display:table; width:100%; min-width:0; border-collapse:separate; border-spacing:0; table-layout:auto; margin:0; font-size:.875rem; color:var(--ui-text); background:var(--ui-bg); }
+:root .ui-table-scroll > table.ui-table thead { display:table-header-group; }
+:root .ui-table-scroll > table.ui-table tbody { display:table-row-group; }
+:root .ui-table-scroll > table.ui-table tr { display:table-row; margin:0; padding:0; border:0; box-shadow:none; transform:none; }
+:root .ui-table-scroll > table.ui-table :is(th,td) { display:table-cell; padding:1rem .75rem; min-width:0; border:0; border-right:1px solid var(--ui-border); border-bottom:1px solid var(--ui-border); vertical-align:middle; text-align:left; color:var(--ui-text); }
+:root .ui-table-scroll > table.ui-table th { background:var(--ui-header); font-size:.75rem; font-weight:700; letter-spacing:.5px; text-transform:uppercase; white-space:nowrap; }
+:root .ui-table-scroll > table.ui-table td { background:var(--ui-bg); font-size:.875rem; }
+:root .ui-table-scroll > table.ui-table td::before { display:none; content:none; }
+:root .ui-table-scroll > table.ui-table :is(th,td):last-child { border-right:0; }
+:root .ui-table-scroll > table.ui-table tbody tr:nth-child(even) td { background:var(--ui-surface); }
+:root .ui-table-scroll > table.ui-table tbody tr:hover td { background:var(--ui-header); }
+:root .ui-table-scroll > table.ui-table td[colspan] { padding:2rem 1rem; text-align:center; }
+:root .ui-table-scroll > table.ui-table :is([class*="badge"],[class*="etiqueta"],[class$="-id"]) { white-space:nowrap; }
+
+:root select.ui-select.ui-select { appearance:none; min-width:0; max-width:100%; min-height:40px; padding:9px 36px 9px 12px; border:1px solid var(--ui-border); border-radius:var(--ui-radius); background-color:var(--ui-bg); color:var(--ui-text); font:inherit; font-size:.9rem; line-height:1.5; cursor:pointer; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 12px center; }
+:root select.ui-select[multiple], :root select.ui-select[size]:not([size="1"]) { background-image:none; padding-right:12px; }
+:root select.ui-select option { background:var(--ui-bg); color:var(--ui-text); }
+:root :is(.ui-form, .ui-modal-scope .ui-modal-panel) { min-width:0; }
+:root :is(.ui-form, .ui-modal-scope .ui-modal-panel) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),textarea,select) { box-sizing:border-box; min-width:0; max-width:100%; width:100%; min-height:42px; padding:10px 12px; border:1px solid var(--ui-border); border-radius:var(--ui-radius); background-color:var(--ui-bg); color:var(--ui-text); font:inherit; font-size:.95rem; line-height:1.5; }
+:root :is(.ui-form, .ui-modal-scope .ui-modal-panel) select.ui-select { padding-right:36px; }
+:root :is(.ui-form, .ui-modal-scope .ui-modal-panel) textarea { resize:vertical; min-height:96px; }
+:root :is(.ui-form, .ui-modal-scope .ui-modal-panel) :is(input,textarea)::placeholder { color:var(--ui-muted); }
+:root :is(.ui-form input,.ui-form textarea,.ui-modal-panel input,.ui-modal-panel textarea,select.ui-select):focus-visible { outline:2px solid var(--ui-accent); outline-offset:2px; }
+:root :is(.ui-form, .ui-modal-scope .ui-modal-panel) :is(input,select,textarea):disabled { opacity:.7; cursor:not-allowed; }
+:root :is(.ui-form, .ui-modal-scope .ui-modal-panel) :is(label,legend) { color:var(--ui-text); }
+:root :is(.ui-form, .ui-modal-scope .ui-modal-panel) fieldset { min-width:0; }
+
+.ui-modal-scope { --ui-dialog-width:960px; }
+:root .ui-modal-overlay { position:fixed; inset:0; width:auto; height:auto; display:flex; align-items:center; justify-content:center; padding:1rem; background:rgb(15 23 42 / .65); backdrop-filter:blur(3px); overflow-y:auto; }
+:root .ui-modal-scope .ui-modal-panel { position:relative; inset:auto; transform:none; display:flex; flex-direction:column; width:100%; max-width:var(--ui-dialog-width); max-height:calc(100vh - 2rem); max-height:calc(100dvh - 2rem); min-height:0; margin:auto; border:1px solid var(--ui-border); border-radius:12px; background:var(--ui-bg); color:var(--ui-text); box-shadow:0 20px 60px rgb(0 0 0 / .3); overflow:hidden; }
+:root .ui-modal-scope .ui-modal-panel > * { flex-shrink:0; min-width:0; }
+:root .ui-modal-scope .ui-modal-panel > :is(form,[class$="-body"],[class$="-cuerpo"],[class^="cuerpo-modal"],[class$="-contenido"],[class$="-content"]) { flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; }
+:root .ui-modal-scope .ui-modal-panel > :is(header,[class$="-header"],[class$="-encabezado"]) { padding:20px 24px; gap:16px; }
+:root .ui-modal-scope .ui-modal-panel :is([class*="-footer"],[class*="-pie"]) { flex-wrap:wrap; gap:12px; }
+:root .ui-modal-scope .ui-modal-panel button { max-width:100%; border-radius:var(--ui-radius); }
+:root .ui-modal-scope .ui-modal-panel button:not([class*="cerrar"]):not([class*="close"]):not([class*="tab"]):not([class*="item"]) { min-height:38px; }
+:root .ui-modal-scope .ui-modal-panel button:focus-visible { outline:2px solid var(--ui-accent); outline-offset:3px; }
+:root .ui-modal-scope .ui-modal-panel > :is(form,[class$="-body"],[class$="-cuerpo"]) { scrollbar-width:thin; scrollbar-color:var(--ui-border) transparent; }
+.ui-dialog-loading { padding:32px; text-align:center; }
+.ui-module-loading { min-height:50vh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; padding:24px; text-align:center; color:var(--ui-text); }
+.ui-loading-indicator { width:32px; height:32px; border:3px solid var(--ui-border); border-top-color:var(--ui-accent); border-radius:50%; animation:ui-spin .8s linear infinite; }
+.ui-primary-button { border:0; border-radius:8px; padding:10px 16px; background:var(--ui-accent); color:#fff; font:inherit; cursor:pointer; }
+@keyframes ui-spin { to { transform:rotate(360deg); } }
+@media(max-width:768px) {
+  :root .ui-table-scroll:has(table[data-responsive="cards"]) { overflow:visible; }
+  :root .ui-table-scroll > table.ui-table[data-responsive="cards"] { display:block; min-width:0; }
+  :root .ui-table-scroll > table.ui-table[data-responsive="cards"] thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  :root .ui-table-scroll > table.ui-table[data-responsive="cards"] :is(tbody,tfoot) { display:block; width:100%; }
+  :root .ui-table-scroll > table.ui-table[data-responsive="cards"] tr { display:block; margin-bottom:1rem; border:1px solid var(--ui-border); border-radius:10px; overflow:hidden; }
+  :root .ui-table-scroll > table.ui-table[data-responsive="cards"] td { display:block; width:100%; min-width:0; max-width:100%; padding:.75rem 1rem; white-space:normal; overflow-wrap:anywhere; border-right:0; }
+  :root .ui-table-scroll > table.ui-table[data-responsive="cards"] td:last-child { border-bottom:0; }
+  :root .ui-table-scroll > table.ui-table[data-responsive="cards"] td[data-label]::before { display:block; content:attr(data-label); position:static; width:auto; margin:0 0 .4rem; color:var(--ui-muted); font-size:.7rem; font-weight:700; text-transform:uppercase; }
+  :root .ui-table-scroll > table.ui-table[data-responsive="cards"] td > * { max-width:100%; min-width:0; white-space:normal; overflow-wrap:anywhere; }
+  :root .ui-modal-overlay { padding:.5rem; }
+  :root .ui-modal-scope .ui-modal-panel { max-height:calc(100vh - 1rem); max-height:calc(100dvh - 1rem); }
+  :root .ui-modal-scope .ui-modal-panel > :is(header,[class$="-header"],[class$="-encabezado"]) { padding:16px; }
+  :root .ui-modal-scope .ui-modal-panel [class*="grid"] { grid-template-columns:minmax(0,1fr); }
+  :root :is(.ui-form, .ui-modal-scope .ui-modal-panel) :is(input,textarea,select) { font-size:16px; }
+}
+@media(prefers-reduced-motion:reduce) { .ui-loading-indicator { animation:none; } }

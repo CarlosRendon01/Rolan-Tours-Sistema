@@ -1,4 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import { useMemo } from 'react';
+import Select from "../../../../components/ui/Select.jsx";
+import DataTable from "../../../../components/ui/DataTable.jsx";
+import { useState } from 'react';
 import { Search, Edit, Eye, ChevronLeft, ChevronRight, Trash2, Truck, Package, Plus, DollarSign } from 'lucide-react';
 import './TablaTransporte.css';
 
@@ -15,26 +18,13 @@ const TablaTransporte = ({
   const [paginaActual, setPaginaActual] = useState(1);
   const [registrosPorPagina, setRegistrosPorPagina] = useState(10);
   const [terminoBusqueda, setTerminoBusqueda] = useState('');
-  const [puntosCarga, setPuntosCarga] = useState('');
+
   const [rolUsuario] = useState(localStorage.getItem('rol') || '');
   const [permisos] = useState(localStorage.getItem('permisos') || '');
 
-  useEffect(() => {
-    if (cargando) {
-      const interval = setInterval(() => {
-        setPuntosCarga(prev => {
-          if (prev === '...') return '';
-          return prev + '.';
-        });
-      }, 500);
 
-      return () => clearInterval(interval);
-    } else {
-      setPuntosCarga('');
-    }
-  }, [cargando]);
 
-  const transportesFiltrados = transportes.filter(transporte => {
+  const transportesFiltrados = useMemo(() => transportes.filter(transporte => {
     const busqueda = terminoBusqueda.toLowerCase();
     return (
       transporte.nombre_servicio.toLowerCase().includes(busqueda) ||
@@ -42,13 +32,13 @@ const TablaTransporte = ({
       transporte.codigo_servicio.toLowerCase().includes(busqueda) ||
       transporte.nombre_proveedor.toLowerCase().includes(busqueda)
     );
-  });
+  }), [transportes, terminoBusqueda]);
 
   const totalRegistros = transportesFiltrados.length;
   const totalPaginas = Math.ceil(totalRegistros / registrosPorPagina);
   const indiceInicio = (paginaActual - 1) * registrosPorPagina;
   const indiceFin = indiceInicio + registrosPorPagina;
-  const transportesPaginados = transportesFiltrados.slice(indiceInicio, indiceFin);
+  const transportesPaginados = useMemo(() => transportesFiltrados.slice(indiceInicio, indiceFin), [transportesFiltrados, indiceInicio, indiceFin]);
   const totalTransportes = transportes.length;
   const transportesActivos = transportes.filter(t => t.disponibilidad && t.estado === 'Activo').length;
   const formatearPrecio = (precio, moneda) => {
@@ -132,7 +122,7 @@ const TablaTransporte = ({
       <div className="transporte-controles">
         <div className="transporte-control-registros">
           <label htmlFor="transporte-registros">Mostrar</label>
-          <select
+          <Select
             id="transporte-registros"
             value={registrosPorPagina}
             onChange={manejarCambioRegistros}
@@ -142,7 +132,7 @@ const TablaTransporte = ({
             <option value={10}>10</option>
             <option value={25}>25</option>
             <option value={50}>50</option>
-          </select>
+          </Select>
           <span>registros</span>
         </div>
 
@@ -177,7 +167,7 @@ const TablaTransporte = ({
 
       {cargando ? (
         <div className="transporte-contenedor-tabla">
-          <table className="transporte-tabla">
+          <DataTable className="transporte-tabla">
             <thead>
               <tr className="transporte-fila-encabezado">
                 <th>CÓDIGO</th>
@@ -194,11 +184,11 @@ const TablaTransporte = ({
             <tbody>
               <tr>
                 <td colSpan="9" className="transporte-mensaje-cargando">
-                  Cargando la información de los transportes{puntosCarga}
+                  Cargando la información de los transportes{'…'}
                 </td>
               </tr>
             </tbody>
-          </table>
+          </DataTable>
         </div>
       ) : transportesPaginados.length === 0 ? (
         <div className="transporte-estado-vacio">
@@ -215,7 +205,7 @@ const TablaTransporte = ({
       ) : (
         <>
           <div className="transporte-contenedor-tabla">
-            <table className="transporte-tabla">
+            <DataTable className="transporte-tabla">
               <thead>
                 <tr className="transporte-fila-encabezado">
                   <th>CÓDIGO</th>
@@ -334,7 +324,7 @@ const TablaTransporte = ({
                   );
                 })}
               </tbody>
-            </table>
+            </DataTable>
           </div>
 
           <div className="transporte-pie-tabla">

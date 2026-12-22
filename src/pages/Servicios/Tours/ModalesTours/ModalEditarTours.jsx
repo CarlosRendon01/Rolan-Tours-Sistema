@@ -1,3 +1,6 @@
+import Select from "../../../../components/ui/Select.jsx";
+import ModalShell from "../../../../components/ui/ModalShell.jsx";
+import Form from "../../../../components/ui/Form.jsx";
 import { useState, useEffect, useCallback } from 'react';
 import { X, Save, MapPin, DollarSign, Users, Image } from 'lucide-react';
 import Swal from 'sweetalert2';
@@ -387,7 +390,7 @@ const ModalEditarTours = ({ tour, onGuardar, onCerrar, proveedores = [] }) => {
           <label htmlFor="tipo_tour">
             Tipo de Tour <span className="met-required">*</span>
           </label>
-          <select
+          <Select
             id="tipo_tour"
             name="tipo_tour"
             value={formData.tipo_tour}
@@ -403,7 +406,7 @@ const ModalEditarTours = ({ tour, onGuardar, onCerrar, proveedores = [] }) => {
             <option value="Relajación">Relajación</option>
             <option value="Arqueológico">Arqueológico</option>
             <option value="Natural">Natural</option>
-          </select>
+          </Select>
           <MensajeError nombreCampo="tipo_tour" />
         </div>
 
@@ -444,7 +447,7 @@ const ModalEditarTours = ({ tour, onGuardar, onCerrar, proveedores = [] }) => {
           <label htmlFor="nivel_dificultad">
             Nivel de Dificultad <span className="met-required">*</span>
           </label>
-          <select
+          <Select
             id="nivel_dificultad"
             name="nivel_dificultad"
             value={formData.nivel_dificultad}
@@ -456,7 +459,7 @@ const ModalEditarTours = ({ tour, onGuardar, onCerrar, proveedores = [] }) => {
             <option value="Moderado">Moderado</option>
             <option value="Difícil">Difícil</option>
             <option value="Extremo">Extremo</option>
-          </select>
+          </Select>
           <MensajeError nombreCampo="nivel_dificultad" />
         </div>
 
@@ -588,7 +591,7 @@ const ModalEditarTours = ({ tour, onGuardar, onCerrar, proveedores = [] }) => {
           <label htmlFor="estado">
             Estado
           </label>
-          <select
+          <Select
             id="estado"
             name="estado"
             value={formData.estado}
@@ -597,7 +600,7 @@ const ModalEditarTours = ({ tour, onGuardar, onCerrar, proveedores = [] }) => {
             <option value="Activo">Activo</option>
             <option value="Inactivo">Inactivo</option>
             <option value="Mantenimiento">Mantenimiento</option>
-          </select>
+          </Select>
         </div>
       </div>
     </>
@@ -610,7 +613,7 @@ const ModalEditarTours = ({ tour, onGuardar, onCerrar, proveedores = [] }) => {
           <label htmlFor="tipo_paquete">
             Tipo de Paquete <span className="met-required">*</span>
           </label>
-          <select
+          <Select
             id="tipo_paquete"
             name="tipo_paquete"
             value={formData.tipo_paquete}
@@ -622,7 +625,7 @@ const ModalEditarTours = ({ tour, onGuardar, onCerrar, proveedores = [] }) => {
             <option value="Grupal">Grupal</option>
             <option value="Familiar">Familiar</option>
             <option value="Corporativo">Corporativo</option>
-          </select>
+          </Select>
           <MensajeError nombreCampo="tipo_paquete" />
         </div>
 
@@ -630,7 +633,7 @@ const ModalEditarTours = ({ tour, onGuardar, onCerrar, proveedores = [] }) => {
           <label htmlFor="temporada">
             Temporada
           </label>
-          <select
+          <Select
             id="temporada"
             name="temporada"
             value={formData.temporada}
@@ -641,7 +644,7 @@ const ModalEditarTours = ({ tour, onGuardar, onCerrar, proveedores = [] }) => {
             <option value="Media">Media</option>
             <option value="Baja">Baja</option>
             <option value="Todo el año">Todo el año</option>
-          </select>
+          </Select>
         </div>
 
         <div className="met-form-group">
@@ -666,7 +669,7 @@ const ModalEditarTours = ({ tour, onGuardar, onCerrar, proveedores = [] }) => {
           <label htmlFor="moneda">
             Moneda
           </label>
-          <select
+          <Select
             id="moneda"
             name="moneda"
             value={formData.moneda}
@@ -675,7 +678,7 @@ const ModalEditarTours = ({ tour, onGuardar, onCerrar, proveedores = [] }) => {
             <option value="MXN">MXN - Peso Mexicano</option>
             <option value="USD">USD - Dólar Americano</option>
             <option value="EUR">EUR - Euro</option>
-          </select>
+          </Select>
         </div>
 
         <div className="met-form-group">
@@ -790,7 +793,7 @@ const ModalEditarTours = ({ tour, onGuardar, onCerrar, proveedores = [] }) => {
           <label htmlFor="empresa_proveedora_id">
             Empresa Proveedora <span className="met-required">*</span>
           </label>
-          <select
+          <Select
             id="empresa_proveedora_id"
             name="empresa_proveedora_id"
             value={formData.empresa_proveedora_id}
@@ -803,7 +806,7 @@ const ModalEditarTours = ({ tour, onGuardar, onCerrar, proveedores = [] }) => {
                 {proveedor.nombre_razon_social || proveedor.nombre}
               </option>
             ))}
-          </select>
+          </Select>
           <MensajeError nombreCampo="empresa_proveedora_id" />
         </div>
 
@@ -857,7 +860,7 @@ const ModalEditarTours = ({ tour, onGuardar, onCerrar, proveedores = [] }) => {
           <label htmlFor="disponibilidad">
             Disponibilidad
           </label>
-          <select
+          <Select
             id="disponibilidad"
             name="disponibilidad"
             value={formData.disponibilidad}
@@ -868,7 +871,7 @@ const ModalEditarTours = ({ tour, onGuardar, onCerrar, proveedores = [] }) => {
             <option value="Fines de semana">Fines de semana</option>
             <option value="Lunes a Sábado">Lunes a Sábado</option>
             <option value="Martes a Domingo">Martes a Domingo</option>
-          </select>
+          </Select>
         </div>
 
         <div className="met-form-group met-form-group-full">
@@ -940,7 +943,7 @@ const ModalEditarTours = ({ tour, onGuardar, onCerrar, proveedores = [] }) => {
   );
 
   return (
-    <div className="met-overlay" onClick={onCerrar}>
+    <ModalShell owner="servicios-tours-modalestours-modaleditartours" className="met-overlay" onClick={onCerrar}>
       <div className="met-contenido met-xl" onClick={(e) => e.stopPropagation()}>
         <div className="met-header">
           <h2>Editar Tour</h2>
@@ -984,12 +987,12 @@ const ModalEditarTours = ({ tour, onGuardar, onCerrar, proveedores = [] }) => {
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="met-form">
+        <Form onSubmit={handleSubmit} className="met-form">
           {seccionActiva === 'generales' && renderSeccionGenerales()}
           {seccionActiva === 'paquete' && renderSeccionPaquete()}
           {seccionActiva === 'proveedor' && renderSeccionProveedor()}
           {seccionActiva === 'documentos' && renderSeccionDocumentos()}
-        </form>
+        </Form>
 
         <div className="met-footer">
           <div className="met-botones-izquierda">
@@ -1010,7 +1013,7 @@ const ModalEditarTours = ({ tour, onGuardar, onCerrar, proveedores = [] }) => {
           </div>
         </div>
       </div>
-    </div>
+    </ModalShell>
   );
 };
 export default ModalEditarTours;

@@ -1,16 +1,5 @@
 
-.mvh-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(4px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-overlay {
   animation: mvhFadeIn 0.2s ease;
 }
 
@@ -24,7 +13,7 @@
   }
 }
 
-.mvh-contenido {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-contenido {
   background: white;
   border-radius: 16px;
   max-width: 1200px;
@@ -50,7 +39,7 @@
   }
 }
 
-.mvh-header {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-header {
   padding: 2rem;
   border-bottom: 1px solid #006eff;
   display: flex;
@@ -62,34 +51,34 @@
   border-top-right-radius: 12px;
 }
 
-.mvh-header-contenido {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-header-contenido {
   display: flex;
   align-items: center;
   gap: 1rem;
 }
 
-.mvh-icono-header {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-icono-header {
   color: #ffffff !important;
   background: rgba(255, 255, 255, 0.2) !important;
   padding: 12px;
   border-radius: 12px;
 }
 
-.mvh-header-contenido h2 {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-header-contenido h2 {
   margin: 0;
   font-size: 1.5rem;
   color: #ffffff !important;
   font-weight: 700;
 }
 
-.mvh-subtitulo {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-subtitulo {
   color: #e2e8f0 !important;
   font-size: 0.9rem;
   margin: 0.25rem 0 0 0;
   font-weight: 500;
 }
 
-.mvh-btn-cerrar {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-btn-cerrar {
   background: #f1f5f9;
   border: none;
   width: 40px;
@@ -103,48 +92,48 @@
   color: #64748b;
 }
 
-.mvh-btn-cerrar:hover {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-btn-cerrar:hover {
   background: #e2e8f0;
   color: #1e293b;
 }
 
-.mvh-body {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-body {
   padding: 2rem;
   overflow-y: auto;
   flex: 1;
 }
 
-.mvh-body::-webkit-scrollbar {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-body::-webkit-scrollbar {
   width: 8px;
 }
 
-.mvh-body::-webkit-scrollbar-track {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-body::-webkit-scrollbar-track {
   background: #f1f5f9;
 }
 
-.mvh-body::-webkit-scrollbar-thumb {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-body::-webkit-scrollbar-thumb {
   background: #cbd5e1;
   border-radius: 4px;
 }
 
-.mvh-body::-webkit-scrollbar-thumb:hover {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-body::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
 
-.mvh-contenido-principal {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-contenido-principal {
   display: grid;
   grid-template-columns: 1fr 380px;
   gap: 2rem;
   margin-bottom: 2rem;
 }
 
-.mvh-columna-izquierda {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-columna-izquierda {
   display: flex;
   flex-direction: column;
   gap: 2rem;
 }
 
-.mvh-hospedaje-hero {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-hospedaje-hero {
   background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
   border-radius: 16px;
   padding: 2rem;
@@ -158,7 +147,7 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
 }
 
-.mvh-hospedaje-hero::before {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-hospedaje-hero::before {
   content: '';
   position: absolute;
   top: -50%;
@@ -168,31 +157,31 @@
   border-radius: 50%;
 }
 
-.mvh-hospedaje-hero-content {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-hospedaje-hero-content {
   position: relative;
   z-index: 1;
 }
 
-.mvh-hospedaje-titulo {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-hospedaje-titulo {
   font-size: 1.75rem;
   font-weight: 700;
   margin: 0 0 0.5rem 0;
   color: #353232 !important;
 }
 
-.mvh-hospedaje-subtitulo {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-hospedaje-subtitulo {
   color: #313233;
   font-size: 1rem;
   margin: 0 0 2rem 0;
 }
 
-.mvh-specs-grid {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-specs-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
 }
 
-.mvh-hospedaje-imagen-container {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-hospedaje-imagen-container {
   position: relative;
   z-index: 1;
   display: flex;
@@ -204,7 +193,7 @@
   border: 2px solid rgba(59, 57, 57, 0.1);
 }
 
-.mvh-hospedaje-foto {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-hospedaje-foto {
   width: 100%;
   height: auto;
   max-height: 250px;
@@ -213,7 +202,7 @@
   filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
 }
 
-.mvh-hospedaje-sin-foto {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-hospedaje-sin-foto {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -225,17 +214,17 @@
   padding: 2rem;
 }
 
-.mvh-hospedaje-sin-foto svg {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-hospedaje-sin-foto svg {
   opacity: 0.5;
 }
 
-.mvh-spec-item {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-spec-item {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
 }
 
-.mvh-spec-label {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-spec-label {
   color: #696a6d;
   font-size: 0.75rem;
   text-transform: uppercase;
@@ -243,17 +232,17 @@
   font-weight: 600;
 }
 
-.mvh-spec-valor {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-spec-valor {
   color: rgb(56, 52, 52);
   font-size: 1.25rem;
   font-weight: 700;
 }
 
-.mvh-seccion-detalles {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-seccion-detalles {
   margin-bottom: 2rem;
 }
 
-.mvh-titulo-seccion {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-titulo-seccion {
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -265,17 +254,17 @@
   border-bottom: 2px solid #e2e8f0;
 }
 
-.mvh-titulo-seccion svg {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-titulo-seccion svg {
   color: #3b82f6;
 }
 
-.mvh-detalles-grid {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-detalles-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
 }
 
-.mvh-detalle-item {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-detalle-item {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 12px;
@@ -283,20 +272,20 @@
   transition: all 0.2s;
 }
 
-.mvh-detalle-item:hover {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-detalle-item:hover {
   background: white;
   border-color: #cbd5e1;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
 }
 
-.mvh-detalle-header {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-detalle-header {
   display: flex;
   align-items: center;
   gap: 0.75rem;
   margin-bottom: 0.5rem;
 }
 
-.mvh-detalle-icono {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-detalle-icono {
   width: 36px;
   height: 36px;
   background: white;
@@ -308,7 +297,7 @@
   flex-shrink: 0;
 }
 
-.mvh-detalle-label {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-detalle-label {
   font-size: 0.8rem;
   color: #64748b;
   font-weight: 600;
@@ -316,7 +305,7 @@
   letter-spacing: 0.3px;
 }
 
-.mvh-detalle-valor {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-detalle-valor {
   font-size: 1.1rem;
   color: #1e293b;
   font-weight: 700;
@@ -324,21 +313,21 @@
   margin-top: 0.25rem;
 }
 
-.mvh-detalle-valor.destacado {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-detalle-valor.destacado {
   color: #3b82f6;
 }
 
-.mvh-detalle-full {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-detalle-full {
   grid-column: 1 / -1;
 }
 
-.mvh-columna-derecha {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-columna-derecha {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
 }
 
-.mvh-card-estadistica {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-card-estadistica {
   background: white;
   border: 1px solid #e2e8f0;
   border-radius: 16px;
@@ -346,7 +335,7 @@
   box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
 }
 
-.mvh-card-header {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-card-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -355,7 +344,7 @@
   border-bottom: 1px solid #f1f5f9;
 }
 
-.mvh-card-titulo {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-card-titulo {
   font-size: 0.85rem;
   font-weight: 700;
   color: #64748b;
@@ -364,17 +353,17 @@
   margin: 0;
 }
 
-.mvh-card-icono {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-card-icono {
   color: #94a3b8;
 }
 
-.mvh-precio-container {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-precio-container {
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
 
-.mvh-precio-item {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-precio-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -383,24 +372,24 @@
   border-radius: 10px;
 }
 
-.mvh-precio-label {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-precio-label {
   font-size: 0.9rem;
   color: #64748b;
   font-weight: 600;
 }
 
-.mvh-precio-valor {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-precio-valor {
   font-size: 1.2rem;
   color: #1e293b;
   font-weight: 700;
 }
 
-.mvh-precio-destacado {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-precio-destacado {
   font-size: 1.5rem;
   color: #10b981;
 }
 
-.mvh-badge-estado {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-badge-estado {
   padding: 0.5rem 1rem;
   border-radius: 8px;
   font-size: 0.85rem;
@@ -409,22 +398,22 @@
   letter-spacing: 0.5px;
 }
 
-.mvh-badge-estado.activo {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-badge-estado.activo {
   background: #dcfce7;
   color: #166534;
 }
 
-.mvh-badge-estado.inactivo {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-badge-estado.inactivo {
   background: #fee2e2;
   color: #991b1b;
 }
 
-.mvh-badge-estado.mantenimiento {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-badge-estado.mantenimiento {
   background: #fef3c7;
   color: #92400e;
 }
 
-.mvh-badge-disponibilidad {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-badge-disponibilidad {
   padding: 0.5rem 1rem;
   border-radius: 8px;
   font-size: 0.85rem;
@@ -433,23 +422,23 @@
   letter-spacing: 0.5px;
 }
 
-.mvh-badge-disponibilidad.disponible {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-badge-disponibilidad.disponible {
   background: #dcfce7;
   color: #166534;
 }
 
-.mvh-badge-disponibilidad.no-disponible {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-badge-disponibilidad.no-disponible {
   background: #fee2e2;
   color: #991b1b;
 }
 
-.mvh-servicios-lista {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-servicios-lista {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
 }
 
-.mvh-servicio-item {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-servicio-item {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -460,12 +449,12 @@
   color: #475569;
 }
 
-.mvh-servicio-item svg {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-servicio-item svg {
   color: #10b981;
   flex-shrink: 0;
 }
 
-.mvh-descripcion-box {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-descripcion-box {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 12px;
@@ -475,7 +464,7 @@
   font-size: 0.95rem;
 }
 
-.mvh-footer {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-footer {
   padding: 1.5rem 2rem;
   border-top: 1px solid #e2e8f0;
   display: flex;
@@ -483,7 +472,7 @@
   background: #f8fafc;
 }
 
-.mvh-btn-cerrar-footer {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-btn-cerrar-footer {
   padding: 0.75rem 2rem;
   background: white;
   color: #475569;
@@ -495,59 +484,59 @@
   transition: all 0.2s;
 }
 
-.mvh-btn-cerrar-footer:hover {
+:where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-btn-cerrar-footer:hover {
   background: #ec150d;
   border-color: #cbd5e1;
   color: #ffffff;
 }
 
 @media (max-width: 1024px) {
-  .mvh-contenido-principal {
+  :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-contenido-principal {
     grid-template-columns: 1fr;
   }
 
-  .mvh-hospedaje-hero {
+  :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-hospedaje-hero {
     grid-template-columns: 1fr 250px;
   }
 
-  .mvh-columna-derecha {
+  :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-columna-derecha {
     grid-template-columns: repeat(2, 1fr);
     display: grid;
   }
 }
 
 @media (max-width: 768px) {
-  .mvh-contenido {
+  :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-contenido {
     width: 100%;
     max-height: 100vh;
     border-radius: 0;
   }
 
-  .mvh-header {
+  :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-header {
     padding: 1.5rem;
   }
 
-  .mvh-body {
+  :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-body {
     padding: 1.5rem;
   }
 
-  .mvh-hospedaje-hero {
+  :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-hospedaje-hero {
     grid-template-columns: 1fr;
   }
 
-  .mvh-hospedaje-imagen-container {
+  :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-hospedaje-imagen-container {
     order: -1;
   }
 
-  .mvh-specs-grid {
+  :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-specs-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .mvh-detalles-grid {
+  :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-detalles-grid {
     grid-template-columns: 1fr;
   }
 
-  .mvh-columna-derecha {
+  :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-columna-derecha {
     grid-template-columns: 1fr;
   }
 }

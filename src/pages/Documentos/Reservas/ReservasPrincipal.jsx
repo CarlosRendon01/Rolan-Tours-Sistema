@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from 'react';
 import axios from "axios";
 import TablaReservas from "./Componentes/TablaReservas";
-import PrincipalComponente from "../../Generales/Componentes/PrincipalComponente";
+
 import "./ReservasPrincipal.css";
 import { API_CONFIG } from "../../../config/api";
 
@@ -54,7 +54,7 @@ const ReservasPrincipal = () => {
 
   if (error) {
     return (
-      <PrincipalComponente>
+      <>
         <div className="error-container">
           <div className="error-box">
             <h2 className="error-title">
@@ -71,12 +71,12 @@ const ReservasPrincipal = () => {
             </button>
           </div>
         </div>
-      </PrincipalComponente>
+      </>
     );
   }
 
   return (
-    <PrincipalComponente>
+    <>
       <div className="reservas-principal">
         <TablaReservas
           reservasDatos={reservasDatos}
@@ -85,7 +85,7 @@ const ReservasPrincipal = () => {
           onRecargar={cargarReservas}
         />
       </div>
-    </PrincipalComponente>
+    </>
   );
 };
 export default ReservasPrincipal;
