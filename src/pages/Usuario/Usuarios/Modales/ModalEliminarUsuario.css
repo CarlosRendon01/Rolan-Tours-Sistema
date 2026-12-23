@@ -1,7 +1,7 @@
 
 
 :where([data-ui-component="usuario-usuarios-modales-modaleliminarusuario"]) .modal-overlay-simple {
-  animation: fadeIn 0.2s ease-out;
+  animation: pages-usuario-usuarios-modales-modaleliminarusuario-fadeIn 0.2s ease-out;
 }
 
 :where([data-ui-component="usuario-usuarios-modales-modaleliminarusuario"]) .modal-container-simple {
@@ -12,7 +12,7 @@
   width: 90%;
   position: relative;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-  animation: slideUp 0.3s ease-out;
+  animation: pages-usuario-usuarios-modales-modaleliminarusuario-slideUp 0.3s ease-out;
 }
 
 :where([data-ui-component="usuario-usuarios-modales-modaleliminarusuario"]) .modal-close-btn {
@@ -131,10 +131,10 @@
   border-radius: 50%;
   width: 16px;
   height: 16px;
-  animation: spin 0.8s linear infinite;
+  animation: pages-usuario-usuarios-modales-modaleliminarusuario-spin 0.8s linear infinite;
 }
 
-@keyframes fadeIn {
+@keyframes pages-usuario-usuarios-modales-modaleliminarusuario-fadeIn {
   from {
     opacity: 0;
   }
@@ -143,7 +143,7 @@
   }
 }
 
-@keyframes slideUp {
+@keyframes pages-usuario-usuarios-modales-modaleliminarusuario-slideUp {
   from {
     transform: translateY(20px);
     opacity: 0;
@@ -154,7 +154,7 @@
   }
 }
 
-@keyframes spin {
+@keyframes pages-usuario-usuarios-modales-modaleliminarusuario-spin {
   0% {
     transform: rotate(0deg);
   }

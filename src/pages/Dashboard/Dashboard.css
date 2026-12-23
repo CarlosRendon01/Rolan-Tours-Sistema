@@ -15,7 +15,9 @@ body .dashboard-contenedor-principal,
   text-align: center;
   position: relative;
   letter-spacing: -0.025em;
-  margin-left: 435px;
+  margin-left: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .dashboard-titulo-pagina::after {

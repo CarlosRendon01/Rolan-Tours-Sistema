@@ -1,8 +1,8 @@
 :where([data-ui-component="documentos-contratos-modales-modalrestaurarcontrato"]) .modal-restaurar-overlay {
-  animation: modalRestaurarFadeIn 0.2s ease-out;
+  animation: pages-documentos-contratos-modales-modalrestaurarcontrato-modalRestaurarFadeIn 0.2s ease-out;
 }
 
-@keyframes modalRestaurarFadeIn {
+@keyframes pages-documentos-contratos-modales-modalrestaurarcontrato-modalRestaurarFadeIn {
   from {
     opacity: 0;
   }
@@ -21,10 +21,10 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  animation: modalRestaurarSlideUp 0.3s ease-out;
+  animation: pages-documentos-contratos-modales-modalrestaurarcontrato-modalRestaurarSlideUp 0.3s ease-out;
 }
 
-@keyframes modalRestaurarSlideUp {
+@keyframes pages-documentos-contratos-modales-modalrestaurarcontrato-modalRestaurarSlideUp {
   from {
     transform: translateY(20px);
     opacity: 0;
@@ -108,10 +108,10 @@
   background: #ecfdf5;
   border: 1px solid #a7f3d0;
   margin-bottom: 24px;
-  animation: modalRestaurarPulse 2s ease-in-out infinite;
+  animation: pages-documentos-contratos-modales-modalrestaurarcontrato-modalRestaurarPulse 2s ease-in-out infinite;
 }
 
-@keyframes modalRestaurarPulse {
+@keyframes pages-documentos-contratos-modales-modalrestaurarcontrato-modalRestaurarPulse {
   0%, 100% {
     box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
   }
@@ -231,10 +231,10 @@
 }
 
 :where([data-ui-component="documentos-contratos-modales-modalrestaurarcontrato"]) .modal-restaurar-icono-girando {
-  animation: modalRestaurarSpin 1s linear infinite;
+  animation: pages-documentos-contratos-modales-modalrestaurarcontrato-modalRestaurarSpin 1s linear infinite;
 }
 
-@keyframes modalRestaurarSpin {
+@keyframes pages-documentos-contratos-modales-modalrestaurarcontrato-modalRestaurarSpin {
   from {
     transform: rotate(0deg);
   }

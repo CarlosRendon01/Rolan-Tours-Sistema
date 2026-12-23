@@ -1,9 +1,9 @@
 
 :where([data-ui-component="servicios-tours-modalestours-modalvertours"]) .mvt-overlay {
-  animation: mvtFadeIn 0.2s ease;
+  animation: pages-servicios-tours-modalestours-modalvertours-mvtFadeIn 0.2s ease;
 }
 
-@keyframes mvtFadeIn {
+@keyframes pages-servicios-tours-modalestours-modalvertours-mvtFadeIn {
   from {
     opacity: 0;
   }
@@ -22,12 +22,12 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  animation: mvtSlideUp 0.3s ease;
+  animation: pages-servicios-tours-modalestours-modalvertours-mvtSlideUp 0.3s ease;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   transform: scale(0.85) !important;
 }
 
-@keyframes mvtSlideUp {
+@keyframes pages-servicios-tours-modalestours-modalvertours-mvtSlideUp {
   from {
     opacity: 0;
     transform: translateY(20px);

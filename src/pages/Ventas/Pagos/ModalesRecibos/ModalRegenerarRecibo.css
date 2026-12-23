@@ -1,8 +1,8 @@
 :where([data-ui-component="ventas-pagos-modalesrecibos-modalregenerarrecibo"]) .modal-regenerar-overlay {
-  animation: modalRegenerarFadeIn 0.2s ease-out;
+  animation: pages-ventas-pagos-modalesrecibos-modalregenerarrecibo-modalRegenerarFadeIn 0.2s ease-out;
 }
 
-@keyframes modalRegenerarFadeIn {
+@keyframes pages-ventas-pagos-modalesrecibos-modalregenerarrecibo-modalRegenerarFadeIn {
   from {
     opacity: 0;
   }
@@ -22,10 +22,10 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  animation: modalRegenerarSlideUp 0.3s ease-out;
+  animation: pages-ventas-pagos-modalesrecibos-modalregenerarrecibo-modalRegenerarSlideUp 0.3s ease-out;
 }
 
-@keyframes modalRegenerarSlideUp {
+@keyframes pages-ventas-pagos-modalesrecibos-modalregenerarrecibo-modalRegenerarSlideUp {
   from {
     transform: translateY(20px);
     opacity: 0;
@@ -265,10 +265,10 @@
 }
 
 :where([data-ui-component="ventas-pagos-modalesrecibos-modalregenerarrecibo"]) .modal-regenerar-icono-girando {
-  animation: modalRegenerarSpin 1s linear infinite;
+  animation: pages-ventas-pagos-modalesrecibos-modalregenerarrecibo-modalRegenerarSpin 1s linear infinite;
 }
 
-@keyframes modalRegenerarSpin {
+@keyframes pages-ventas-pagos-modalesrecibos-modalregenerarrecibo-modalRegenerarSpin {
   from {
     transform: rotate(0deg);
   }

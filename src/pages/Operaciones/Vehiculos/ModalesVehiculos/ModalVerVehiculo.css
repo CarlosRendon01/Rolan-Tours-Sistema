@@ -1,8 +1,8 @@
 :where([data-ui-component="operaciones-vehiculos-modalesvehiculos-modalvervehiculo"]) .mvv-overlay {
-  animation: mvvFadeIn 0.2s ease;
+  animation: pages-operaciones-vehiculos-modalesvehiculos-modalvervehiculo-mvvFadeIn 0.2s ease;
 }
 
-@keyframes mvvFadeIn {
+@keyframes pages-operaciones-vehiculos-modalesvehiculos-modalvervehiculo-mvvFadeIn {
   from {
     opacity: 0;
   }
@@ -21,13 +21,13 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  animation: mvvSlideUp 0.3s ease;
+  animation: pages-operaciones-vehiculos-modalesvehiculos-modalvervehiculo-mvvSlideUp 0.3s ease;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   transform: scale(0.9) !important;
 
 }
 
-@keyframes mvvSlideUp {
+@keyframes pages-operaciones-vehiculos-modalesvehiculos-modalvervehiculo-mvvSlideUp {
   from {
     opacity: 0;
     transform: translateY(20px);

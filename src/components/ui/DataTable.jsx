@@ -1,7 +1,7 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
 
 /** Shared table presentation. Existing columns, row actions and data remain owned by each screen. */
-const DataTable = forwardRef(function DataTable({ className = '', children, ...props }, ref) {
+const DataTable = forwardRef(function DataTable({ className = '', children, minWidth = 0, ...props }, ref) {
   const tableRef = useRef(null);
   useImperativeHandle(ref, () => tableRef.current);
   useEffect(() => {
@@ -19,6 +19,6 @@ const DataTable = forwardRef(function DataTable({ className = '', children, ...p
       });
     }));
   }, [children]);
-  return <div className="ui-table-scroll"><table {...props} className={`ui-table ${className}`} ref={tableRef}>{children}</table></div>;
+  return <div className="ui-table-scroll" style={{ '--ui-table-min-width': typeof minWidth === 'number' ? `${minWidth}px` : minWidth }}><table {...props} className={`ui-table ${className}`} ref={tableRef}>{children}</table></div>;
 });
 export default DataTable;

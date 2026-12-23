@@ -150,13 +150,15 @@
 
 .mantenimiento-control-busqueda {
   width: auto;
+  max-width: 100%;
+  min-width: 0;
   order: 2;
 }
 
 .mantenimiento-entrada-busqueda {
   position: relative;
-  width: 400px;
-  min-width: 220px;
+  width: min(400px, 100%);
+  min-width: 0;
 }
 
 .mantenimiento-entrada-buscar {

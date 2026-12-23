@@ -275,7 +275,7 @@
 }
 
 .clientes-fila-encabezado th:nth-child(5) {
-  width: 120px;
+  width: 340px;
 }
 
 .clientes-fila-encabezado th:nth-child(6) {
@@ -869,3 +869,18 @@
 .clientes-info-filtro { color: #6c757d; }
 .clientes-boton-etapa { padding: .5rem .75rem; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; color: #334155; text-align: left; cursor: pointer; }
 body.modo-oscuro .clientes-boton-etapa { background: #334155; border-color: #64748b; color: #f1f5f9; }
+
+/* Lead actions belong to the listing, independently of lazy service dialogs. */
+.clientes-servicios-lead { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+.clientes-servicios-lead :is(button,a), .clientes-boton-etapa {
+  display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  border:1px solid #fecaca; background:#fef2f2; color:#991b1b;
+  padding:7px 10px; border-radius:7px; font:inherit; font-size:.8rem;
+  font-weight:600; cursor:pointer; text-decoration:none; white-space:normal;
+}
+.clientes-servicios-lead :is(button,a):focus-visible, .clientes-boton-etapa:focus-visible { outline:2px solid var(--ui-accent); outline-offset:2px; }
+.clientes-boton-etapa:disabled { cursor:default; opacity:.7; }
+body.modo-oscuro :is(.clientes-servicios-lead button,.clientes-servicios-lead a,.clientes-boton-etapa) { border-color:#7f1d1d; background:#451a1a; color:#fecaca; }
+
+.servicios-aviso { margin:16px 28px; padding:12px; border:1px solid var(--ui-border); border-radius:8px; background:var(--ui-surface); color:var(--ui-text); }
+.servicios-aviso[role="alert"] { border-color:#ef4444; }

@@ -1,8 +1,8 @@
 :where([data-ui-component="usuario-usuarios-modales-modalagregarusuario"]) .modal-agregar-usuario-overlay {
-  animation: fadeIn 0.2s ease-out;
+  animation: pages-usuario-usuarios-modales-modalagregarusuario-fadeIn 0.2s ease-out;
 }
 
-@keyframes fadeIn {
+@keyframes pages-usuario-usuarios-modales-modalagregarusuario-fadeIn {
   from {
     opacity: 0;
   }
@@ -20,12 +20,12 @@
   display: flex;
   flex-direction: column;
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-  animation: slideUp 0.3s ease-out;
+  animation: pages-usuario-usuarios-modales-modalagregarusuario-slideUp 0.3s ease-out;
   position: relative;
   transform: scale(0.85)!important;
 }
 
-@keyframes slideUp {
+@keyframes pages-usuario-usuarios-modales-modalagregarusuario-slideUp {
   from {
     opacity: 0;
     transform: translateY(20px);
@@ -376,10 +376,10 @@
   border: 2px solid rgba(255, 255, 255, 0.3);
   border-top-color: white;
   border-radius: 50%;
-  animation: spin 0.6s linear infinite;
+  animation: pages-usuario-usuarios-modales-modalagregarusuario-spin 0.6s linear infinite;
 }
 
-@keyframes spin {
+@keyframes pages-usuario-usuarios-modales-modalagregarusuario-spin {
   to {
     transform: rotate(360deg);
   }

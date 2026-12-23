@@ -7,7 +7,7 @@ import { Save, X, Plus, Trash2, Search } from 'lucide-react';
 import { API_CONFIG } from '../../../config/api';
 import { datosServicioDelLead } from './datosServicioDelLead';
 import '../Clientes/Modales/ModalCrearClienteLead.css';
-import './ServiciosCliente.css';
+import './ModalServicio.css';
 
 const initial = { proveedor_id: '', nombre: '', tipo_servicio: '', cantidad: 1, precio_unitario: '', descripcion: '', origen: '', destino: '', num_pasajeros: '', fecha_salida: '', fecha_regreso: '', hora_salida: '', hora_regreso: '' };
 const fields = [['nombre','Nombre del servicio','text'],['tipo_servicio','Tipo de servicio','text'],['cantidad','Cantidad','number'],['precio_unitario','Importe por servicio','number'],['origen','Origen','text'],['destino','Destino','text'],['num_pasajeros','Pasajeros','number'],['fecha_salida','Fecha de inicio','date'],['fecha_regreso','Fecha de fin','date'],['hora_salida','Hora de inicio','time'],['hora_regreso','Hora de fin','time']];

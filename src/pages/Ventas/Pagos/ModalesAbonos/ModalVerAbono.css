@@ -1,8 +1,8 @@
 :where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-overlay {
-  animation: fadeIn 0.2s ease-out;
+  animation: pages-ventas-pagos-modalesabonos-modalverabono-fadeIn 0.2s ease-out;
 }
 
-@keyframes fadeIn {
+@keyframes pages-ventas-pagos-modalesabonos-modalverabono-fadeIn {
   from {
     opacity: 0;
   }
@@ -21,12 +21,12 @@
   flex-direction: column;
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
     0 10px 10px -5px rgba(0, 0, 0, 0.04);
-  animation: slideUp 0.3s ease-out;
+  animation: pages-ventas-pagos-modalesabonos-modalverabono-slideUp 0.3s ease-out;
   position: relative;
   transform: scale(0.85) !important;
 }
 
-@keyframes slideUp {
+@keyframes pages-ventas-pagos-modalesabonos-modalverabono-slideUp {
   from {
     opacity: 0;
     transform: translateY(20px);
@@ -162,10 +162,10 @@
 }
 
 :where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-tab-contenido {
-  animation: slideInTab 0.3s ease;
+  animation: pages-ventas-pagos-modalesabonos-modalverabono-slideInTab 0.3s ease;
 }
 
-@keyframes slideInTab {
+@keyframes pages-ventas-pagos-modalesabonos-modalverabono-slideInTab {
   from {
     opacity: 0;
     transform: translateY(10px);

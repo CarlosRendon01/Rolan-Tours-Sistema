@@ -1,8 +1,8 @@
 :where([data-ui-component="mantenimiento-modalesmantenimiento-modalmantenimiento"]) .modal-mant-overlay {
-  animation: fadeIn 0.2s ease-out;
+  animation: pages-mantenimiento-modalesmantenimiento-modalmantenimiento-fadeIn 0.2s ease-out;
 }
 
-@keyframes fadeIn {
+@keyframes pages-mantenimiento-modalesmantenimiento-modalmantenimiento-fadeIn {
   from {
     opacity: 0;
   }
@@ -26,7 +26,7 @@
   transform: scale(0.85) !important;
 }
 
-@keyframes slideUp {
+@keyframes pages-mantenimiento-modalesmantenimiento-modalmantenimiento-slideUp {
   from {
     transform: translateY(20px);
     opacity: 0;

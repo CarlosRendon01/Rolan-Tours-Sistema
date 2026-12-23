@@ -18,7 +18,7 @@ body.modo-oscuro {
   --ui-border: #475569;
 }
 :root .ui-table-scroll { width:100%; max-width:100%; min-width:0; overflow-x:auto; overscroll-behavior-x:contain; }
-:root .ui-table-scroll > table.ui-table { display:table; width:100%; min-width:0; border-collapse:separate; border-spacing:0; table-layout:auto; margin:0; font-size:.875rem; color:var(--ui-text); background:var(--ui-bg); }
+:root .ui-table-scroll > table.ui-table { display:table; width:100%; min-width:var(--ui-table-min-width,0px); border-collapse:separate; border-spacing:0; table-layout:auto; margin:0; font-size:.875rem; color:var(--ui-text); background:var(--ui-bg); }
 :root .ui-table-scroll > table.ui-table thead { display:table-header-group; }
 :root .ui-table-scroll > table.ui-table tbody { display:table-row-group; }
 :root .ui-table-scroll > table.ui-table tr { display:table-row; margin:0; padding:0; border:0; box-shadow:none; transform:none; }

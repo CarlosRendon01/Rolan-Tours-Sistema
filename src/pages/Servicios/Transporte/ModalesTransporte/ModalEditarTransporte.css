@@ -1,9 +1,9 @@
 
 :where([data-ui-component="servicios-transporte-modalestransporte-modaleditartransporte"]) .met-overlay {
-  animation: metFadeIn 0.2s ease-out;
+  animation: pages-servicios-transporte-modalestransporte-modaleditartransporte-metFadeIn 0.2s ease-out;
 }
 
-@keyframes metFadeIn {
+@keyframes pages-servicios-transporte-modalestransporte-modaleditartransporte-metFadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
 }
@@ -26,7 +26,7 @@
   max-width: 1400px;
 }
 
-@keyframes metSlideUp {
+@keyframes pages-servicios-transporte-modalestransporte-modaleditartransporte-metSlideUp {
   from {
     opacity: 0;
     transform: translateY(20px);
@@ -459,10 +459,10 @@
   border: 2px solid rgba(255, 255, 255, 0.3);
   border-top-color: white;
   border-radius: 50%;
-  animation: metSpin 0.6s linear infinite;
+  animation: pages-servicios-transporte-modalestransporte-modaleditartransporte-metSpin 0.6s linear infinite;
 }
 
-@keyframes metSpin {
+@keyframes pages-servicios-transporte-modalestransporte-modaleditartransporte-metSpin {
   to { transform: rotate(360deg); }
 }
 

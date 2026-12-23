@@ -1,8 +1,8 @@
 :where([data-ui-component="servicios-restaurante-modalesrestaurante-modalagregarrestaurante"]) .modal-resto-overlay {
-  animation: fadeIn 0.2s ease-out;
+  animation: pages-servicios-restaurante-modalesrestaurante-modalagregarrestaurante-fadeIn 0.2s ease-out;
 }
 
-@keyframes fadeIn {
+@keyframes pages-servicios-restaurante-modalesrestaurante-modalagregarrestaurante-fadeIn {
   from {
     opacity: 0;
   }
@@ -20,7 +20,7 @@
   display: flex ;
   flex-direction: column ;
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04) ;
-  animation: slideUp 0.3s ease-out ;
+  animation: pages-servicios-restaurante-modalesrestaurante-modalagregarrestaurante-slideUp 0.3s ease-out;
   position: relative ;
   transform: scale(0.85) !important;
 }
@@ -29,7 +29,7 @@
   max-width: 1400px ;
 }
 
-@keyframes slideUp {
+@keyframes pages-servicios-restaurante-modalesrestaurante-modalagregarrestaurante-slideUp {
   from {
     opacity: 0;
     transform: translateY(20px);
@@ -465,10 +465,10 @@
   border: 2px solid rgba(255, 255, 255, 0.3) ;
   border-top-color: white ;
   border-radius: 50% ;
-  animation: spin 0.6s linear infinite ;
+  animation: pages-servicios-restaurante-modalesrestaurante-modalagregarrestaurante-spin 0.6s linear infinite;
 }
 
-@keyframes spin {
+@keyframes pages-servicios-restaurante-modalesrestaurante-modalagregarrestaurante-spin {
   to {
     transform: rotate(360deg);
   }
@@ -627,10 +627,10 @@
 }
 
 :where([data-ui-component="servicios-restaurante-modalesrestaurante-modalagregarrestaurante"]) .swal2-show {
-  animation: swal2-show 0.4s ease-out ;
+  animation: pages-servicios-restaurante-modalesrestaurante-modalagregarrestaurante-swal2-show 0.4s ease-out;
 }
 
-@keyframes swal2-show {
+@keyframes pages-servicios-restaurante-modalesrestaurante-modalagregarrestaurante-swal2-show {
   0% {
     transform: scale(0.7);
     opacity: 0;

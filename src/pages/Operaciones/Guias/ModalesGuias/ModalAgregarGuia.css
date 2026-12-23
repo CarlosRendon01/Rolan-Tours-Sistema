@@ -1,8 +1,8 @@
 :where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .modal-guia-overlay {
-  animation: fadeInGuia 0.2s ease-out;
+  animation: pages-operaciones-guias-modalesguias-modalagregarguia-fadeInGuia 0.2s ease-out;
 }
 
-@keyframes fadeInGuia {
+@keyframes pages-operaciones-guias-modalesguias-modalagregarguia-fadeInGuia {
   from { opacity: 0; }
   to { opacity: 1; }
 }
@@ -16,7 +16,7 @@
   display: flex;
   flex-direction: column;
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-  animation: slideUpGuia 0.3s ease-out;
+  animation: pages-operaciones-guias-modalesguias-modalagregarguia-slideUpGuia 0.3s ease-out;
   position: relative;
   transform: scale(0.8) !important;
 }
@@ -25,7 +25,7 @@
   max-width: 1400px;
 }
 
-@keyframes slideUpGuia {
+@keyframes pages-operaciones-guias-modalesguias-modalagregarguia-slideUpGuia {
   from {
     opacity: 0;
     transform: translateY(20px);
@@ -442,10 +442,10 @@
   border: 2px solid rgba(255, 255, 255, 0.3);
   border-top-color: white;
   border-radius: 50%;
-  animation: spinGuia 0.6s linear infinite;
+  animation: pages-operaciones-guias-modalesguias-modalagregarguia-spinGuia 0.6s linear infinite;
 }
 
-@keyframes spinGuia {
+@keyframes pages-operaciones-guias-modalesguias-modalagregarguia-spinGuia {
   to { transform: rotate(360deg); }
 }
 
@@ -621,7 +621,7 @@
   align-items: center;
   justify-content: center;
   z-index: 10000;
-  animation: alertGuiaFadeIn 0.3s ease-out;
+  animation: pages-operaciones-guias-modalesguias-modalagregarguia-alertGuiaFadeIn 0.3s ease-out;
 }
 
 :where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .alerta-guia-exito-contenido {
@@ -632,7 +632,7 @@
   width: 90%;
   text-align: center;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-  animation: alertGuiaSlideUp 0.4s ease-out;
+  animation: pages-operaciones-guias-modalesguias-modalagregarguia-alertGuiaSlideUp 0.4s ease-out;
   position: relative;
   overflow: hidden;
 }
@@ -657,7 +657,7 @@
   background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
   border-radius: 50%;
   color: #059669;
-  animation: alertGuiaIconPulse 0.6s ease-out;
+  animation: pages-operaciones-guias-modalesguias-modalagregarguia-alertGuiaIconPulse 0.6s ease-out;
 }
 
 :where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .alerta-guia-exito-titulo {
@@ -665,7 +665,7 @@
   font-weight: 700;
   color: #111827;
   margin: 0 0 1rem 0;
-  animation: alertGuiaTextFadeIn 0.5s ease-out 0.2s backwards;
+  animation: pages-operaciones-guias-modalesguias-modalagregarguia-alertGuiaTextFadeIn 0.5s ease-out 0.2s backwards;
 }
 
 :where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .alerta-guia-exito-mensaje {
@@ -673,15 +673,15 @@
   color: #6b7280;
   margin: 0;
   line-height: 1.6;
-  animation: alertGuiaTextFadeIn 0.5s ease-out 0.3s backwards;
+  animation: pages-operaciones-guias-modalesguias-modalagregarguia-alertGuiaTextFadeIn 0.5s ease-out 0.3s backwards;
 }
 
-@keyframes alertGuiaFadeIn {
+@keyframes pages-operaciones-guias-modalesguias-modalagregarguia-alertGuiaFadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
-@keyframes alertGuiaSlideUp {
+@keyframes pages-operaciones-guias-modalesguias-modalagregarguia-alertGuiaSlideUp {
   from {
     opacity: 0;
     transform: translateY(30px) scale(0.9);
@@ -692,7 +692,7 @@
   }
 }
 
-@keyframes alertGuiaIconPulse {
+@keyframes pages-operaciones-guias-modalesguias-modalagregarguia-alertGuiaIconPulse {
   0% {
     transform: scale(0);
     opacity: 0;
@@ -704,7 +704,7 @@
   }
 }
 
-@keyframes alertGuiaTextFadeIn {
+@keyframes pages-operaciones-guias-modalesguias-modalagregarguia-alertGuiaTextFadeIn {
   from {
     opacity: 0;
     transform: translateY(10px);
@@ -783,10 +783,10 @@
 }
 
 :where([data-ui-component="operaciones-guias-modalesguias-modalagregarguia"]) .swal2-show {
-  animation: swal2GuiaShow 0.4s ease-out;
+  animation: pages-operaciones-guias-modalesguias-modalagregarguia-swal2GuiaShow 0.4s ease-out;
 }
 
-@keyframes swal2GuiaShow {
+@keyframes pages-operaciones-guias-modalesguias-modalagregarguia-swal2GuiaShow {
   0% {
     transform: scale(0.7);
     opacity: 0;

@@ -1,8 +1,8 @@
 :where([data-ui-component="documentos-ordenservicio-modales-modalverorden"]) .superposicion-modal-ver {
-  animation: fadeInVer 0.3s ease;
+  animation: pages-documentos-ordenservicio-modales-modalverorden-fadeInVer 0.3s ease;
 }
 
-@keyframes fadeInVer {
+@keyframes pages-documentos-ordenservicio-modales-modalverorden-fadeInVer {
   from {
     opacity: 0;
   }
@@ -18,13 +18,13 @@
   width: 380px;
   max-width: 90%;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-  animation: slideInVer 0.3s ease;
+  animation: pages-documentos-ordenservicio-modales-modalverorden-slideInVer 0.3s ease;
   overflow: hidden;
   position: relative;
   margin-top: 60px;
 }
 
-@keyframes slideInVer {
+@keyframes pages-documentos-ordenservicio-modales-modalverorden-slideInVer {
   from {
     opacity: 0;
     transform: translateY(-30px) scale(0.95);

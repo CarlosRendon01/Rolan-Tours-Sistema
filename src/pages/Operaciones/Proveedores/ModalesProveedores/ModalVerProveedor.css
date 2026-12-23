@@ -2,7 +2,7 @@
   animation: mvoFadeIn 0.2s ease;
 }
 
-@keyframes mvpFadeIn {
+@keyframes pages-operaciones-proveedores-modalesproveedores-modalverproveedor-mvpFadeIn {
   from {
     opacity: 0;
   }
@@ -26,7 +26,7 @@
   transform: scale(0.9) !important;
 }
 
-@keyframes mvpSlideUp {
+@keyframes pages-operaciones-proveedores-modalesproveedores-modalverproveedor-mvpSlideUp {
   from {
     opacity: 0;
     transform: translateY(20px);

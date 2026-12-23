@@ -1,9 +1,9 @@
 
 :where([data-ui-component="operaciones-operadores-modalesoperadores-modalveroperador"]) .mvo-overlay {
-  animation: mvoFadeIn 0.2s ease;
+  animation: pages-operaciones-operadores-modalesoperadores-modalveroperador-mvoFadeIn 0.2s ease;
 }
 
-@keyframes mvoFadeIn {
+@keyframes pages-operaciones-operadores-modalesoperadores-modalveroperador-mvoFadeIn {
   from {
     opacity: 0;
   }
@@ -22,12 +22,12 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  animation: mvoSlideUp 0.3s ease;
+  animation: pages-operaciones-operadores-modalesoperadores-modalveroperador-mvoSlideUp 0.3s ease;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   transform: scale(0.85) !important;
 }
 
-@keyframes mvoSlideUp {
+@keyframes pages-operaciones-operadores-modalesoperadores-modalveroperador-mvoSlideUp {
   from {
     opacity: 0;
     transform: translateY(20px);

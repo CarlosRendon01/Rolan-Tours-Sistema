@@ -1,8 +1,8 @@
 :where([data-ui-component="operaciones-proveedores-modalesproveedores-modaleditarproveedor"]) .mep-overlay {
-    animation: mepFadeIn 0.2s ease-out;
+    animation: pages-operaciones-proveedores-modalesproveedores-modaleditarproveedor-mepFadeIn 0.2s ease-out;
 }
 
-@keyframes mepFadeIn {
+@keyframes pages-operaciones-proveedores-modalesproveedores-modaleditarproveedor-mepFadeIn {
     from {
         opacity: 0;
     }
@@ -30,7 +30,7 @@
     max-width: 1400px;
 }
 
-@keyframes mepSlideUp {
+@keyframes pages-operaciones-proveedores-modalesproveedores-modaleditarproveedor-mepSlideUp {
     from {
         opacity: 0;
         transform: translateY(20px);
@@ -434,10 +434,10 @@
     border: 2px solid rgba(255, 255, 255, 0.3);
     border-top-color: white;
     border-radius: 50%;
-    animation: mepSpin 0.6s linear infinite;
+    animation: pages-operaciones-proveedores-modalesproveedores-modaleditarproveedor-mepSpin 0.6s linear infinite;
 }
 
-@keyframes mepSpin {
+@keyframes pages-operaciones-proveedores-modalesproveedores-modaleditarproveedor-mepSpin {
     to {
         transform: rotate(360deg);
     }
@@ -569,11 +569,11 @@
 }
 
 :where([data-ui-component="operaciones-proveedores-modalesproveedores-modaleditarproveedor"]) .swal2-show {
-    animation: swal2-show 0.4s ease-out;
+    animation: pages-operaciones-proveedores-modalesproveedores-modaleditarproveedor-swal2-show 0.4s ease-out;
 }
 
 
-@keyframes swal2-show {
+@keyframes pages-operaciones-proveedores-modalesproveedores-modaleditarproveedor-swal2-show {
     0% {
         transform: scale(0.7);
         opacity: 0;

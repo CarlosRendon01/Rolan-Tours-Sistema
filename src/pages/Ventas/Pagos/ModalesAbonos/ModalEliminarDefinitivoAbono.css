@@ -197,10 +197,10 @@
 }
 
 :where([data-ui-component="ventas-pagos-modalesabonos-modaleliminardefinitivoabono"]) .modal-eliminar-icono-girando {
-  animation: spin 1s linear infinite;
+  animation: pages-ventas-pagos-modalesabonos-modaleliminardefinitivoabono-spin 1s linear infinite;
 }
 
-@keyframes spin {
+@keyframes pages-ventas-pagos-modalesabonos-modaleliminardefinitivoabono-spin {
   from {
     transform: rotate(0deg);
   }

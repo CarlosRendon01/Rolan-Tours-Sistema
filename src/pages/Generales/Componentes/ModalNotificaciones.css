@@ -1,8 +1,8 @@
 :where([data-ui-component="generales-componentes-modalnotificaciones"]) .modal-notificaciones-overlay {
-  animation: aparecerModal 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: pages-generales-componentes-modalnotificaciones-aparecerModal 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-@keyframes aparecerModal {
+@keyframes pages-generales-componentes-modalnotificaciones-aparecerModal {
   from {
     opacity: 0;
     backdrop-filter: blur(0px);
@@ -24,11 +24,11 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  animation: deslizarModal 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: pages-generales-componentes-modalnotificaciones-deslizarModal 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   will-change: transform;
 }
 
-@keyframes deslizarModal {
+@keyframes pages-generales-componentes-modalnotificaciones-deslizarModal {
   from {
     transform: translateY(20px) scale(0.95);
     opacity: 0;
@@ -396,10 +396,10 @@
   min-width: 140px;
   z-index: 100;
   overflow: hidden;
-  animation: aparecerMenu 0.15s ease-out;
+  animation: pages-generales-componentes-modalnotificaciones-aparecerMenu 0.15s ease-out;
 }
 
-@keyframes aparecerMenu {
+@keyframes pages-generales-componentes-modalnotificaciones-aparecerMenu {
   from {
     opacity: 0;
     transform: translateY(-8px) scale(0.95);
@@ -449,10 +449,10 @@
   height: 8px;
   background: linear-gradient(135deg, #e53e3e, #c53030);
   border-radius: 50%;
-  animation: pulso 2s infinite;
+  animation: pages-generales-componentes-modalnotificaciones-pulso 2s infinite;
 }
 
-@keyframes pulso {
+@keyframes pages-generales-componentes-modalnotificaciones-pulso {
 
   0%,
   100% {

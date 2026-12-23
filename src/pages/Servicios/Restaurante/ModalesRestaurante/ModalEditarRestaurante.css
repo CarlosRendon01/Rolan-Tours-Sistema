@@ -1,9 +1,9 @@
 
 :where([data-ui-component="servicios-restaurante-modalesrestaurante-modaleditarrestaurante"]) .mer-overlay {
-  animation: merFadeIn 0.2s ease-out;
+  animation: pages-servicios-restaurante-modalesrestaurante-modaleditarrestaurante-merFadeIn 0.2s ease-out;
 }
 
-@keyframes merFadeIn {
+@keyframes pages-servicios-restaurante-modalesrestaurante-modaleditarrestaurante-merFadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
 }
@@ -26,7 +26,7 @@
   max-width: 1400px;
 }
 
-@keyframes merSlideUp {
+@keyframes pages-servicios-restaurante-modalesrestaurante-modaleditarrestaurante-merSlideUp {
   from {
     opacity: 0;
     transform: translateY(20px);
@@ -436,10 +436,10 @@
   border: 2px solid rgba(255, 255, 255, 0.3);
   border-top-color: white;
   border-radius: 50%;
-  animation: merSpin 0.6s linear infinite;
+  animation: pages-servicios-restaurante-modalesrestaurante-modaleditarrestaurante-merSpin 0.6s linear infinite;
 }
 
-@keyframes merSpin {
+@keyframes pages-servicios-restaurante-modalesrestaurante-modaleditarrestaurante-merSpin {
   to { transform: rotate(360deg); }
 }
 
@@ -570,10 +570,10 @@
 }
 
 :where([data-ui-component="servicios-restaurante-modalesrestaurante-modaleditarrestaurante"]) .swal2-show {
-  animation: swal2-show 0.4s ease-out ;
+  animation: pages-servicios-restaurante-modalesrestaurante-modaleditarrestaurante-swal2-show 0.4s ease-out;
 }
 
-@keyframes swal2-show {
+@keyframes pages-servicios-restaurante-modalesrestaurante-modaleditarrestaurante-swal2-show {
   0% {
     transform: scale(0.7);
     opacity: 0;

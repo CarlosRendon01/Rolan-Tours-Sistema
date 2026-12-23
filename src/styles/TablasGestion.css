@@ -200,7 +200,7 @@ body.modo-oscuro .contenido-pagina .tabla-gestion [class$="-numero-pagina"][clas
   overscroll-behavior-x: contain;
 }
 
-.contenido-pagina .tabla-gestion table {
+.contenido-pagina .tabla-gestion table:not(.ui-table) {
   display: table;
   width: 100%;
   min-width: 1100px;
@@ -213,10 +213,10 @@ body.modo-oscuro .contenido-pagina .tabla-gestion [class$="-numero-pagina"][clas
   color: var(--tabla-texto);
 }
 
-.contenido-pagina .tabla-gestion table thead { display: table-header-group; }
-.contenido-pagina .tabla-gestion table tbody { display: table-row-group; }
+.contenido-pagina .tabla-gestion table:not(.ui-table) thead { display: table-header-group; }
+.contenido-pagina .tabla-gestion table:not(.ui-table) tbody { display: table-row-group; }
 
-.contenido-pagina .tabla-gestion table tr {
+.contenido-pagina .tabla-gestion table:not(.ui-table) tr {
   display: table-row;
   margin: 0;
   padding: 0;
@@ -226,7 +226,7 @@ body.modo-oscuro .contenido-pagina .tabla-gestion [class$="-numero-pagina"][clas
   transform: none;
 }
 
-.contenido-pagina .tabla-gestion table th {
+.contenido-pagina .tabla-gestion table:not(.ui-table) th {
   display: table-cell;
   padding: 1rem .75rem;
   background: var(--tabla-cabecera);
@@ -242,7 +242,7 @@ body.modo-oscuro .contenido-pagina .tabla-gestion [class$="-numero-pagina"][clas
   border-bottom: 1px solid var(--tabla-borde);
 }
 
-.contenido-pagina .tabla-gestion table td {
+.contenido-pagina .tabla-gestion table:not(.ui-table) td {
   display: table-cell;
   padding: 1rem .75rem;
   vertical-align: middle;
@@ -254,11 +254,11 @@ body.modo-oscuro .contenido-pagina .tabla-gestion [class$="-numero-pagina"][clas
   border-bottom: 1px solid var(--tabla-borde);
 }
 
-.contenido-pagina .tabla-gestion table td::before { display: none; content: none; }
-.contenido-pagina .tabla-gestion table :is(th, td):last-child { border-right: 0; }
-.contenido-pagina .tabla-gestion table tbody tr:nth-child(even) td { background: var(--tabla-alterno); }
-.contenido-pagina .tabla-gestion table tbody tr:hover td { background: var(--tabla-hover); }
-.contenido-pagina .tabla-gestion table td[colspan] { text-align: center; padding: 3rem 2rem; }
+.contenido-pagina .tabla-gestion table:not(.ui-table) td::before { display: none; content: none; }
+.contenido-pagina .tabla-gestion table:not(.ui-table) :is(th, td):last-child { border-right: 0; }
+.contenido-pagina .tabla-gestion table:not(.ui-table) tbody tr:nth-child(even) td { background: var(--tabla-alterno); }
+.contenido-pagina .tabla-gestion table:not(.ui-table) tbody tr:hover td { background: var(--tabla-hover); }
+.contenido-pagina .tabla-gestion table:not(.ui-table) td[colspan] { text-align: center; padding: 3rem 2rem; }
 
 .contenido-pagina .tabla-gestion [class$="-botones-accion"] {
   display: flex;
@@ -316,24 +316,24 @@ body.modo-oscuro .contenido-pagina .tabla-gestion [class$="-numero-pagina"][clas
 }
 
 @media (max-width: 768px) {
-  .contenido-pagina .tabla-gestion table {
+  .contenido-pagina .tabla-gestion table:not(.ui-table) {
     display: block;
     min-width: 0;
     width: 100%;
     max-width: 100%;
   }
-  .contenido-pagina .tabla-gestion table thead {
+  .contenido-pagina .tabla-gestion table:not(.ui-table) thead {
     position: absolute;
     width: 1px;
     height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
   }
-  .contenido-pagina .tabla-gestion table tbody {
+  .contenido-pagina .tabla-gestion table:not(.ui-table) tbody {
     display: block;
     width: 100%;
   }
-  .contenido-pagina .tabla-gestion table tbody tr {
+  .contenido-pagina .tabla-gestion table:not(.ui-table) tbody tr {
     display: block;
     margin: 0 0 1rem;
     border: 1px solid var(--tabla-borde);
@@ -341,7 +341,7 @@ body.modo-oscuro .contenido-pagina .tabla-gestion [class$="-numero-pagina"][clas
     overflow: hidden;
     background: var(--tabla-fondo);
   }
-  .contenido-pagina .tabla-gestion table tbody td {
+  .contenido-pagina .tabla-gestion table:not(.ui-table) tbody td {
     display: block;
     box-sizing: border-box;
     width: 100%;
@@ -353,7 +353,7 @@ body.modo-oscuro .contenido-pagina .tabla-gestion [class$="-numero-pagina"][clas
     white-space: normal;
     overflow-wrap: anywhere;
   }
-  .contenido-pagina .tabla-gestion table tbody td[data-label]::before {
+  .contenido-pagina .tabla-gestion table:not(.ui-table) tbody td[data-label]::before {
     content: attr(data-label);
     display: block;
     position: static;
@@ -365,22 +365,22 @@ body.modo-oscuro .contenido-pagina .tabla-gestion [class$="-numero-pagina"][clas
     letter-spacing: .5px;
     text-transform: uppercase;
   }
-  .contenido-pagina .tabla-gestion table tbody td > * {
+  .contenido-pagina .tabla-gestion table:not(.ui-table) tbody td > * {
     min-width: 0;
     max-width: 100%;
     white-space: normal;
     overflow-wrap: anywhere;
   }
-  .contenido-pagina .tabla-gestion table tbody td :is(span, p, small, a, strong) {
+  .contenido-pagina .tabla-gestion table:not(.ui-table) tbody td :is(span, p, small, a, strong) {
     white-space: normal;
     overflow-wrap: anywhere;
   }
-  .contenido-pagina .tabla-gestion table tbody td :is(input, select, textarea) {
+  .contenido-pagina .tabla-gestion table:not(.ui-table) tbody td :is(input, select, textarea) {
     box-sizing: border-box;
     max-width: 100%;
     min-width: 0;
   }
-  .contenido-pagina .tabla-gestion table tbody td:last-child { border-bottom: 0; }
+  .contenido-pagina .tabla-gestion table:not(.ui-table) tbody td:last-child { border-bottom: 0; }
   .contenido-pagina .tabla-gestion [class$="-botones-accion"] { justify-content: flex-start; }
   .contenido-pagina .tabla-gestion :is([class$="-contenedor-tabla"], .dv-tabla-scroll) {
     border: 0;

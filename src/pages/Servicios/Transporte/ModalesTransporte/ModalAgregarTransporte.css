@@ -1,8 +1,8 @@
 :where([data-ui-component="servicios-transporte-modalestransporte-modalagregartransporte"]) .modal-transporte-overlay {
-  animation: fadeInTransporte 0.2s ease-out;
+  animation: pages-servicios-transporte-modalestransporte-modalagregartransporte-fadeInTransporte 0.2s ease-out;
 }
 
-@keyframes fadeInTransporte {
+@keyframes pages-servicios-transporte-modalestransporte-modalagregartransporte-fadeInTransporte {
   from {
     opacity: 0;
   }
@@ -29,7 +29,7 @@
   max-width: 1400px;
 }
 
-@keyframes slideUpTransporte {
+@keyframes pages-servicios-transporte-modalestransporte-modalagregartransporte-slideUpTransporte {
   from {
     opacity: 0;
     transform: translateY(20px);
@@ -485,10 +485,10 @@
   border: 2px solid rgba(255, 255, 255, 0.3);
   border-top-color: white;
   border-radius: 50%;
-  animation: spinTransporte 0.6s linear infinite;
+  animation: pages-servicios-transporte-modalestransporte-modalagregartransporte-spinTransporte 0.6s linear infinite;
 }
 
-@keyframes spinTransporte {
+@keyframes pages-servicios-transporte-modalestransporte-modalagregartransporte-spinTransporte {
   to {
     transform: rotate(360deg);
   }
@@ -648,10 +648,10 @@
 }
 
 :where([data-ui-component="servicios-transporte-modalestransporte-modalagregartransporte"]) .swal2-show {
-  animation: swal2-show 0.4s ease-out;
+  animation: pages-servicios-transporte-modalestransporte-modalagregartransporte-swal2-show 0.4s ease-out;
 }
 
-@keyframes swal2-show {
+@keyframes pages-servicios-transporte-modalestransporte-modalagregartransporte-swal2-show {
   0% {
     transform: scale(0.7);
     opacity: 0;

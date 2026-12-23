@@ -1,5 +1,5 @@
 
-@keyframes mvr-fadeIn {
+@keyframes pages-usuario-roles-modales-modalverroles-mvr-fadeIn {
   from {
     opacity: 0;
   }
@@ -9,7 +9,7 @@
   }
 }
 
-@keyframes mvr-slideUp {
+@keyframes pages-usuario-roles-modales-modalverroles-mvr-slideUp {
   from {
     opacity: 0;
     transform: translateY(20px);

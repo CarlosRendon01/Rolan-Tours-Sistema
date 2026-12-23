@@ -7,7 +7,6 @@ import { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
 const ModalServicio = lazyDialog(() => import("../Servicios/ModalServicio"));
-import '../Servicios/ServiciosCliente.css';
 import { Search, Edit, Eye, ChevronLeft, ChevronRight, Trash2, Users, BarChart3, RotateCcw, Filter, Plus } from 'lucide-react';
 const ModalVerCliente = lazyDialog(() => import("./Modales/ModalVerCliente"));
 const ModalCrearClienteLead = lazyDialog(() => import("./Modales/ModalCrearClienteLead"));
@@ -474,7 +473,7 @@ const TablaClientes = () => {
       </div>
 
       <div className="clientes-contenedor-tabla">
-        <DataTable className="clientes-tabla">
+        <DataTable className="clientes-tabla" minWidth={1320}>
           <thead>
             <tr className="clientes-fila-encabezado">
               <th>ID</th>

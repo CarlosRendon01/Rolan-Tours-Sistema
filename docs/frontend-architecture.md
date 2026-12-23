@@ -40,3 +40,19 @@ El análisis suma la entrada y sus dependencias estáticas desde el manifiesto d
 ## Validación de esta revisión
 
 Compilación de producción y pruebas del coordinador/viewport completadas. Se recorrieron las veinte rutas principales y las cuatro vistas de pagos con respuestas simuladas; se revisaron tabla y modal de Usuarios en móvil y modo oscuro. No se realizaron escrituras reales. El lint completo conserva incidencias anteriores; la comparación con la versión inicial no detectó errores nuevos. La librería diferida html2canvas mantiene un aviso de tamaño de Vite.
+
+## Corrección de regresiones visuales
+
+Los estilos de la página de Servicios y las acciones de leads en Clientes se separaron de los estilos de sus modales. No deben limitarse con `data-ui-component`, porque esos listados están fuera del portal. Los estilos específicos del formulario viven en `ModalServicio.css`. El tema oscuro debe anteceder al propietario del portal (`body.modo-oscuro :where([data-ui-component="…"])`), y cada archivo de modal utiliza nombres de animación propios para evitar que otro módulo los sobrescriba.
+
+`DataTable` admite `minWidth` para listados extensos: mantiene columnas legibles con desplazamiento interno en escritorio y lo elimina al convertir la tabla en tarjetas en móvil. Clientes reserva espacio para leads y sus acciones; Servicios conserva la separación de conceptos, proveedores y documentos. Las reglas geométricas de `TablasGestion.css` se aplican únicamente a tablas antiguas que no usan `.ui-table`.
+
+Para repetir la revisión con registros ficticios:
+
+```sh
+pnpm test:ui
+```
+
+Abrir `http://127.0.0.1:5174/tests/browser/index.html`. Esta entrada intercepta las solicitudes y rechaza escrituras; usa una sesión ficticia en un puerto separado. Se probaron los veinte módulos a 390, 768 y 1280 px, incluyendo Clientes con varios leads y Servicios con partidas. Se corrigieron también el ancho del buscador de Mantenimiento y el margen fijo del título de Dashboard. Se abrieron los formularios de alta de Roles, Usuarios, Operadores, Guías, Coordinadores, Vehículos, Proveedores, Transporte, Tours, Restaurantes y Hospedaje, además de consulta/edición/eliminación de Usuarios y creación/edición de cliente y lead, creación del conjunto de servicios y apertura del formulario de generación de documentos. Los cambios de etapa se comprobaron con campos obligatorios faltantes, sin enviar escrituras al CRM.
+
+`pnpm test` incluye una comprobación de colisiones de animaciones y selectores de tema inalcanzables, además de verificar que las acciones de leads no dependan de descargar un diálogo.

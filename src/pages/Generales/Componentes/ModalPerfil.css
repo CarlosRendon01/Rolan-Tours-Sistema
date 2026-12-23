@@ -1,9 +1,9 @@
 :where([data-ui-component="generales-componentes-modalperfil"]) .modal-perfil-overlay {
   -webkit-backdrop-filter: blur(8px);
-  animation: overlayFadeIn 0.3s ease-out;
+  animation: pages-generales-componentes-modalperfil-overlayFadeIn 0.3s ease-out;
 }
 
-@keyframes overlayFadeIn {
+@keyframes pages-generales-componentes-modalperfil-overlayFadeIn {
   from {
     opacity: 0;
     backdrop-filter: blur(0px);
@@ -25,10 +25,10 @@
   max-height: 90vh;
   overflow: auto;
   position: relative;
-  animation: contentSlideIn 0.3s ease-out;
+  animation: pages-generales-componentes-modalperfil-contentSlideIn 0.3s ease-out;
 }
 
-@keyframes contentSlideIn {
+@keyframes pages-generales-componentes-modalperfil-contentSlideIn {
   from {
     opacity: 0;
     transform: scale(0.95) translateY(20px);
@@ -272,10 +272,10 @@
   border: 2px solid rgba(255, 255, 255, 0.3);
   border-top: 2px solid currentColor;
   border-radius: 50%;
-  animation: spin 1s linear infinite;
+  animation: pages-generales-componentes-modalperfil-spin 1s linear infinite;
 }
 
-@keyframes spin {
+@keyframes pages-generales-componentes-modalperfil-spin {
   0% {
     transform: rotate(0deg);
   }
@@ -377,7 +377,7 @@
     font-size: 1.125rem;
   }
 
-  @keyframes contentSlideIn {
+  @keyframes pages-generales-componentes-modalperfil-contentSlideIn {
     from {
       opacity: 0;
       transform: translateY(100%);
@@ -390,110 +390,110 @@
   }
 }
 
-:where([data-ui-component="generales-componentes-modalperfil"]) .modo-oscuro .modal-perfil-overlay {
+body.modo-oscuro :where([data-ui-component="generales-componentes-modalperfil"]) .modal-perfil-overlay {
   background: rgba(0, 0, 0, 0.85);
 }
 
-:where([data-ui-component="generales-componentes-modalperfil"]) .modo-oscuro .modal-perfil-content {
+body.modo-oscuro :where([data-ui-component="generales-componentes-modalperfil"]) .modal-perfil-content {
   background: #1f2937;
   border-color: #374151;
 }
 
-:where([data-ui-component="generales-componentes-modalperfil"]) .modo-oscuro .modal-perfil-close-btn {
+body.modo-oscuro :where([data-ui-component="generales-componentes-modalperfil"]) .modal-perfil-close-btn {
   background: #374151;
   border-color: #4b5563;
   color: #9ca3af;
 }
 
-:where([data-ui-component="generales-componentes-modalperfil"]) .modo-oscuro .modal-perfil-close-btn:hover {
+body.modo-oscuro :where([data-ui-component="generales-componentes-modalperfil"]) .modal-perfil-close-btn:hover {
   background: #4b5563;
   border-color: #6b7280;
   color: #d1d5db;
 }
 
-:where([data-ui-component="generales-componentes-modalperfil"]) .modo-oscuro .modal-perfil-header {
+body.modo-oscuro :where([data-ui-component="generales-componentes-modalperfil"]) .modal-perfil-header {
   background: #1f2937;
   border-color: #374151;
 }
 
-:where([data-ui-component="generales-componentes-modalperfil"]) .modo-oscuro .modal-perfil-avatar {
+body.modo-oscuro :where([data-ui-component="generales-componentes-modalperfil"]) .modal-perfil-avatar {
   background: linear-gradient(135deg, #374151 0%, #4b5563 100%);
   border-color: #4b5563;
 }
 
-:where([data-ui-component="generales-componentes-modalperfil"]) .modo-oscuro .modal-perfil-user-details h2 {
+body.modo-oscuro :where([data-ui-component="generales-componentes-modalperfil"]) .modal-perfil-user-details h2 {
   color: #f9fafb;
 }
 
-:where([data-ui-component="generales-componentes-modalperfil"]) .modo-oscuro .modal-perfil-user-role {
+body.modo-oscuro :where([data-ui-component="generales-componentes-modalperfil"]) .modal-perfil-user-role {
   background: #374151;
   color: #d1d5db;
 }
 
-:where([data-ui-component="generales-componentes-modalperfil"]) .modo-oscuro .modal-perfil-body {
+body.modo-oscuro :where([data-ui-component="generales-componentes-modalperfil"]) .modal-perfil-body {
   background: #1f2937;
 }
 
-:where([data-ui-component="generales-componentes-modalperfil"]) .modo-oscuro .modal-perfil-section-title {
+body.modo-oscuro :where([data-ui-component="generales-componentes-modalperfil"]) .modal-perfil-section-title {
   color: #d1d5db;
 }
 
-:where([data-ui-component="generales-componentes-modalperfil"]) .modo-oscuro .modal-perfil-info-item {
+body.modo-oscuro :where([data-ui-component="generales-componentes-modalperfil"]) .modal-perfil-info-item {
   background: #111827;
   border-color: #374151;
 }
 
-:where([data-ui-component="generales-componentes-modalperfil"]) .modo-oscuro .modal-perfil-info-item:hover {
+body.modo-oscuro :where([data-ui-component="generales-componentes-modalperfil"]) .modal-perfil-info-item:hover {
   background: #0f172a;
   border-color: #4b5563;
 }
 
-:where([data-ui-component="generales-componentes-modalperfil"]) .modo-oscuro .modal-perfil-icon-wrapper.user {
+body.modo-oscuro :where([data-ui-component="generales-componentes-modalperfil"]) .modal-perfil-icon-wrapper.user {
   background: rgba(59, 130, 246, 0.2);
   color: #60a5fa;
 }
 
-:where([data-ui-component="generales-componentes-modalperfil"]) .modo-oscuro .modal-perfil-icon-wrapper.role {
+body.modo-oscuro :where([data-ui-component="generales-componentes-modalperfil"]) .modal-perfil-icon-wrapper.role {
   background: rgba(34, 197, 94, 0.2);
   color: #4ade80;
 }
 
-:where([data-ui-component="generales-componentes-modalperfil"]) .modo-oscuro .modal-perfil-icon-wrapper.email {
+body.modo-oscuro :where([data-ui-component="generales-componentes-modalperfil"]) .modal-perfil-icon-wrapper.email {
   background: rgba(251, 191, 36, 0.2);
   color: #fbbf24;
 }
 
-:where([data-ui-component="generales-componentes-modalperfil"]) .modo-oscuro .modal-perfil-label {
+body.modo-oscuro :where([data-ui-component="generales-componentes-modalperfil"]) .modal-perfil-label {
   color: #9ca3af;
 }
 
-:where([data-ui-component="generales-componentes-modalperfil"]) .modo-oscuro .modal-perfil-value {
+body.modo-oscuro :where([data-ui-component="generales-componentes-modalperfil"]) .modal-perfil-value {
   color: #f3f4f6;
 }
 
-:where([data-ui-component="generales-componentes-modalperfil"]) .modo-oscuro .modal-perfil-actions {
+body.modo-oscuro :where([data-ui-component="generales-componentes-modalperfil"]) .modal-perfil-actions {
   background: #111827;
   border-color: #374151;
 }
 
-:where([data-ui-component="generales-componentes-modalperfil"]) .modo-oscuro .modal-perfil-btn-secondary {
+body.modo-oscuro :where([data-ui-component="generales-componentes-modalperfil"]) .modal-perfil-btn-secondary {
   background: #374151;
   color: #d1d5db;
   border-color: #4b5563;
 }
 
-:where([data-ui-component="generales-componentes-modalperfil"]) .modo-oscuro .modal-perfil-btn-secondary:hover:not(:disabled) {
+body.modo-oscuro :where([data-ui-component="generales-componentes-modalperfil"]) .modal-perfil-btn-secondary:hover:not(:disabled) {
   background: #4b5563;
   border-color: #6b7280;
 }
 
-:where([data-ui-component="generales-componentes-modalperfil"]) .modo-oscuro .modal-perfil-btn-primary {
+body.modo-oscuro :where([data-ui-component="generales-componentes-modalperfil"]) .modal-perfil-btn-primary {
   background: #f9fafb;
   color: #111827;
   border-color: #f9fafb;
 }
 
-:where([data-ui-component="generales-componentes-modalperfil"]) .modo-oscuro .modal-perfil-btn-primary:hover:not(:disabled) {
+body.modo-oscuro :where([data-ui-component="generales-componentes-modalperfil"]) .modal-perfil-btn-primary:hover:not(:disabled) {
   background: #e5e7eb;
   border-color: #e5e7eb;
 }
@@ -528,8 +528,8 @@
   outline-offset: 2px;
 }
 
-:where([data-ui-component="generales-componentes-modalperfil"]) .modo-oscuro .modal-perfil-close-btn:focus-visible,
-:where([data-ui-component="generales-componentes-modalperfil"]) .modo-oscuro .modal-perfil-btn:focus-visible {
+body.modo-oscuro :where([data-ui-component="generales-componentes-modalperfil"]) .modal-perfil-close-btn:focus-visible,
+body.modo-oscuro :where([data-ui-component="generales-componentes-modalperfil"]) .modal-perfil-btn:focus-visible {
   outline-color: #f9fafb;
 }
 
@@ -592,7 +592,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  animation: slideDown 0.3s ease;
+  animation: pages-generales-componentes-modalperfil-slideDown 0.3s ease;
 }
 
 :where([data-ui-component="generales-componentes-modalperfil"]) .modal-perfil-mensaje-error {
@@ -603,7 +603,7 @@
   margin: 0 24px 16px 24px;
   font-size: 14px;
   font-weight: 500;
-  animation: slideDown 0.3s ease;
+  animation: pages-generales-componentes-modalperfil-slideDown 0.3s ease;
 }
 
 :where([data-ui-component="generales-componentes-modalperfil"]) .modal-perfil-spinner {
@@ -613,17 +613,17 @@
   border: 2px solid rgba(255, 255, 255, 0.3);
   border-radius: 50%;
   border-top-color: white;
-  animation: spin 0.6s linear infinite;
+  animation: pages-generales-componentes-modalperfil-spin 0.6s linear infinite;
   margin-right: 8px;
 }
 
-@keyframes spin {
+@keyframes pages-generales-componentes-modalperfil-spin {
   to {
     transform: rotate(360deg);
   }
 }
 
-@keyframes slideDown {
+@keyframes pages-generales-componentes-modalperfil-slideDown {
   from {
     opacity: 0;
     transform: translateY(-10px);

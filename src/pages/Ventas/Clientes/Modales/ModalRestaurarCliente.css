@@ -1,8 +1,8 @@
 :where([data-ui-component="ventas-clientes-modales-modalrestaurarcliente"]) .modal-regenerar-overlay {
-  animation: modalRegenerarFadeIn 0.2s ease-out;
+  animation: pages-ventas-clientes-modales-modalrestaurarcliente-modalRegenerarFadeIn 0.2s ease-out;
 }
 
-@keyframes modalRegenerarFadeIn {
+@keyframes pages-ventas-clientes-modales-modalrestaurarcliente-modalRegenerarFadeIn {
   from {
     opacity: 0;
   }
@@ -22,10 +22,10 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  animation: modalRegenerarSlideUp 0.3s ease-out;
+  animation: pages-ventas-clientes-modales-modalrestaurarcliente-modalRegenerarSlideUp 0.3s ease-out;
 }
 
-@keyframes modalRegenerarSlideUp {
+@keyframes pages-ventas-clientes-modales-modalrestaurarcliente-modalRegenerarSlideUp {
   from {
     transform: translateY(20px);
     opacity: 0;
@@ -110,10 +110,10 @@
   background: #eff6ff;
   border: 1px solid #bfdbfe;
   margin-bottom: 24px;
-  animation: modalRegenerarPulse 2s ease-in-out infinite;
+  animation: pages-ventas-clientes-modales-modalrestaurarcliente-modalRegenerarPulse 2s ease-in-out infinite;
 }
 
-@keyframes modalRegenerarPulse {
+@keyframes pages-ventas-clientes-modales-modalrestaurarcliente-modalRegenerarPulse {
 
   0%,
   100% {
@@ -222,10 +222,10 @@
 }
 
 :where([data-ui-component="ventas-clientes-modales-modalrestaurarcliente"]) .modal-regenerar-icono-girando {
-  animation: modalRegenerarSpin 1s linear infinite;
+  animation: pages-ventas-clientes-modales-modalrestaurarcliente-modalRegenerarSpin 1s linear infinite;
 }
 
-@keyframes modalRegenerarSpin {
+@keyframes pages-ventas-clientes-modales-modalrestaurarcliente-modalRegenerarSpin {
   from {
     transform: rotate(0deg);
   }

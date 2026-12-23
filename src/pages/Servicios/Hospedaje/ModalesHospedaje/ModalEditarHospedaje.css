@@ -1,8 +1,8 @@
 :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modaleditarhospedaje"]) .meh-overlay {
-  animation: meh-fadeIn 0.2s ease-out;
+  animation: pages-servicios-hospedaje-modaleshospedaje-modaleditarhospedaje-meh-fadeIn 0.2s ease-out;
 }
 
-@keyframes meh-fadeIn {
+@keyframes pages-servicios-hospedaje-modaleshospedaje-modaleditarhospedaje-meh-fadeIn {
   from {
     opacity: 0;
   }
@@ -29,7 +29,7 @@
   max-width: 1400px;
 }
 
-@keyframes meh-slideUp {
+@keyframes pages-servicios-hospedaje-modaleshospedaje-modaleditarhospedaje-meh-slideUp {
   from {
     opacity: 0;
     transform: translateY(20px);
@@ -430,10 +430,10 @@
   border: 2px solid rgba(255, 255, 255, 0.3);
   border-top-color: white;
   border-radius: 50%;
-  animation: meh-spin 0.6s linear infinite;
+  animation: pages-servicios-hospedaje-modaleshospedaje-modaleditarhospedaje-meh-spin 0.6s linear infinite;
 }
 
-@keyframes meh-spin {
+@keyframes pages-servicios-hospedaje-modaleshospedaje-modaleditarhospedaje-meh-spin {
   to {
     transform: rotate(360deg);
   }

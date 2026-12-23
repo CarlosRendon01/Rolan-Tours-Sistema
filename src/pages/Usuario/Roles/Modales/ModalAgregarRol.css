@@ -3,7 +3,7 @@
   animation: fadeIn 0.2s ease-out ;
 }
 
-@keyframes marFadeIn {
+@keyframes pages-usuario-roles-modales-modalagregarrol-marFadeIn {
   from {
     opacity: 0;
   }
@@ -27,7 +27,7 @@
   transform: scale(0.85) !important;
 }
 
-@keyframes marSlideUp {
+@keyframes pages-usuario-roles-modales-modalagregarrol-marSlideUp {
   from {
     opacity: 0;
     transform: translateY(20px);

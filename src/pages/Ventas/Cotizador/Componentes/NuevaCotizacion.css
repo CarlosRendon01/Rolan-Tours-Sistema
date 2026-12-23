@@ -55,10 +55,10 @@
 
 /* Modal */
 :where([data-ui-component="ventas-clientes-modales-modalcrearcotizacion"]) .modal-overlay {
-  animation: fadeIn 0.2s ease-out;
+  animation: pages-ventas-cotizador-componentes-nuevacotizacion-fadeIn 0.2s ease-out;
 }
 
-@keyframes fadeIn {
+@keyframes pages-ventas-cotizador-componentes-nuevacotizacion-fadeIn {
   from {
     opacity: 0;
   }

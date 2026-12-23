@@ -1,8 +1,8 @@
 :where([data-ui-component="ventas-pagos-modales-modalverpago"]) .superposicion-modal-pago {
-  animation: fadeIn 0.2s ease-out;
+  animation: pages-ventas-pagos-modales-modalverpago-fadeIn 0.2s ease-out;
 }
 
-@keyframes fadeIn {
+@keyframes pages-ventas-pagos-modales-modalverpago-fadeIn {
   from {
     opacity: 0;
   }
@@ -21,11 +21,11 @@
   flex-direction: column;
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
     0 10px 10px -5px rgba(0, 0, 0, 0.04);
-  animation: slideUp 0.3s ease-out;
+  animation: pages-ventas-pagos-modales-modalverpago-slideUp 0.3s ease-out;
   position: relative;
 }
 
-@keyframes slideUp {
+@keyframes pages-ventas-pagos-modales-modalverpago-slideUp {
   from {
     opacity: 0;
     transform: translateY(20px);

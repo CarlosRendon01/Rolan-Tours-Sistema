@@ -1,9 +1,9 @@
 
 :where([data-ui-component="operaciones-guias-modalesguias-modalverguia"]) .mvg-overlay {
-  animation: mvgFadeIn 0.2s ease;
+  animation: pages-operaciones-guias-modalesguias-modalverguia-mvgFadeIn 0.2s ease;
 }
 
-@keyframes mvgFadeIn {
+@keyframes pages-operaciones-guias-modalesguias-modalverguia-mvgFadeIn {
   from {
     opacity: 0;
   }
@@ -22,12 +22,12 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  animation: mvgSlideUp 0.3s ease;
+  animation: pages-operaciones-guias-modalesguias-modalverguia-mvgSlideUp 0.3s ease;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   transform: scale(0.9) !important;
 }
 
-@keyframes mvgSlideUp {
+@keyframes pages-operaciones-guias-modalesguias-modalverguia-mvgSlideUp {
   from {
     opacity: 0;
     transform: translateY(20px);

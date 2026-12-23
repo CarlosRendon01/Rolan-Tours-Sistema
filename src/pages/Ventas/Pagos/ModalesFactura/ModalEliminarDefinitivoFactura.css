@@ -1,8 +1,8 @@
 :where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-overlay {
-  animation: modalEliminarDefFactFadeIn 0.2s ease-out;
+  animation: pages-ventas-pagos-modalesfactura-modaleliminardefinitivofactura-modalEliminarDefFactFadeIn 0.2s ease-out;
 }
 
-@keyframes modalEliminarDefFactFadeIn {
+@keyframes pages-ventas-pagos-modalesfactura-modaleliminardefinitivofactura-modalEliminarDefFactFadeIn {
   from {
     opacity: 0;
   }
@@ -21,11 +21,11 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  animation: modalEliminarDefFactSlideUp 0.3s ease-out;
+  animation: pages-ventas-pagos-modalesfactura-modaleliminardefinitivofactura-modalEliminarDefFactSlideUp 0.3s ease-out;
   border: 2px solid #fecaca;
 }
 
-@keyframes modalEliminarDefFactSlideUp {
+@keyframes pages-ventas-pagos-modalesfactura-modaleliminardefinitivofactura-modalEliminarDefFactSlideUp {
   from {
     transform: translateY(30px) scale(0.95);
     opacity: 0;
@@ -270,10 +270,10 @@
 }
 
 :where([data-ui-component="ventas-pagos-modalesfactura-modaleliminardefinitivofactura"]) .modal-eliminar-def-fact-icono-girando {
-  animation: girarIcono 1s linear infinite;
+  animation: pages-ventas-pagos-modalesfactura-modaleliminardefinitivofactura-girarIcono 1s linear infinite;
 }
 
-@keyframes girarIcono {
+@keyframes pages-ventas-pagos-modalesfactura-modaleliminardefinitivofactura-girarIcono {
   from {
     transform: rotate(0deg);
   }

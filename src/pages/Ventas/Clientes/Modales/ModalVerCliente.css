@@ -10,7 +10,7 @@
   align-items: center;
   justify-content: center;
   z-index: 1000;
-  animation: mvoFadeIn 0.2s ease;
+  animation: pages-ventas-clientes-modales-modalvercliente-mvoFadeIn 0.2s ease;
 }
 
 :where([data-ui-component="ventas-clientes-modales-modalvercliente"]) div.superposicion-modal-ver div.contenido-modal-ver {
@@ -22,7 +22,7 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  animation: mvoSlideUp 0.3s ease;
+  animation: pages-ventas-clientes-modales-modalvercliente-mvoSlideUp 0.3s ease;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
 }
 
@@ -230,7 +230,7 @@
   outline-offset: 2px;
 }
 
-@keyframes mvoFadeIn {
+@keyframes pages-ventas-clientes-modales-modalvercliente-mvoFadeIn {
   from {
     opacity: 0;
   }
@@ -240,7 +240,7 @@
   }
 }
 
-@keyframes mvoSlideUp {
+@keyframes pages-ventas-clientes-modales-modalvercliente-mvoSlideUp {
   from {
     opacity: 0;
     transform: translateY(20px) scale(0.95);

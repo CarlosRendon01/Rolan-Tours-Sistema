@@ -1,9 +1,9 @@
 
 :where([data-ui-component="servicios-restaurante-modalesrestaurante-modalverrestaurante"]) .mvr-overlay {
-  animation: mvrFadeIn 0.2s ease;
+  animation: pages-servicios-restaurante-modalesrestaurante-modalverrestaurante-mvrFadeIn 0.2s ease;
 }
 
-@keyframes mvrFadeIn {
+@keyframes pages-servicios-restaurante-modalesrestaurante-modalverrestaurante-mvrFadeIn {
   from {
     opacity: 0;
   }
@@ -22,12 +22,12 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  animation: mvrSlideUp 0.3s ease;
+  animation: pages-servicios-restaurante-modalesrestaurante-modalverrestaurante-mvrSlideUp 0.3s ease;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   transform: scale(0.85) !important;
 }
 
-@keyframes mvrSlideUp {
+@keyframes pages-servicios-restaurante-modalesrestaurante-modalverrestaurante-mvrSlideUp {
   from {
     opacity: 0;
     transform: translateY(20px);

@@ -1,9 +1,9 @@
 
 :where([data-ui-component="servicios-hospedaje-modaleshospedaje-modalverhospedaje"]) .mvh-overlay {
-  animation: mvhFadeIn 0.2s ease;
+  animation: pages-servicios-hospedaje-modaleshospedaje-modalverhospedaje-mvhFadeIn 0.2s ease;
 }
 
-@keyframes mvhFadeIn {
+@keyframes pages-servicios-hospedaje-modaleshospedaje-modalverhospedaje-mvhFadeIn {
   from {
     opacity: 0;
   }
@@ -22,12 +22,12 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  animation: mvhSlideUp 0.3s ease;
+  animation: pages-servicios-hospedaje-modaleshospedaje-modalverhospedaje-mvhSlideUp 0.3s ease;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   transform: scale(0.85) !important;
 }
 
-@keyframes mvhSlideUp {
+@keyframes pages-servicios-hospedaje-modaleshospedaje-modalverhospedaje-mvhSlideUp {
   from {
     opacity: 0;
     transform: translateY(20px);

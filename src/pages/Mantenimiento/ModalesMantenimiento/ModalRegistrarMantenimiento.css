@@ -1,5 +1,5 @@
 :where([data-ui-component="mantenimiento-modalesmantenimiento-modalregistrarmantenimiento"]) .modal-reg-mant-overlay {
-  animation: fadeIn 0.2s ease-out;
+  animation: pages-mantenimiento-modalesmantenimiento-modalregistrarmantenimiento-fadeIn 0.2s ease-out;
 }
 
 :where([data-ui-component="mantenimiento-modalesmantenimiento-modalregistrarmantenimiento"]) .modal-reg-mant-contenido {
@@ -11,7 +11,7 @@
   display: flex;
   flex-direction: column;
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-  animation: slideUp 0.3s ease-out;
+  animation: pages-mantenimiento-modalesmantenimiento-modalregistrarmantenimiento-slideUp 0.3s ease-out;
   position: relative;
   transform: scale(0.85) !important;
 }
@@ -235,10 +235,10 @@
   border: 3px solid rgba(255, 255, 255, 0.3);
   border-top-color: white;
   border-radius: 50%;
-  animation: spin 0.6s linear infinite;
+  animation: pages-mantenimiento-modalesmantenimiento-modalregistrarmantenimiento-spin 0.6s linear infinite;
 }
 
-@keyframes fadeIn {
+@keyframes pages-mantenimiento-modalesmantenimiento-modalregistrarmantenimiento-fadeIn {
   from {
     opacity: 0;
   }
@@ -247,7 +247,7 @@
   }
 }
 
-@keyframes slideUp {
+@keyframes pages-mantenimiento-modalesmantenimiento-modalregistrarmantenimiento-slideUp {
   from {
     opacity: 0;
     transform: scale(0.9) translateY(20px);
@@ -258,7 +258,7 @@
   }
 }
 
-@keyframes spin {
+@keyframes pages-mantenimiento-modalesmantenimiento-modalregistrarmantenimiento-spin {
   to {
     transform: translate(-50%, -50%) rotate(360deg);
   }

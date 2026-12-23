@@ -281,10 +281,10 @@
   border: 2px solid rgba(255, 255, 255, 0.3);
   border-top: 2px solid white;
   border-radius: 50%;
-  animation: spin 0.8s linear infinite;
+  animation: pages-ventas-pagos-modalesabonos-modalreactivarabono-spin 0.8s linear infinite;
 }
 
-@keyframes fadeIn {
+@keyframes pages-ventas-pagos-modalesabonos-modalreactivarabono-fadeIn {
   from {
     opacity: 0;
   }
@@ -294,7 +294,7 @@
   }
 }
 
-@keyframes slideUp {
+@keyframes pages-ventas-pagos-modalesabonos-modalreactivarabono-slideUp {
   from {
     opacity: 0;
     transform: translateY(20px);
@@ -306,7 +306,7 @@
   }
 }
 
-@keyframes spin {
+@keyframes pages-ventas-pagos-modalesabonos-modalreactivarabono-spin {
   to {
     transform: rotate(360deg);
   }

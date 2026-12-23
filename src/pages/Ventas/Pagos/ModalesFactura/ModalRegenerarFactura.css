@@ -1,8 +1,8 @@
 :where([data-ui-component="ventas-pagos-modalesfactura-modalregenerarfactura"]) .modal-regenerar-fact-overlay {
-  animation: modalRegenerarFactFadeIn 0.2s ease-out;
+  animation: pages-ventas-pagos-modalesfactura-modalregenerarfactura-modalRegenerarFactFadeIn 0.2s ease-out;
 }
 
-@keyframes modalRegenerarFactFadeIn {
+@keyframes pages-ventas-pagos-modalesfactura-modalregenerarfactura-modalRegenerarFactFadeIn {
   from {
     opacity: 0;
   }
@@ -22,10 +22,10 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  animation: modalRegenerarFactSlideUp 0.3s ease-out;
+  animation: pages-ventas-pagos-modalesfactura-modalregenerarfactura-modalRegenerarFactSlideUp 0.3s ease-out;
 }
 
-@keyframes modalRegenerarFactSlideUp {
+@keyframes pages-ventas-pagos-modalesfactura-modalregenerarfactura-modalRegenerarFactSlideUp {
   from {
     transform: translateY(20px);
     opacity: 0;
@@ -109,10 +109,10 @@
   background: #eff6ff;
   border: 1px solid #bfdbfe;
   margin-bottom: 24px;
-  animation: modalRegenerarFactPulse 2s ease-in-out infinite;
+  animation: pages-ventas-pagos-modalesfactura-modalregenerarfactura-modalRegenerarFactPulse 2s ease-in-out infinite;
 }
 
-@keyframes modalRegenerarFactPulse {
+@keyframes pages-ventas-pagos-modalesfactura-modalregenerarfactura-modalRegenerarFactPulse {
   0%,
   100% {
     box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
@@ -276,10 +276,10 @@
 }
 
 :where([data-ui-component="ventas-pagos-modalesfactura-modalregenerarfactura"]) .modal-regenerar-fact-icono-girando {
-  animation: modalRegenerarFactSpin 1s linear infinite;
+  animation: pages-ventas-pagos-modalesfactura-modalregenerarfactura-modalRegenerarFactSpin 1s linear infinite;
 }
 
-@keyframes modalRegenerarFactSpin {
+@keyframes pages-ventas-pagos-modalesfactura-modalregenerarfactura-modalRegenerarFactSpin {
   from {
     transform: rotate(0deg);
   }

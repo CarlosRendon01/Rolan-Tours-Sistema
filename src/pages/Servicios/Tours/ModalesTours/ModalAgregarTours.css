@@ -1,8 +1,8 @@
 :where([data-ui-component="servicios-tours-modalestours-modalagregartours"]) .modal-agregar-tour-overlay {
-  animation: modal-agregar-tour-fadeIn 0.2s ease-out;
+  animation: pages-servicios-tours-modalestours-modalagregartours-modal-agregar-tour-fadeIn 0.2s ease-out;
 }
 
-@keyframes modal-agregar-tour-fadeIn {
+@keyframes pages-servicios-tours-modalestours-modalagregartours-modal-agregar-tour-fadeIn {
   from {
     opacity: 0;
   }
@@ -29,7 +29,7 @@
   max-width: 1400px;
 }
 
-@keyframes modal-agregar-tour-slideUp {
+@keyframes pages-servicios-tours-modalestours-modalagregartours-modal-agregar-tour-slideUp {
   from {
     opacity: 0;
     transform: translateY(20px);
@@ -463,10 +463,10 @@
   border: 2px solid rgba(255, 255, 255, 0.3);
   border-top-color: white;
   border-radius: 50%;
-  animation: modal-agregar-tour-spin 0.6s linear infinite;
+  animation: pages-servicios-tours-modalestours-modalagregartours-modal-agregar-tour-spin 0.6s linear infinite;
 }
 
-@keyframes modal-agregar-tour-spin {
+@keyframes pages-servicios-tours-modalestours-modalagregartours-modal-agregar-tour-spin {
   to {
     transform: rotate(360deg);
   }

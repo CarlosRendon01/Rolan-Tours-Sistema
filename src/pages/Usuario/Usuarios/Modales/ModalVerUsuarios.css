@@ -1,8 +1,8 @@
 :where([data-ui-component="usuario-usuarios-modales-modalverusuarios"]) .modal-ver-usuario-overlay {
-  animation: fadeIn 0.2s ease-out;
+  animation: pages-usuario-usuarios-modales-modalverusuarios-fadeIn 0.2s ease-out;
 }
 
-@keyframes fadeIn {
+@keyframes pages-usuario-usuarios-modales-modalverusuarios-fadeIn {
   from {
     opacity: 0;
   }
@@ -20,12 +20,12 @@
   display: flex;
   flex-direction: column;
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-  animation: slideUp 0.3s ease-out;
+  animation: pages-usuario-usuarios-modales-modalverusuarios-slideUp 0.3s ease-out;
   position: relative;
   transform: scale(0.85)!important;
 }
 
-@keyframes slideUp {
+@keyframes pages-usuario-usuarios-modales-modalverusuarios-slideUp {
   from {
     opacity: 0;
     transform: translateY(20px);
