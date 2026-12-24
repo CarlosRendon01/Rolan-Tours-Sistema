@@ -4715,3 +4715,221 @@ body.modo-oscuro.modo-oscuro .clientes-servicios-lead a {
   background: #1e293b !important;
   color: #fda4af !important;
 }
+
+/* Los diálogos y las alertas se montan directamente en body. */
+body.modo-oscuro :is(.ui-modal-panel, .swal2-popup) {
+  color-scheme: dark;
+  color: var(--ui-text);
+  background-color: var(--ui-bg);
+  border-color: var(--ui-border);
+}
+
+body.modo-oscuro .swal2-container { z-index: 20000 !important; }
+body.modo-oscuro .swal2-popup {
+  background: var(--ui-bg) !important;
+  color: var(--ui-text) !important;
+}
+body.modo-oscuro .swal2-popup :is(.swal2-title, .swal2-html-container, .swal2-footer, .swal2-validation-message, .swal2-close) {
+  color: var(--ui-text) !important;
+  border-color: var(--ui-border);
+}
+body.modo-oscuro .swal2-popup :is(.swal2-validation-message, .swal2-cancel) {
+  background: var(--ui-header) !important;
+  color: var(--ui-text) !important;
+}
+body.modo-oscuro .swal2-popup :is(.swal2-success-circular-line-left, .swal2-success-circular-line-right, .swal2-success-fix) {
+  background-color: var(--ui-bg) !important;
+}
+body.modo-oscuro .swal2-popup .swal2-icon.swal2-warning { color: #fcd34d; border-color: #fcd34d; }
+body.modo-oscuro .swal2-popup .swal2-html-container :is(p, strong, b, span, small, h3, h4) {
+  color: var(--ui-text) !important;
+}
+body.modo-oscuro .swal2-popup .swal2-html-container :is([class*="advertencia"], [class*="warning"], [class*="alerta"]) {
+  background: #422c18 !important;
+  border-color: #92400e !important;
+  color: #fde68a !important;
+}
+
+/* Pestañas y acciones de los formularios. */
+body.modo-oscuro .ui-modal-panel button[class*="tab-button"] {
+  background: var(--ui-surface) !important;
+  color: var(--ui-muted) !important;
+  border-color: var(--ui-border);
+}
+body.modo-oscuro .ui-modal-panel button[class*="tab-button"]:hover {
+  background: var(--ui-header) !important;
+  color: var(--ui-text) !important;
+}
+body.modo-oscuro .ui-modal-panel button[class*="tab-button"].active {
+  background: #1e3a5f !important;
+  color: #bfdbfe !important;
+  border-bottom-color: #60a5fa !important;
+}
+body.modo-oscuro .ui-modal-panel :is(.modal-close-btn, .btn-cancel-simple, .modal-perfil-btn-secondary, .modal-recibo-boton-secundario, .modal-factura-boton.secundario, .mco-btn-cancel) {
+  background: var(--ui-header) !important;
+  color: var(--ui-text) !important;
+  border-color: var(--ui-border) !important;
+}
+body.modo-oscuro .ui-modal-panel :is(.modal-perfil-btn-primary, .modal-agregar-btn-guardar, .modal-transporte-btn-guardar, .btn-confirm-simple) {
+  color: #fff !important;
+  background: #1d4ed8 !important;
+}
+body.modo-oscuro .ui-modal-panel .btn-confirm-simple { background: #b91c1c !important; }
+body.modo-oscuro .ui-modal-panel :is(.modal-visualizar-pdf-boton-descargar, .documento-word-descargar) {
+  background: #ffffff24 !important;
+  color: #fff !important;
+  border-color: #ffffff80 !important;
+}
+body.modo-oscuro .ui-modal-panel .modal-visualizar-pdf-contenido { background: #0f172a; }
+body.modo-oscuro .ui-modal-panel .modal-visualizar-pdf-cargando { color: var(--ui-muted); }
+
+/* Abonos, recibos y facturas. Las variables locales también se aplican al portal. */
+body.modo-oscuro [data-ui-component="ventas-pagos-modalesabonos-modaleditarabono"] {
+  --bg-primary: var(--ui-bg);
+  --bg-secondary: var(--ui-surface);
+  --bg-tertiary: var(--ui-header);
+  --text-primary: var(--ui-text);
+  --text-secondary: var(--ui-muted);
+  --text-tertiary: #b6c6dc;
+  --border-color: var(--ui-border);
+  --border-light: var(--ui-border);
+  --danger-color: #fca5a5;
+}
+body.modo-oscuro [data-ui-component="ventas-pagos-modalesabonos-modalreciboabono"] {
+  --recibo-bg-white: var(--ui-bg);
+  --recibo-bg-gray: var(--ui-surface);
+  --recibo-bg-light: var(--ui-header);
+  --recibo-text-primary: var(--ui-text);
+  --recibo-text-secondary: var(--ui-muted);
+  --recibo-text-tertiary: var(--ui-muted);
+  --recibo-border: var(--ui-border);
+  --recibo-border-light: var(--ui-border);
+}
+body.modo-oscuro :is(.modal-factura-contenedor, .modal-recibo-contenedor, .modal-editar-abono-contenedor) :is(
+  .modal-factura-contenido, .modal-factura-acciones, .modal-recibo-contenido,
+  .modal-recibo-acciones, .modal-recibo-cuerpo, .modal-recibo-pie, .modal-editar-abono-footer,
+  .factura-documento, .factura-historial-item-contenido, .recibo-abono-card
+) {
+  background: var(--ui-surface) !important;
+  color: var(--ui-text);
+  border-color: var(--ui-border) !important;
+}
+body.modo-oscuro .ui-modal-panel :is(.factura-seccion-titulo, .factura-sin-datos-titulo, .factura-campo-valor, .recibo-selector-titulo, .recibo-abono-numero, .recibo-abono-monto) {
+  color: var(--ui-text) !important;
+}
+body.modo-oscuro .ui-modal-panel :is(.factura-sin-datos-texto, .factura-campo-etiqueta, .recibo-sin-abonos-texto, .recibo-abono-detalles, .recibo-abono-recibo-id) {
+  color: var(--ui-muted) !important;
+}
+body.modo-oscuro .ui-modal-panel :is(.factura-historial-item-contenido.seleccionado, .recibo-abono-card.seleccionado) {
+  background: #1e3a5f !important;
+  border-color: #60a5fa !important;
+}
+
+/* Detalle y evaluación de viajes. */
+body.modo-oscuro .ui-modal-panel :is(.mdv-card, .mdv-obs, .mdv-leyenda-item, .mdv-footer, .mco-info-viaje, .mco-criterio, .mco-comments-section, .mco-footer) {
+  background: var(--ui-surface);
+  border-color: var(--ui-border);
+  color: var(--ui-text);
+}
+body.modo-oscuro .ui-modal-panel :is(.mdv-seccion-header, .mdv-operador-name, .mdv-ruta-val, .mdv-detail-val, .mdv-km-val, .mdv-sub-val, .mdv-gasto-concepto, .mdv-gasto-monto, .mdv-total-label, .mdv-total-monto, .mdv-leyenda-title, .mdv-obs-txt, .mdv-comentario-txt, .mco-criterio-title) {
+  color: var(--ui-text);
+}
+body.modo-oscuro .ui-modal-panel :is(.mdv-operador-id, .mdv-ruta-label, .mdv-detail-label, .mdv-unidad-placas, .mdv-unidad-tipo, .mdv-km-label, .mdv-sub-label, .mdv-enc-label, .mdv-comentario-label, .mco-info-row, .mco-criterio-desc, .mco-comments-header, .mco-char-count) {
+  color: var(--ui-muted);
+}
+body.modo-oscuro .ui-modal-panel .mdv-unidad-num { color: #fca5a5; }
+body.modo-oscuro .ui-modal-panel :is(.mdv-sep, .mdv-sep-g, .mdv-sep-enc, .mdv-linea-ruta) { background: var(--ui-border); }
+body.modo-oscuro .ui-modal-panel :is(.mdv-km-recorrido, .mdv-comprobante, .mdv-estado-ok, .mdv-calificado-banner) {
+  background: #064e3b;
+  color: #a7f3d0;
+}
+body.modo-oscuro .ui-modal-panel :is(.mdv-km-gasolina, .mdv-encuesta-card, .mdv-estado-dano, .mdv-danos-desc) {
+  background: #422c18;
+  color: #fde68a;
+  border-color: #92400e;
+}
+body.modo-oscuro .ui-modal-panel .mdv-cal-num { color: #fcd34d; }
+body.modo-oscuro .ui-modal-panel .mco-nota { background: #1e3a5f; color: #bfdbfe; border-color: #3b82f6; }
+body.modo-oscuro .ui-modal-panel .mco-promedio { background: #3b2766; border-color: #7556a7; }
+body.modo-oscuro .ui-modal-panel :is(.mco-promedio-num, .mco-promedio-label, .mco-promedio-header) { color: #e9d5ff; }
+body.modo-oscuro .ui-modal-panel :is(.mco-star-empty, .mdv-star-empty) { color: #94a3b8; }
+body.modo-oscuro .ui-modal-panel .mco-btn-save:disabled { background: var(--ui-header); color: var(--ui-muted); }
+
+body.modo-oscuro .modal-recibo-contenedor .modal-recibo-boton-secundario,
+body.modo-oscuro .ui-modal-panel .modal-editar-abono-boton-cancelar {
+  background: var(--ui-header) !important;
+  color: var(--ui-text) !important;
+  border-color: var(--ui-border) !important;
+}
+body.modo-oscuro .ui-modal-panel .modal-editar-abono-boton-guardar {
+  background: #1d4ed8;
+  color: #fff;
+}
+body.modo-oscuro .ui-modal-panel :is(.factura-historial-item, .factura-historial-resumen, .factura-tabla, .factura-cadena, .factura-certificados, .factura-qr, .factura-sello, .factura-info-adicional, .factura-totales) {
+  background: var(--ui-bg);
+  border-color: var(--ui-border);
+  color: var(--ui-text);
+}
+body.modo-oscuro .ui-modal-panel :is(.factura-historial-detalles, .factura-historial-info-extra, .factura-historial-info-extra strong, .factura-historial-uuid, .factura-fecha-label, .factura-cert-label, .factura-folio-label, .factura-cadena-texto, .factura-sello-texto) {
+  color: var(--ui-muted);
+}
+body.modo-oscuro .ui-modal-panel :is(.factura-historial-monto, .factura-historial-numero, .factura-historial-numero-factura, .factura-historial-total, .factura-valor-destacado, .factura-qr-link, .recibo-abono-numero, .recibo-abono-monto) {
+  color: #93c5fd !important;
+}
+body.modo-oscuro .ui-modal-panel :is(.factura-historial-item.facturado, .factura-historial-badge) {
+  background: #064e3b;
+  color: #a7f3d0;
+  border-color: #047857;
+}
+body.modo-oscuro .ui-modal-panel :is(.factura-fecha-valor, .factura-cert-valor, .factura-folio-valor, .factura-concepto-desc, .factura-concepto-extra, .factura-total-linea, .factura-monto, .factura-empresa-detalles, .factura-info-documento, .factura-info-fiscal, .factura-numero) {
+  color: var(--ui-text);
+}
+body.modo-oscuro .ui-modal-panel .factura-empresa-nombre {
+  background: none;
+  color: var(--ui-text);
+  -webkit-text-fill-color: currentColor;
+}
+
+body.modo-oscuro .calendario-contenido-modal .calendario-encabezado-modal.calendario-evento-default {
+  background: var(--ui-header);
+  color: var(--ui-text);
+}
+body.modo-oscuro .calendario-contenido-modal .calendario-estado-confirmado {
+  background: #064e3b;
+  color: #a7f3d0;
+}
+body.modo-oscuro .calendario-contenido-modal .calendario-estado-pendiente {
+  background: #422c18;
+  color: #fde68a;
+}
+body.modo-oscuro .calendario-contenido-modal .calendario-estado-cancelado {
+  background: #450a0a;
+  color: #fecaca;
+}
+body.modo-oscuro .calendario-contenido-modal .calendario-estado-default {
+  background: var(--ui-header);
+  color: var(--ui-muted);
+}
+body.modo-oscuro .ui-modal-panel :is(.modal-ver-abono-tab, .modal-mant-tab, .filtro-tab) {
+  background: var(--ui-surface) !important;
+  color: var(--ui-muted) !important;
+}
+body.modo-oscuro .ui-modal-panel :is(.modal-ver-abono-tab.activa, .modal-mant-tab.active, .filtro-tab.activo, .tab-button-active) {
+  background: #1e3a5f !important;
+  color: #bfdbfe !important;
+}
+body.modo-oscuro .ui-modal-panel .nuevo-cliente-content > label {
+  color: var(--ui-text);
+}
+body.modo-oscuro .ui-modal-panel .nuevo-cliente-footer {
+  background: var(--ui-bg) !important;
+  border-color: var(--ui-border) !important;
+}
+body.modo-oscuro .ui-modal-panel .nuevo-cliente-footer button:first-child {
+  background: var(--ui-header) !important;
+  color: var(--ui-text) !important;
+}
+body.modo-oscuro .ui-modal-panel .modal-ver-abono-tab-badge {
+  color: #fff !important;
+  background: #1d4ed8 !important;
+}
