@@ -438,7 +438,6 @@ const TablaFacturas = ({
             >
               <option value="pagos">Gestión de Pagos</option>
               <option value="abonos">Pagos por Abonos</option>
-              <option value="recibos">Gestión de Recibos</option>
               <option value="facturas">Registro de Facturas</option>
             </Select>
           </div>

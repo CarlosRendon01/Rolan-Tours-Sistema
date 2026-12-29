@@ -362,7 +362,6 @@ const TablaAbonos = ({ vistaActual, onCambiarVista }) => {
               >
                 <option value="pagos">Gestión de Pagos</option>
                 <option value="abonos">Pagos por Abonos</option>
-                <option value="recibos">Gestión de Recibos</option>
                 <option value="facturas">Gestión de Facturas</option>
               </Select>
             </div>
