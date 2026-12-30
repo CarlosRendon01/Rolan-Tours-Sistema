@@ -436,8 +436,7 @@ const TablaFacturas = ({
               onChange={onCambiarVista}
               className="facturas-selector-filtro"
             >
-              <option value="pagos">Gestión de Pagos</option>
-              <option value="abonos">Pagos por Abonos</option>
+              <option value="pagos">Planes de pago</option>
               <option value="facturas">Registro de Facturas</option>
             </Select>
           </div>

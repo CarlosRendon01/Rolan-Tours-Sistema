@@ -211,13 +211,15 @@
 :where([data-ui-component="ventas-pagos-modales-modalcreartodosdesdepago"],[data-ui-component="ventas-pagos-modalesabonos-modalagregarabono"]) .modal-abono-input-monto {
   position: relative;
   flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-width: 0;
 }
 
 :where([data-ui-component="ventas-pagos-modales-modalcreartodosdesdepago"],[data-ui-component="ventas-pagos-modalesabonos-modalagregarabono"]) .modal-abono-simbolo-moneda {
-  position: absolute;
-  left: 0.75rem;
-  top: 50%;
-  transform: translateY(-50%);
+  flex-shrink: 0;
   color: #6b7280;
   font-size: 0.875rem;
   font-weight: 600;

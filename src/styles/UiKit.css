@@ -47,6 +47,7 @@ body.modo-oscuro {
 
 .ui-modal-scope { --ui-dialog-width:960px; }
 :root .ui-modal-overlay { position:fixed; inset:0; width:auto; height:auto; display:flex; align-items:center; justify-content:center; padding:1rem; background:rgb(15 23 42 / .65); backdrop-filter:blur(3px); overflow-y:auto; }
+:root .swal2-container { z-index:20000 !important; }
 :root .ui-modal-scope .ui-modal-panel { position:relative; inset:auto; transform:none; display:flex; flex-direction:column; width:100%; max-width:var(--ui-dialog-width); max-height:calc(100vh - 2rem); max-height:calc(100dvh - 2rem); min-height:0; margin:auto; border:1px solid var(--ui-border); border-radius:12px; background:var(--ui-bg); color:var(--ui-text); box-shadow:0 20px 60px rgb(0 0 0 / .3); overflow:hidden; }
 :root .ui-modal-scope .ui-modal-panel > * { flex-shrink:0; min-width:0; }
 :root .ui-modal-scope .ui-modal-panel > :is(form,[class$="-body"],[class$="-cuerpo"],[class^="cuerpo-modal"],[class$="-contenido"],[class$="-content"]) { flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; }

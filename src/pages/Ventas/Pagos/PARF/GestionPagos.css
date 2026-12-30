@@ -346,7 +346,7 @@
 }
 
 .pagos-entrada-buscar {
-  padding: 0.75rem 1rem 0.75rem 2.75rem;
+  padding: 0.75rem 2.75rem 0.75rem 1rem;
   border: 1px solid #d1d5db;
   border-radius: 8px;
   font-size: 0.875rem;
@@ -369,7 +369,7 @@
 
 .pagos-icono-buscar {
   position: absolute;
-  left: 0.875rem;
+  right: 0.875rem;
   top: 50%;
   transform: translateY(-50%);
   color: #6b7280;
@@ -979,3 +979,48 @@
     margin: 0.5rem;
   }
 }
+
+.pagos-contrato-plan {
+  display: block;
+  margin-top: 6px;
+  color: var(--ui-muted);
+  overflow-wrap: anywhere;
+}
+.pagos-resumen-saldo span,
+.pagos-resumen-saldo strong {
+  display: block;
+  white-space: nowrap;
+}
+.pagos-resumen-saldo strong { margin-top: 6px; }
+.pagos-progreso-plan { display: grid; gap: 8px; min-width: 125px; }
+.pagos-progreso-plan progress { width: 100%; height: 8px; accent-color: #2563eb; }
+.pagos-conteo-abonos {
+  color: #1d4ed8;
+  padding: 0;
+  text-align: left;
+  font: inherit;
+  font-weight: 600;
+}
+body.modo-oscuro .pagos-conteo-abonos { color: #93c5fd; }
+.pagos-boton-nuevo-plan {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #b91c1c;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pagos-boton-accion.pagos-registrar-abono { background: #047857; color: #fff; }
+.pagos-boton-accion:disabled { opacity: .5; cursor: not-allowed; }
+.pagos-boton-nuevo-plan:focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
+.pagos-seccion-derecha { flex-wrap: wrap; }
+@media (max-width: 768px) {
+  .pagos-boton-nuevo-plan { width: 100%; }
+}
+.pagos-formulario-plan { border: 0; padding: 0; margin: 0; min-width: 0; }

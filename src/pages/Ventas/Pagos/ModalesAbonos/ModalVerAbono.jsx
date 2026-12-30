@@ -20,12 +20,13 @@ import {
   Trash2,
   XCircle,
   RotateCcw,
+  Edit,
 } from "lucide-react";
-import Swal from "sweetalert2";
 import "./ModalVerAbono.css";
-import { modalEliminarPago } from "../ModalesAbonos/ModalEliminarAbono";
+import { modalEliminarPago as modalEliminarAbono } from "../ModalesAbonos/ModalEliminarAbono";
 const ModalReactivarAbono = lazyDialog(() => import("../ModalesAbonos/ModalReactivarAbono"));
 const ModalEliminarDefinitivoAbono = lazyDialog(() => import("../ModalesAbonos/ModalEliminarDefinitivoAbono"));
+const ModalFormularioAbono = lazyDialog(() => import("./ModalAgregarAbono"));
 import { API_CONFIG } from "../../../../config/api";
 
 const ModalVerAbono = ({
@@ -33,8 +34,11 @@ const ModalVerAbono = ({
   onCerrar,
   pagoSeleccionado,
   onActualizar,
+  puedeEliminar = false,
+  puedeEditar = false,
 }) => {
   const [tabActiva, setTabActiva] = useState(1);
+  const [abonoEditando, setAbonoEditando] = useState(null);
   const [modalReactivarAbierto, setModalReactivarAbierto] = useState(false);
   const [modalEliminarDefinitivoAbierto, setModalEliminarDefinitivoAbierto] = useState(false);
   const [abonoSeleccionado, setAbonoSeleccionado] = useState(null);
@@ -51,7 +55,8 @@ const ModalVerAbono = ({
   if (!abierto || !datosActualizados) return null;
 
   const calcularProgreso = (montoPagado, montoTotal) => {
-    return Math.round((montoPagado / montoTotal) * 100);
+    const total = Number(montoTotal);
+    return total > 0 ? Math.min(100, Math.max(0, Math.round((Number(montoPagado) / total) * 100))) : 0;
   };
 
   const obtenerEstadoClase = (estado) => {
@@ -74,7 +79,7 @@ const ModalVerAbono = ({
 
   const abonosFiltrados =
     datosActualizados.historialAbonos?.filter((abono) => {
-      if (rolUsuario === "vendedor") {
+      if (rolUsuario !== "admin") {
         return abono.activo !== false;
       }
       return true;
@@ -92,25 +97,11 @@ const ModalVerAbono = ({
       },
     };
 
-    const confirmado = await modalEliminarPago(abonoConFormato, async () => {
+    await modalEliminarAbono(abonoConFormato, async () => {
       if (onActualizar) {
         await onActualizar();
       }
     });
-
-    if (confirmado) {
-      await Swal.fire({
-        title: "¡Eliminado!",
-        text: "El abono ha sido eliminado correctamente",
-        icon: "success",
-        timer: 2000,
-        showConfirmButton: false,
-      });
-
-      if (onActualizar) {
-        await onActualizar();
-      }
-    }
   };
 
   const abrirModalReactivar = (abono) => {
@@ -194,7 +185,7 @@ const ModalVerAbono = ({
             <div className="modal-ver-abono-header-contenido">
               <FileText size={28} />
               <div>
-                <h2 className="modal-ver-abono-titulo">Detalle del Pago</h2>
+                <h2 className="modal-ver-abono-titulo">Detalle del plan de pago</h2>
                 <p className="modal-ver-abono-subtitulo">
                   Contrato: {datosActualizados.numeroContrato}
                 </p>
@@ -360,7 +351,7 @@ const ModalVerAbono = ({
                           <TrendingUp size={16} /> Abonos
                         </span>
                         <span className="modal-ver-abono-stat-valor">
-                          {datosActualizados.planPago.abonosRealizados} / {datosActualizados.planPago.abonosPlaneados}
+                          {(datosActualizados.historialAbonos || []).filter((abono) => abono.activo !== false).length} / {datosActualizados.planPago.abonosPlaneados}
                         </span>
                       </div>
                     </div>
@@ -570,13 +561,19 @@ const ModalVerAbono = ({
                               <div className="modal-ver-abono-botones-accion">
                                 {!estaEliminado ? (
                                   <>
-                                    <button
+                                    {puedeEditar && datosActualizados.activo && <button
+                                      type="button"
+                                      onClick={() => setAbonoEditando(abono)}
+                                      className="modal-ver-abono-boton-accion modal-ver-abono-boton-editar"
+                                      aria-label={`Editar abono ${abono.numeroAbono}`}
+                                    ><Edit size={16} />Editar abono</button>}
+                                    {puedeEliminar && <button
                                       onClick={() => eliminarAbonoSoft(abono)}
                                       className="modal-ver-abono-boton-accion modal-ver-abono-boton-eliminar"
                                     >
                                       <Trash2 size={16} />
                                       Eliminar
-                                    </button>
+                                    </button>}
                                     {rolUsuario === "admin" && (
                                       <button
                                         onClick={() => abrirModalEliminarDefinitivo(abono)}
@@ -630,6 +627,13 @@ const ModalVerAbono = ({
         </div>
       </ModalShell>
 
+      <ModalFormularioAbono
+        abierto={Boolean(abonoEditando)}
+        onCerrar={() => setAbonoEditando(null)}
+        pagoSeleccionado={datosActualizados}
+        abonoEditar={abonoEditando}
+        onGuardar={onActualizar}
+      />
       <ModalReactivarAbono
         estaAbierto={modalReactivarAbierto}
         alCerrar={() => setModalReactivarAbierto(false)}

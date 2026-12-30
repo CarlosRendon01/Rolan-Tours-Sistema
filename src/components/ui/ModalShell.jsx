@@ -26,7 +26,7 @@ export default function ModalShell({ children, className = '', owner, dialogWidt
       initial.focus();
     }
     const keydown = (event) => {
-      if (openDialogs.at(-1) !== token) return;
+      if (openDialogs.at(-1) !== token || document.querySelector('.swal2-container')) return;
       if (event.key === 'Escape') {
         const close = [...panel.querySelectorAll('button')].find((button) => /cerrar|close|cancelar/i.test(`${button.getAttribute('aria-label') || ''} ${button.title || ''} ${button.className} ${button.textContent}`));
         if (close && !close.disabled) { event.preventDefault(); event.stopImmediatePropagation(); close.click(); }

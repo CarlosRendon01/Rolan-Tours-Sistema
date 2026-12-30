@@ -1,5 +1,4 @@
 import { useState, lazy, Suspense } from 'react';
-const TablaAbonos = lazy(() => import('./PARF/TablaAbonos'));
 const TablaFacturas = lazy(() => import('./PARF/TablaFacturas'));
 const GestionPagos = lazy(() => import('./PARF/GestionPagos'));
 import './TablaPagos.css';
@@ -21,8 +20,6 @@ const TablaPagos = () => {
     switch (vistaActual) {
       case 'pagos':
         return <GestionPagos {...propsCompartidas} />;
-      case 'abonos':
-        return <TablaAbonos {...propsCompartidas} />;
       case 'facturas':
         return <TablaFacturas {...propsCompartidas} />;
       default:

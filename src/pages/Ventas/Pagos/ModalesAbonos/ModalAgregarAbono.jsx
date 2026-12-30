@@ -20,6 +20,7 @@ const ModalAgregarAbono = ({
   onCerrar,
   onGuardar,
   pagoSeleccionado,
+  abonoEditar = null,
 }) => {
   const [formulario, setFormulario] = useState({
     montoAbono: "",
@@ -67,18 +68,27 @@ const ModalAgregarAbono = ({
     { valor: "cheque", etiqueta: "Cheque" },
   ];
 
-  const saldoPendiente = pagoSeleccionado?.planPago?.saldoPendiente || 0;
+  const editando = Boolean(abonoEditar);
+  const montoAnterior = Number(abonoEditar?.monto || 0);
+  const saldoActual = Number(pagoSeleccionado?.planPago?.saldoPendiente || 0);
+  const saldoPendiente = saldoActual + montoAnterior;
   const abonoMinimo = pagoSeleccionado?.planPago?.abonoMinimo || 0;
   const abonosSugerido = Math.min(abonoMinimo, saldoPendiente);
 
   useEffect(() => {
     if (abierto && pagoSeleccionado) {
-      setFormulario((prev) => ({
-        ...prev,
-        montoAbono: abonosSugerido > 0 ? abonosSugerido.toString() : "",
-      }));
+      setFormulario({
+        montoAbono: abonoEditar ? String(abonoEditar.monto) : abonosSugerido > 0 ? abonosSugerido.toString() : "",
+        fechaAbono: abonoEditar ? String(abonoEditar.fecha || abonoEditar.fechaAbono || '').slice(0, 10) : new Date().toISOString().split('T')[0],
+        metodoPago: abonoEditar?.metodoPago || 'efectivo',
+        referencia: abonoEditar?.referencia || '',
+        observaciones: abonoEditar?.observaciones || '',
+        comprobante: null,
+      });
+      setPreviewComprobante(null);
+      setErrores({});
     }
-  }, [abierto, pagoSeleccionado, abonosSugerido]);
+  }, [abierto, pagoSeleccionado, abonosSugerido, abonoEditar]);
 
   const manejarCambio = (campo, valor) => {
     setFormulario((prev) => ({
@@ -100,7 +110,7 @@ const ModalAgregarAbono = ({
     if (!formulario.montoAbono || parseFloat(formulario.montoAbono) <= 0) {
       nuevosErrores.montoAbono = "El monto del abono debe ser mayor a 0";
     } else if (parseFloat(formulario.montoAbono) > saldoPendiente) {
-      nuevosErrores.montoAbono = `El monto no puede exceder el saldo pendiente ($${saldoPendiente.toLocaleString()})`;
+      nuevosErrores.montoAbono = `El monto no puede exceder el máximo disponible ($${saldoPendiente.toLocaleString()})`;
     }
 
     if (!formulario.fechaAbono) {
@@ -118,7 +128,7 @@ const ModalAgregarAbono = ({
   const manejarEnviar = async (e) => {
     e.preventDefault();
 
-    if (!validarFormulario()) return;
+    if (enviando || !validarFormulario()) return;
 
     setEnviando(true);
 
@@ -126,16 +136,20 @@ const ModalAgregarAbono = ({
       const token = localStorage.getItem("token");
 
       const formDataEnvio = new FormData();
-      formDataEnvio.append("pago_id", pagoSeleccionado.id);
-      formDataEnvio.append("numero_abono", pagoSeleccionado.planPago.abonosRealizados + 1);
+      if (editando) {
+        formDataEnvio.append('_method', 'PUT');
+      } else {
+        formDataEnvio.append("pago_id", pagoSeleccionado.id);
+        formDataEnvio.append("numero_abono", pagoSeleccionado.planPago.abonosRealizados + 1);
+      }
       formDataEnvio.append("monto", parseFloat(formulario.montoAbono));
       formDataEnvio.append("fecha_abono", formulario.fechaAbono);
       formDataEnvio.append("metodo_pago", formulario.metodoPago);
-      if (formulario.referencia) formDataEnvio.append("referencia", formulario.referencia);
-      if (formulario.observaciones) formDataEnvio.append("observaciones", formulario.observaciones);
+      formDataEnvio.append("referencia", formulario.referencia);
+      formDataEnvio.append("observaciones", formulario.observaciones);
       if (formulario.comprobante) formDataEnvio.append("comprobante", formulario.comprobante);
 
-      await axios.post(`${API_CONFIG.BASE_URL}/abonos`, formDataEnvio, {
+      await axios.post(`${API_CONFIG.BASE_URL}/abonos${editando ? `/${abonoEditar.id}` : ''}`, formDataEnvio, {
         headers: {
           Authorization: `Bearer ${token}`,
           "Content-Type": "multipart/form-data",
@@ -143,7 +157,7 @@ const ModalAgregarAbono = ({
       });
 
       await Swal.fire({
-        title: "¡Abono Registrado!",
+        title: editando ? "¡Abono actualizado!" : "¡Abono Registrado!",
         html: `
           <div style="text-align: left; padding: 1rem;">
             <p><strong>Monto:</strong> $${parseFloat(
@@ -171,12 +185,12 @@ const ModalAgregarAbono = ({
       limpiarFormulario();
       onCerrar();
     } catch (error) {
-      console.error("❌ Error al registrar abono:", error);
+      console.error(editando ? "Error al actualizar abono:" : "Error al registrar abono:", error);
 
       const mensajeError =
         error.response?.data?.error ||
         error.response?.data?.message ||
-        "No se pudo registrar el abono";
+        (editando ? "No se pudo actualizar el abono" : "No se pudo registrar el abono");
 
       await Swal.fire({
         title: "Error",
@@ -217,7 +231,7 @@ const ModalAgregarAbono = ({
   const montoPagado = parseFloat(pagoSeleccionado?.planPago?.montoPagado) || 0;
   const montoTotal = parseFloat(pagoSeleccionado?.planPago?.montoTotal) || 0;
   const montoIngresado = parseFloat(formulario.montoAbono) || 0;
-  const nuevoTotalPagado = montoPagado + montoIngresado;
+  const nuevoTotalPagado = montoPagado - montoAnterior + montoIngresado;
   const nuevoSaldo = saldoPendiente - montoIngresado;
   const seCompletara = nuevoSaldo === 0;
   const nuevoPorcentaje = montoTotal > 0
@@ -229,7 +243,7 @@ const ModalAgregarAbono = ({
       <div className="modal-abono-contenedor">
         <div className="modal-abono-header">
           <div>
-            <h2 className="modal-abono-titulo">Agregar Nuevo Abono</h2>
+            <h2 className="modal-abono-titulo">{editando ? `Editar abono #${abonoEditar.numeroAbono}` : 'Agregar Nuevo Abono'}</h2>
             <p className="modal-abono-subtitulo">
               {pagoSeleccionado.cliente.nombre} -{" "}
               {pagoSeleccionado.numeroContrato}
@@ -237,6 +251,7 @@ const ModalAgregarAbono = ({
           </div>
           <button
             className="modal-abono-boton-cerrar"
+            aria-label="Cerrar"
             onClick={manejarCancelar}
             disabled={enviando}
           >
@@ -255,12 +270,13 @@ const ModalAgregarAbono = ({
 
             <div className="modal-abono-campo-grupo">
               <div className="modal-abono-campo">
-                <label className="modal-abono-label">Monto del Abono *</label>
+                <label className="modal-abono-label" htmlFor="abono-monto">Monto del Abono *</label>
                 <div className="modal-abono-input-monto-contenedor">
                   <div className="modal-abono-input-monto">
                     <span className="modal-abono-simbolo-moneda">$</span>
                     <input
                       type="number"
+                      id="abono-monto"
                       value={formulario.montoAbono}
                       onChange={(e) =>
                         manejarCambio("montoAbono", e.target.value)
@@ -290,15 +306,16 @@ const ModalAgregarAbono = ({
                   </p>
                 )}
                 <p className="modal-abono-ayuda">
-                  Saldo pendiente: ${saldoPendiente.toLocaleString()} | Abono
+                  Saldo pendiente: ${saldoActual.toLocaleString()} | Abono
                   mínimo sugerido: ${abonoMinimo.toLocaleString()}
                 </p>
               </div>
 
               <div className="modal-abono-campo">
-                <label className="modal-abono-label">Fecha del Abono *</label>
+                <label className="modal-abono-label" htmlFor="abono-fecha">Fecha del Abono *</label>
                 <input
                   type="date"
+                  id="abono-fecha"
                   value={formulario.fechaAbono}
                   onChange={(e) => manejarCambio("fechaAbono", e.target.value)}
                   max={new Date().toISOString().split("T")[0]}
@@ -323,8 +340,9 @@ const ModalAgregarAbono = ({
 
             <div className="modal-abono-campo-grupo">
               <div className="modal-abono-campo">
-                <label className="modal-abono-label">Forma de Pago *</label>
+                <label className="modal-abono-label" htmlFor="abono-metodo">Forma de Pago *</label>
                 <Select
+                  id="abono-metodo"
                   value={formulario.metodoPago}
                   onChange={(e) => manejarCambio("metodoPago", e.target.value)}
                   className={`modal-abono-select ${errores.metodoPago ? "error" : ""
@@ -345,11 +363,12 @@ const ModalAgregarAbono = ({
               </div>
 
               <div className="modal-abono-campo">
-                <label className="modal-abono-label">
+                <label className="modal-abono-label" htmlFor="abono-referencia">
                   Referencia / No. de Operación
                 </label>
                 <input
                   type="text"
+                  id="abono-referencia"
                   value={formulario.referencia}
                   onChange={(e) => manejarCambio("referencia", e.target.value)}
                   className="modal-abono-input"
@@ -360,8 +379,9 @@ const ModalAgregarAbono = ({
             </div>
 
             <div className="modal-abono-campo">
-              <label className="modal-abono-label">Observaciones</label>
+              <label className="modal-abono-label" htmlFor="abono-observaciones">Observaciones</label>
               <textarea
+                id="abono-observaciones"
                 value={formulario.observaciones}
                 onChange={(e) => manejarCambio("observaciones", e.target.value)}
                 rows={3}
@@ -371,6 +391,7 @@ const ModalAgregarAbono = ({
               />
             </div>
             <div className="modal-abono-campo">
+              {abonoEditar?.comprobante && <p className="modal-abono-ayuda">Comprobante actual: {abonoEditar.comprobante.nombre}. Se conserva si no seleccionas otro archivo.</p>}
               <label className="modal-abono-label">
                 Comprobante de Pago{" "}
                 <span style={{ color: "#6b7280", fontWeight: 400 }}>(Opcional)</span>
@@ -536,12 +557,12 @@ const ModalAgregarAbono = ({
                     animation: "spin 0.8s linear infinite",
                   }}
                 />
-                <span>Registrando...</span>
+                <span>{editando ? 'Guardando…' : 'Registrando...'}</span>
               </>
             ) : (
               <>
                 <Save size={18} />
-                <span>Registrar Abono</span>
+                <span>{editando ? 'Guardar abono' : 'Registrar Abono'}</span>
               </>
             )}
           </button>

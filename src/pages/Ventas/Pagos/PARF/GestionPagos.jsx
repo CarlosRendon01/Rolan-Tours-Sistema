@@ -2,7 +2,7 @@ import Select from "../../../../components/ui/Select.jsx";
 import DataTable from "../../../../components/ui/DataTable.jsx";
 import { lazyDialog } from "../../../../components/ui/lazyDialog.jsx";
 import { mostrarAviso } from '../../../../utils/dialogos.js';
-import { useState, useMemo, useReducer, useEffect } from 'react';
+import { useState, useMemo, useReducer, useEffect, useCallback } from 'react';
 import axios from "axios";
 import {
   Search,
@@ -19,15 +19,23 @@ import {
   AlertCircle,
   Filter,
   RotateCcw,
+  Coins,
+  Receipt,
 } from "lucide-react";
 import "./GestionPagos.css";
-const ModalVerPago = lazyDialog(() => import("../Modales/ModalVerPago"));
-const ModalEditarPago = lazyDialog(() => import("../Modales/ModalEditarPago"));
+const ModalVerAbono = lazyDialog(() => import("../ModalesAbonos/ModalVerAbono"));
+const ModalEditarAbono = lazyDialog(() => import("../ModalesAbonos/ModalEditarAbono"));
+const ModalNuevoPago = lazyDialog(() => import("../ModalesAbonos/ModalNuevoPago"));
+const ModalAgregarAbono = lazyDialog(() => import("../ModalesAbonos/ModalAgregarAbono"));
+const ModalReciboAbono = lazyDialog(() => import("../ModalesAbonos/ModalReciboAbono"));
+const ModalFacturaAbono = lazyDialog(() => import("../ModalesAbonos/ModalFacturaAbono"));
 const ModalReactivarPago = lazyDialog(() => import("../Modales/ModalReactivarPago"));
 const ModalEliminarDefinitivo = lazyDialog(() => import("../Modales/ModalEliminarDefinitivo"));
 import { modalEliminarPago } from "../Modales/modalEliminarPago";
-const ModalCrearTodosDesdePago = lazyDialog(() => import("../Modales/ModalCrearTodosDesdePago"));
 import { API_CONFIG } from "../../../../config/api";
+
+const moneda = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN" });
+const API_URL = `${API_CONFIG.BASE_URL}/pagos`;
 
 const estadoInicial = {
   paginaActual: 1,
@@ -58,7 +66,6 @@ const reductor = (estado, accion) => {
 };
 
 const GestionPagos = ({ vistaActual, onCambiarVista }) => {
-  const API_URL = `${API_CONFIG.BASE_URL}/pagos`;
   const [estado, despachar] = useReducer(reductor, estadoInicial);
   const {
     paginaActual,
@@ -69,13 +76,24 @@ const GestionPagos = ({ vistaActual, onCambiarVista }) => {
     cargando,
   } = estado;
 
-  const [rolUsuario, setRolUsuario] = useState(
+  const [rolUsuario] = useState(
     localStorage.getItem("rol") || "Vendedor"
   );
 
-  const [permisos, setPermisos] = useState(
-    (localStorage.getItem("permisos") || "").split(",").filter(Boolean)
-  );
+  const [permisos] = useState(() => {
+    const guardados = localStorage.getItem("permisos") || "";
+    try {
+      const valores = JSON.parse(guardados);
+      return Array.isArray(valores) ? valores : [];
+    } catch {
+      return guardados.split(",").filter(Boolean);
+    }
+  });
+  const puedeEditar = rolUsuario === "admin" || permisos.includes("ventas.pagos.editar");
+  const [modalNuevoAbierto, setModalNuevoAbierto] = useState(false);
+  const [modalAgregarAbonoAbierto, setModalAgregarAbonoAbierto] = useState(false);
+  const [modalReciboAbierto, setModalReciboAbierto] = useState(false);
+  const [modalFacturaAbierto, setModalFacturaAbierto] = useState(false);
 
   const [modalAbierto, establecerModalAbierto] = useState(false);
   const [modalEditarAbierto, establecerModalEditarAbierto] = useState(false);
@@ -86,14 +104,9 @@ const GestionPagos = ({ vistaActual, onCambiarVista }) => {
     establecerModalEliminarDefinitivoAbierto,
   ] = useState(false);
   const [pagoSeleccionado, establecerPagoSeleccionado] = useState(null);
-  const [modalTodosAbierto, setModalTodosAbierto] = useState(false);
   const [datosPagos, establecerDatosPagos] = useState([]);
 
-  useEffect(() => {
-    cargarPagos();
-  }, []);
-
-  const cargarPagos = async () => {
+  const cargarPagos = useCallback(async () => {
     try {
       despachar({ tipo: "ESTABLECER_CARGANDO", valor: true });
       const token = localStorage.getItem("token");
@@ -106,12 +119,18 @@ const GestionPagos = ({ vistaActual, onCambiarVista }) => {
 
       const pagos = res.data.data || [];
       establecerDatosPagos(pagos);
+      establecerPagoSeleccionado((actual) => actual ? pagos.find((pago) => pago.id === actual.id) || null : null);
     } catch (error) {
       console.error("Error al cargar pagos:", error);
+      await mostrarAviso("No se pudieron actualizar los planes de pago. Intenta nuevamente.");
     } finally {
       despachar({ tipo: "ESTABLECER_CARGANDO", valor: false });
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    cargarPagos();
+  }, [cargarPagos]);
 
   const estadisticas = useMemo(() => {
     const pagosVisibles = rolUsuario === "admin"
@@ -195,6 +214,18 @@ const GestionPagos = ({ vistaActual, onCambiarVista }) => {
           establecerPagoSeleccionado(pago);
           establecerModalAbierto(true);
           break;
+        case "agregarAbono":
+          establecerPagoSeleccionado(pago);
+          setModalAgregarAbonoAbierto(true);
+          break;
+        case "recibo":
+          establecerPagoSeleccionado(pago);
+          setModalReciboAbierto(true);
+          break;
+        case "factura":
+          establecerPagoSeleccionado(pago);
+          setModalFacturaAbierto(true);
+          break;
         case "editar":
           establecerPagoSeleccionado(pago);
           establecerModalEditarAbierto(true);
@@ -229,12 +260,6 @@ const GestionPagos = ({ vistaActual, onCambiarVista }) => {
         "Ocurrió un error al procesar la acción. Por favor, intente nuevamente."
       );
     }
-  };
-
-  const manejarGuardarEdicion = (pagoActualizado) => {
-    establecerDatosPagos((prevPagos) =>
-      prevPagos.map((p) => (p.id === pagoActualizado.id ? pagoActualizado : p))
-    );
   };
 
   const manejarReactivarPago = async (pago) => {
@@ -310,9 +335,9 @@ const GestionPagos = ({ vistaActual, onCambiarVista }) => {
               <CreditCard size={24} />
             </div>
             <div>
-              <h1 className="pagos-titulo">Gestión de Pagos</h1>
+              <h1 className="pagos-titulo">Planes de pago</h1>
               <p className="pagos-subtitulo">
-                Control de pagos completados y vencidos
+                Saldos, abonos y comprobantes de cada plan
               </p>
             </div>
           </div>
@@ -370,8 +395,7 @@ const GestionPagos = ({ vistaActual, onCambiarVista }) => {
                 onChange={onCambiarVista}
                 className="pagos-selector-filtro"
               >
-                <option value="pagos">Gestión de Pagos</option>
-                <option value="abonos">Pagos por Abonos</option>
+                <option value="pagos">Planes de pago</option>
                 <option value="facturas">Gestión de Facturas</option>
               </Select>
             </div>
@@ -395,15 +419,17 @@ const GestionPagos = ({ vistaActual, onCambiarVista }) => {
           </div>
 
           <div className="pagos-seccion-derecha">
+            {puedeEditar && <button type="button" className="pagos-boton-nuevo-plan" onClick={() => setModalNuevoAbierto(true)}><Plus size={18} />Nuevo plan de pago</button>}
             <div className="pagos-control-busqueda">
               <input
                 type="text"
                 placeholder="Buscar cliente, ..."
+                aria-label="Buscar planes de pago"
                 value={terminoBusqueda}
                 onChange={manejarBusqueda}
                 className="pagos-entrada-buscar"
               />
-              <Search className="pagos-icono-buscar" size={18} />
+              <Search className="pagos-icono-buscar" size={18} aria-hidden="true" focusable="false" />
             </div>
           </div>
         </div>
@@ -468,14 +494,15 @@ const GestionPagos = ({ vistaActual, onCambiarVista }) => {
               </p>
             </div>
           ) : (
-            <DataTable className="pagos-tabla">
+            <DataTable className="pagos-tabla" minWidth={1180}>
               <thead>
                 <tr className="pagos-fila-encabezado">
                   <th>ID</th>
                   <th>Cliente</th>
-                  <th>Monto</th>
-                  <th>Fecha Pago</th>
-                  <th>Método Pago</th>
+                  <th>Total</th>
+                  <th>Pagado / saldo</th>
+                  <th>Abonos</th>
+                  <th>Vencimiento</th>
                   <th>Estado</th>
                   {rolUsuario === "admin" && <th>Visible</th>}
                   <th>Acciones</th>
@@ -494,28 +521,28 @@ const GestionPagos = ({ vistaActual, onCambiarVista }) => {
                     </td>
                     <td className="pagos-columna-cliente">
                       {pago.cliente?.nombre}
+                      <small className="pagos-contrato-plan">{pago.numeroContrato}</small>
                     </td>
                     <td className="pagos-columna-monto">
-                      {pago.planPago?.montoTotal}
+                      {moneda.format(Number(pago.planPago?.montoTotal || 0))}
+                    </td>
+                    <td className="pagos-resumen-saldo">
+                      <span>Pagado {moneda.format(Number(pago.planPago?.montoPagado || 0))}</span>
+                      <strong>Saldo {moneda.format(Number(pago.planPago?.saldoPendiente || 0))}</strong>
                     </td>
                     <td>
-                      {pago.fechaInicio ? (
-                        <span>{pago.fechaInicio}</span>
-                      ) : (
-                        <span className="pagos-columna-fecha-sin-dato">
-                          Sin fecha
+                      <div className="pagos-progreso-plan">
+                        <progress
+                          aria-label={`Progreso del plan ${pago.numeroContrato || pago.id}`}
+                          max={Number(pago.planPago?.montoTotal) || 1}
+                          value={Math.max(0, Number(pago.planPago?.montoPagado) || 0)}
+                        />
+                        <span className="pagos-conteo-abonos">
+                          {(pago.historialAbonos || []).filter((abono) => abono.activo !== false).length} de {pago.planPago?.abonosPlaneados || 0} abonos
                         </span>
-                      )}
+                      </div>
                     </td>
-                    <td>
-                      {pago.metodoPago ? (
-                        <span>{pago.metodoPago}</span>
-                      ) : (
-                        <span className="pagos-columna-metodo-sin-dato">
-                          Sin método
-                        </span>
-                      )}
-                    </td>
+                    <td>{pago.fechaFinalizacion || pago.proximoVencimiento || "Sin fecha"}</td>
                     <td>
                       <span
                         className={`pagos-badge-estado ${obtenerClaseEstado(
@@ -541,25 +568,34 @@ const GestionPagos = ({ vistaActual, onCambiarVista }) => {
                         <button
                           className="pagos-boton-accion pagos-ver"
                           onClick={() => manejarAccion("ver", pago)}
-                          title="Ver detalles"
+                          title="Ver detalle"
+                          aria-label={`Ver detalle del plan ${pago.numeroContrato || pago.id}`}
                           disabled={cargando}
                         >
                           <Eye size={14} />
                         </button>
 
-                        {(
-                          (permisos.includes("ventas.pagos.editar") && pago.estado === "VENCIDO" && pago.activo)
-                          || rolUsuario === "admin"
-                        ) && (
-                            <button
-                              className="pagos-boton-accion pagos-editar"
-                              onClick={() => manejarAccion("editar", pago)}
-                              title="Editar"
-                              disabled={cargando}
-                            >
-                              <Edit size={14} />
-                            </button>
-                          )}
+                        {puedeEditar && pago.activo && <>
+                          <button
+                            type="button"
+                            className="pagos-boton-accion pagos-editar"
+                            onClick={() => manejarAccion("editar", pago)}
+                            title="Editar plan de pago"
+                            disabled={cargando}
+                          ><Edit size={16} /></button>
+                          <button
+                            type="button"
+                            className="pagos-boton-accion pagos-registrar-abono"
+                            onClick={() => manejarAccion("agregarAbono", pago)}
+                            title="Registrar abono"
+                            aria-label={`Registrar abono en el plan ${pago.numeroContrato || pago.id}`}
+                            disabled={cargando || Number(pago.planPago?.saldoPendiente || 0) <= 0}
+                          ><Coins size={16} /></button>
+                        </>}
+                        {pago.activo && <>
+                          <button type="button" className="pagos-boton-accion pagos-ver" title="Generar recibo de abono" disabled={cargando} onClick={() => manejarAccion("recibo", pago)}><Receipt size={16} /></button>
+                          <button type="button" className="pagos-boton-accion pagos-ver" title="Facturar abonos" disabled={cargando} onClick={() => manejarAccion("factura", pago)}><FileText size={16} /></button>
+                        </>}
 
                         {(permisos.includes("ventas.pagos.eliminar") && pago.activo) && (
                           <button
@@ -682,18 +718,25 @@ const GestionPagos = ({ vistaActual, onCambiarVista }) => {
         )}
       </div>
 
-      <ModalVerPago
-        estaAbierto={modalAbierto}
-        alCerrar={() => establecerModalAbierto(false)}
-        pago={pagoSeleccionado}
+      <ModalVerAbono
+        abierto={modalAbierto}
+        onCerrar={() => establecerModalAbierto(false)}
+        pagoSeleccionado={pagoSeleccionado}
+        onActualizar={cargarPagos}
+        puedeEliminar={rolUsuario === "admin" || permisos.includes("ventas.pagos.eliminar")}
+        puedeEditar={puedeEditar}
       />
 
-      <ModalEditarPago
-        estaAbierto={modalEditarAbierto}
-        alCerrar={() => establecerModalEditarAbierto(false)}
-        pago={pagoSeleccionado}
-        alGuardar={manejarGuardarEdicion}
+      <ModalEditarAbono
+        abierto={modalEditarAbierto}
+        onCerrar={() => establecerModalEditarAbierto(false)}
+        pagoSeleccionado={pagoSeleccionado}
+        onGuardar={cargarPagos}
       />
+      <ModalNuevoPago abierto={modalNuevoAbierto} onCerrar={() => setModalNuevoAbierto(false)} onGuardar={cargarPagos} />
+      <ModalAgregarAbono abierto={modalAgregarAbonoAbierto} onCerrar={() => setModalAgregarAbonoAbierto(false)} pagoSeleccionado={pagoSeleccionado} onGuardar={cargarPagos} />
+      <ModalReciboAbono abierto={modalReciboAbierto} onCerrar={() => setModalReciboAbierto(false)} pagoSeleccionado={pagoSeleccionado} />
+      <ModalFacturaAbono abierto={modalFacturaAbierto} onCerrar={() => setModalFacturaAbierto(false)} pagoSeleccionado={pagoSeleccionado} onFacturar={cargarPagos} />
 
       <ModalReactivarPago
         estaAbierto={modalReactivarAbierto}
@@ -709,11 +752,6 @@ const GestionPagos = ({ vistaActual, onCambiarVista }) => {
         alEliminar={manejarEliminarDefinitivo}
       />
 
-      <ModalCrearTodosDesdePago
-        estaAbierto={modalTodosAbierto}
-        alCerrar={() => setModalTodosAbierto(false)}
-        pago={pagoSeleccionado}
-      />
     </>
   );
 };

@@ -591,6 +591,15 @@
   transition: all 0.2s ease;
 }
 
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-boton-editar {
+  background: #2563eb;
+  color: white;
+}
+
+:where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-boton-editar:hover {
+  background: #1d4ed8;
+}
+
 :where([data-ui-component="ventas-pagos-modalesabonos-modalverabono"]) .modal-ver-abono-boton-eliminar {
   background: #ef4444;
   color: white;

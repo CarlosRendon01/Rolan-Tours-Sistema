@@ -51,7 +51,7 @@ const ModalFacturaAbono = ({
 
   const abonosSinFacturar =
     pagoSeleccionado.historialAbonos?.filter(
-      (abono) => !abono.facturaGenerada
+      (abono) => abono.activo !== false && !abono.facturaGenerada
     ) || [];
 
   const abonosFacturados =

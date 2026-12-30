@@ -1,539 +1,108 @@
-import ModalShell from "../../../../components/ui/ModalShell.jsx";
-import Form from "../../../../components/ui/Form.jsx";
-import Select from "../../../../components/ui/Select.jsx";
-import { useState } from 'react';
-import axios from "axios";
-import Swal from "sweetalert2";
-import {
-  X,
-  User,
-  Calendar,
-  DollarSign,
-  FileText,
-  CreditCard,
-  AlertCircle,
-  Save,
-} from "lucide-react";
-import "./ModalNuevoPago.css";
-import { API_CONFIG } from "../../../../config/api";
+import { useEffect, useState } from 'react';
+import axios from 'axios';
+import { Save, X } from 'lucide-react';
+import ModalShell from '../../../../components/ui/ModalShell';
+import Form from '../../../../components/ui/Form';
+import Select from '../../../../components/ui/Select';
+import { API_CONFIG } from '../../../../config/api';
+import './ModalNuevoPago.css';
 
-const ModalNuevoPago = ({ abierto, onCerrar, onGuardar }) => {
+const moneda = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
+
+export default function ModalNuevoPago({ abierto, onCerrar, onGuardar }) {
+  const [servicios, setServicios] = useState([]);
+  const [cargando, setCargando] = useState(true);
+  const [guardando, setGuardando] = useState(false);
+  const [error, setError] = useState('');
   const [formulario, setFormulario] = useState({
-    clienteId: "",
-    nombreCliente: "",
-    emailCliente: "",
-    telefonoCliente: "",
-    tipoServicio: "",
-    descripcionServicio: "",
-    fechaTour: "",
-    montoTotal: "",
-    numeroAbonos: "3",
-    abonoMinimo: "",
-    frecuenciaPago: "semanal",
-    fechaPrimerAbono: "",
-    numeroContrato: "",
-    observaciones: "",
+    servicio_id: '', numero_contrato: `PLAN-${Date.now()}`, numero_abonos: 1,
+    frecuencia_pago: 'mensual', fecha_inicio: '', fecha_finalizacion: '', observaciones: '',
   });
 
-  const [errores, setErrores] = useState({});
-  const [guardando, setGuardando] = useState(false);
+  useEffect(() => {
+    if (!abierto) return;
+    const controller = new AbortController();
+    setCargando(true);
+    axios.get(`${API_CONFIG.BASE_URL}/servicios`, {
+      signal: controller.signal,
+      headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
+    }).then(({ data }) => {
+      const registros = Array.isArray(data) ? data : data.data || [];
+      setServicios(registros.filter((servicio) => servicio.activo !== false && !servicio.deleted_at && !(servicio.pagos || []).length));
+    }).catch((cause) => {
+      if (!axios.isCancel(cause)) setError('No se pudieron cargar los servicios disponibles.');
+    }).finally(() => {
+      if (!controller.signal.aborted) setCargando(false);
+    });
+    return () => controller.abort();
+  }, [abierto]);
 
-  const tiposServicio = [
-    "Tour Arqueológico",
-    "Tour Gastronómico",
-    "Tour Ecoturístico",
-    "Tour Cultural",
-    "Tour Aventura",
-    "Tour Personalizado",
-  ];
-
-  const frecuenciasPago = [
-    { valor: "semanal", etiqueta: "Semanal" },
-    { valor: "quincenal", etiqueta: "Quincenal" },
-    { valor: "mensual", etiqueta: "Mensual" },
-  ];
-
-  const manejarCambio = (campo, valor) => {
-    setFormulario((prev) => ({
-      ...prev,
-      [campo]: valor,
-    }));
-
-    if (errores[campo]) {
-      setErrores((prev) => ({
-        ...prev,
-        [campo]: null,
-      }));
-    }
-
-    if (campo === "montoTotal" || campo === "numeroAbonos") {
-      const monto =
-        campo === "montoTotal"
-          ? parseFloat(valor)
-          : parseFloat(formulario.montoTotal);
-      const abonos =
-        campo === "numeroAbonos"
-          ? parseInt(valor)
-          : parseInt(formulario.numeroAbonos);
-
-      if (!isNaN(monto) && !isNaN(abonos) && abonos > 0) {
-        const abonoCalculado = Math.ceil(monto / abonos);
-        setFormulario((prev) => ({
-          ...prev,
-          [campo]: valor,
-          abonoMinimo: abonoCalculado.toString(),
-        }));
-      }
-    }
+  const servicio = servicios.find((item) => String(item.id) === formulario.servicio_id);
+  const total = Number(servicio?.total || 0);
+  const cambiar = (event) => {
+    const { name, value } = event.target;
+    setFormulario((actual) => ({ ...actual, [name]: value }));
   };
-
-  const validarFormulario = () => {
-    const nuevosErrores = {};
-
-    if (!formulario.nombreCliente.trim()) {
-      nuevosErrores.nombreCliente = "El nombre del cliente es obligatorio";
-    }
-    if (!formulario.emailCliente.trim()) {
-      nuevosErrores.emailCliente = "El email es obligatorio";
-    } else if (!/\S+@\S+\.\S+/.test(formulario.emailCliente)) {
-      nuevosErrores.emailCliente = "Email inválido";
-    }
-
-    if (!formulario.tipoServicio) {
-      nuevosErrores.tipoServicio = "Selecciona un tipo de servicio";
-    }
-    if (!formulario.fechaTour) {
-      nuevosErrores.fechaTour = "La fecha del tour es obligatoria";
-    }
-
-    if (!formulario.montoTotal || parseFloat(formulario.montoTotal) <= 0) {
-      nuevosErrores.montoTotal = "El monto total debe ser mayor a 0";
-    }
-    if (!formulario.numeroAbonos || parseInt(formulario.numeroAbonos) < 2) {
-      nuevosErrores.numeroAbonos = "Debe haber al menos 2 abonos";
-    }
-    if (!formulario.fechaPrimerAbono) {
-      nuevosErrores.fechaPrimerAbono =
-        "La fecha del primer abono es obligatoria";
-    }
-
-    setErrores(nuevosErrores);
-    return Object.keys(nuevosErrores).length === 0;
-  };
-
-  const manejarEnviar = async (e) => {
-    e.preventDefault();
-
-    if (!validarFormulario()) return;
-
+  const cerrar = () => { if (!guardando) onCerrar(); };
+  const guardar = async (event) => {
+    event.preventDefault();
+    if (!servicio || guardando) return;
     setGuardando(true);
-
+    setError('');
     try {
-      const token = localStorage.getItem("token");
-
-      const datosPago = {
-        numero_contrato: formulario.numeroContrato || `CONT-${Date.now()}`,
-        monto_total: parseFloat(formulario.montoTotal),
-        numero_abonos: parseInt(formulario.numeroAbonos),
-        abono_minimo: parseFloat(formulario.abonoMinimo),
-        frecuencia_pago: formulario.frecuenciaPago,
-        fecha_inicio: formulario.fechaPrimerAbono,
-        fecha_finalizacion: null,
+      await axios.post(`${API_CONFIG.BASE_URL}/pagos`, {
+        ...formulario,
+        servicio_id: servicio.id,
+        cliente_id: servicio.cliente_id,
+        monto_total: total,
+        numero_abonos: Number(formulario.numero_abonos),
+        abono_minimo: Math.ceil(total / Number(formulario.numero_abonos) * 100) / 100,
+        fecha_inicio: formulario.fecha_inicio || null,
+        fecha_finalizacion: formulario.fecha_finalizacion || null,
         observaciones: formulario.observaciones || null,
-      };
-
-      const response = await axios.post(
-        `${API_CONFIG.BASE_URL}/pagos`,
-        datosPago,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-            Accept: "application/json",
-          },
-        }
-      );
-
-      await Swal.fire({
-        title: "¡Pago Creado!",
-        text: `Se ha registrado el plan de pagos correctamente`,
-        icon: "success",
-        timer: 2000,
-        showConfirmButton: false,
-      });
-
-      if (onGuardar) {
-        await onGuardar();
-      }
-
-      limpiarFormulario();
+      }, { headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } });
+      await onGuardar?.();
       onCerrar();
-    } catch (error) {
-      console.error("❌ Error al crear pago:", error);
-
-      const mensajeError =
-        error.response?.data?.error ||
-        error.response?.data?.message ||
-        "No se pudo crear el pago";
-
-      await Swal.fire({
-        title: "Error",
-        text: mensajeError,
-        icon: "error",
-        confirmButtonText: "Aceptar",
-      });
+    } catch (cause) {
+      setError(Object.values(cause.response?.data?.errors || {}).flat().join(' ') || cause.response?.data?.message || cause.response?.data?.error || 'No se pudo crear el plan de pago.');
     } finally {
       setGuardando(false);
     }
   };
 
-  const limpiarFormulario = () => {
-    setFormulario({
-      clienteId: "",
-      nombreCliente: "",
-      emailCliente: "",
-      telefonoCliente: "",
-      tipoServicio: "",
-      descripcionServicio: "",
-      fechaTour: "",
-      montoTotal: "",
-      numeroAbonos: "3",
-      abonoMinimo: "",
-      frecuenciaPago: "semanal",
-      fechaPrimerAbono: "",
-      numeroContrato: "",
-      observaciones: "",
-    });
-    setErrores({});
-  };
-
-  const manejarCancelar = () => {
-    limpiarFormulario();
-    onCerrar();
-  };
-
   if (!abierto) return null;
-
-  const montoPorAbono =
-    formulario.montoTotal && formulario.numeroAbonos
-      ? (
-        parseFloat(formulario.montoTotal) / parseInt(formulario.numeroAbonos)
-      ).toFixed(2)
-      : 0;
-
-  return (
-    <ModalShell owner="ventas-pagos-modalesabonos-modalnuevopago" className="modal-overlay">
-      <div className="modal-contenedor">
-        <div className="modal-header">
-          <div>
-            <h2 className="modal-titulo">Registrar Nuevo Pago por Abonos</h2>
-            <p className="modal-subtitulo">
-              Complete la información del cliente y el plan de pagos
-            </p>
+  return <ModalShell owner="ventas-pagos-modalesabonos-modalnuevopago" className="modal-overlay">
+    <section className="modal-contenedor">
+      <header className="modal-header">
+        <div><h2 className="modal-titulo">Nuevo plan de pago</h2></div>
+        <button type="button" className="modal-boton-cerrar" aria-label="Cerrar" disabled={guardando} onClick={cerrar}><X size={20} /></button>
+      </header>
+      <Form className="modal-body" onSubmit={guardar}>
+        <fieldset disabled={guardando || cargando} className="pagos-formulario-plan">
+          <div className="modal-grid">
+            <label className="modal-campo modal-campo-completo">Servicio *
+              <Select required name="servicio_id" value={formulario.servicio_id} onChange={cambiar}>
+                <option value="">Selecciona un servicio sin plan de pago</option>
+                {servicios.map((item) => <option key={item.id} value={item.id}>{item.nombre} · {item.cliente?.nombre} · {moneda.format(Number(item.total || 0))}</option>)}
+              </Select>
+            </label>
+            {servicio && <div className="modal-campo modal-campo-completo"><strong>{servicio.cliente?.nombre}</strong><p>Total {moneda.format(total)}</p></div>}
+            <label className="modal-campo">Número de contrato *<input required name="numero_contrato" value={formulario.numero_contrato} onChange={cambiar} /></label>
+            <label className="modal-campo">Abonos planeados *<input required type="number" min="1" step="1" name="numero_abonos" value={formulario.numero_abonos} onChange={cambiar} /></label>
+            <label className="modal-campo">Frecuencia<Select name="frecuencia_pago" value={formulario.frecuencia_pago} onChange={cambiar}><option value="semanal">Semanal</option><option value="quincenal">Quincenal</option><option value="mensual">Mensual</option></Select></label>
+            <label className="modal-campo">Fecha de inicio<input type="date" name="fecha_inicio" value={formulario.fecha_inicio} onChange={cambiar} /></label>
+            <label className="modal-campo">Fecha de vencimiento<input type="date" min={formulario.fecha_inicio || undefined} name="fecha_finalizacion" value={formulario.fecha_finalizacion} onChange={cambiar} /></label>
+            <label className="modal-campo modal-campo-completo">Observaciones<textarea name="observaciones" value={formulario.observaciones} onChange={cambiar} /></label>
           </div>
-          <button className="modal-boton-cerrar" onClick={manejarCancelar}>
-            <X size={20} />
-          </button>
-        </div>
-
-        <Form onSubmit={manejarEnviar} className="modal-body">
-          <div className="modal-seccion">
-            <div className="modal-seccion-header">
-              <User size={20} className="modal-icono-seccion cliente" />
-              <h3 className="modal-seccion-titulo">Información del Cliente</h3>
-            </div>
-
-            <div className="modal-grid">
-              <div className="modal-campo">
-                <label className="modal-label">Nombre Completo *</label>
-                <input
-                  type="text"
-                  value={formulario.nombreCliente}
-                  onChange={(e) =>
-                    manejarCambio("nombreCliente", e.target.value)
-                  }
-                  className={`modal-input ${errores.nombreCliente ? "error" : ""
-                    }`}
-                  placeholder="Ej: Juan Pérez García"
-                />
-                {errores.nombreCliente && (
-                  <p className="modal-error">
-                    <AlertCircle size={12} /> {errores.nombreCliente}
-                  </p>
-                )}
-              </div>
-
-              <div className="modal-campo">
-                <label className="modal-label">Email *</label>
-                <input
-                  type="email"
-                  value={formulario.emailCliente}
-                  onChange={(e) =>
-                    manejarCambio("emailCliente", e.target.value)
-                  }
-                  className={`modal-input ${errores.emailCliente ? "error" : ""
-                    }`}
-                  placeholder="cliente@ejemplo.com"
-                />
-                {errores.emailCliente && (
-                  <p className="modal-error">
-                    <AlertCircle size={12} /> {errores.emailCliente}
-                  </p>
-                )}
-              </div>
-
-              <div className="modal-campo">
-                <label className="modal-label">Teléfono</label>
-                <input
-                  type="tel"
-                  value={formulario.telefonoCliente}
-                  onChange={(e) =>
-                    manejarCambio("telefonoCliente", e.target.value)
-                  }
-                  className="modal-input"
-                  placeholder="951 123 4567"
-                />
-              </div>
-            </div>
-          </div>
-
-          <div className="modal-seccion">
-            <div className="modal-seccion-header">
-              <Calendar size={20} className="modal-icono-seccion servicio" />
-              <h3 className="modal-seccion-titulo">Información del Servicio</h3>
-            </div>
-
-            <div className="modal-grid">
-              <div className="modal-campo">
-                <label className="modal-label">Tipo de Servicio *</label>
-                <Select
-                  value={formulario.tipoServicio}
-                  onChange={(e) =>
-                    manejarCambio("tipoServicio", e.target.value)
-                  }
-                  className={`modal-select ${errores.tipoServicio ? "error" : ""
-                    }`}
-                >
-                  <option value="">Seleccionar...</option>
-                  {tiposServicio.map((tipo) => (
-                    <option key={tipo} value={tipo}>
-                      {tipo}
-                    </option>
-                  ))}
-                </Select>
-                {errores.tipoServicio && (
-                  <p className="modal-error">
-                    <AlertCircle size={12} /> {errores.tipoServicio}
-                  </p>
-                )}
-              </div>
-
-              <div className="modal-campo">
-                <label className="modal-label">Fecha del Tour *</label>
-                <input
-                  type="date"
-                  value={formulario.fechaTour}
-                  onChange={(e) => manejarCambio("fechaTour", e.target.value)}
-                  min={new Date().toISOString().split("T")[0]}
-                  className={`modal-input ${errores.fechaTour ? "error" : ""}`}
-                />
-                {errores.fechaTour && (
-                  <p className="modal-error">
-                    <AlertCircle size={12} /> {errores.fechaTour}
-                  </p>
-                )}
-              </div>
-
-              <div className="modal-campo modal-campo-completo">
-                <label className="modal-label">Descripción del Servicio</label>
-                <input
-                  type="text"
-                  value={formulario.descripcionServicio}
-                  onChange={(e) =>
-                    manejarCambio("descripcionServicio", e.target.value)
-                  }
-                  className="modal-input"
-                  placeholder="Ej: Monte Albán + Hierve el Agua"
-                />
-              </div>
-            </div>
-          </div>
-
-          <div className="modal-seccion">
-            <div className="modal-seccion-header">
-              <DollarSign size={20} className="modal-icono-seccion pago" />
-              <h3 className="modal-seccion-titulo">Plan de Pago</h3>
-            </div>
-
-            <div className="modal-grid modal-grid-4">
-              <div className="modal-campo">
-                <label className="modal-label">Monto Total *</label>
-                <div className="modal-input-monto">
-                  <span className="modal-simbolo-moneda">$</span>
-                  <input
-                    type="number"
-                    value={formulario.montoTotal}
-                    onChange={(e) =>
-                      manejarCambio("montoTotal", e.target.value)
-                    }
-                    min="0"
-                    step="0.01"
-                    className={`modal-input con-simbolo ${errores.montoTotal ? "error" : ""
-                      }`}
-                    placeholder="0.00"
-                  />
-                </div>
-                {errores.montoTotal && (
-                  <p className="modal-error">
-                    <AlertCircle size={12} /> {errores.montoTotal}
-                  </p>
-                )}
-              </div>
-
-              <div className="modal-campo">
-                <label className="modal-label">Número de Abonos *</label>
-                <input
-                  type="number"
-                  value={formulario.numeroAbonos}
-                  onChange={(e) =>
-                    manejarCambio("numeroAbonos", e.target.value)
-                  }
-                  min="2"
-                  max="12"
-                  className={`modal-input ${errores.numeroAbonos ? "error" : ""
-                    }`}
-                />
-                {errores.numeroAbonos && (
-                  <p className="modal-error">
-                    <AlertCircle size={12} /> {errores.numeroAbonos}
-                  </p>
-                )}
-              </div>
-
-              <div className="modal-campo">
-                <label className="modal-label">Frecuencia de Pago</label>
-                <Select
-                  value={formulario.frecuenciaPago}
-                  onChange={(e) =>
-                    manejarCambio("frecuenciaPago", e.target.value)
-                  }
-                  className="modal-select"
-                >
-                  {frecuenciasPago.map((freq) => (
-                    <option key={freq.valor} value={freq.valor}>
-                      {freq.etiqueta}
-                    </option>
-                  ))}
-                </Select>
-              </div>
-
-              <div className="modal-campo">
-                <label className="modal-label">Fecha Primer Abono *</label>
-                <input
-                  type="date"
-                  value={formulario.fechaPrimerAbono}
-                  onChange={(e) =>
-                    manejarCambio("fechaPrimerAbono", e.target.value)
-                  }
-                  min={new Date().toISOString().split("T")[0]}
-                  className={`modal-input ${errores.fechaPrimerAbono ? "error" : ""
-                    }`}
-                />
-                {errores.fechaPrimerAbono && (
-                  <p className="modal-error">
-                    <AlertCircle size={12} /> {errores.fechaPrimerAbono}
-                  </p>
-                )}
-              </div>
-            </div>
-
-            {formulario.montoTotal && formulario.numeroAbonos && (
-              <div className="modal-resumen">
-                <div className="modal-resumen-header">
-                  <CreditCard size={16} />
-                  <strong>Resumen del Plan de Pagos:</strong>
-                </div>
-                <div className="modal-resumen-contenido">
-                  <p>
-                    • Monto por abono: <strong>${montoPorAbono}</strong>
-                  </p>
-                  <p>
-                    • Total:{" "}
-                    <strong>
-                      ${parseFloat(formulario.montoTotal).toFixed(2)}
-                    </strong>{" "}
-                    en <strong>{formulario.numeroAbonos} pagos</strong>
-                  </p>
-                  <p>
-                    • Frecuencia:{" "}
-                    <strong>
-                      {
-                        frecuenciasPago.find(
-                          (f) => f.valor === formulario.frecuenciaPago
-                        )?.etiqueta
-                      }
-                    </strong>
-                  </p>
-                </div>
-              </div>
-            )}
-          </div>
-
-          <div className="modal-seccion">
-            <div className="modal-seccion-header">
-              <FileText size={20} className="modal-icono-seccion adicional" />
-              <h3 className="modal-seccion-titulo">Información Adicional</h3>
-            </div>
-
-            <div className="modal-grid-simple">
-              <div className="modal-campo">
-                <label className="modal-label">Número de Contrato</label>
-                <input
-                  type="text"
-                  value={formulario.numeroContrato}
-                  onChange={(e) =>
-                    manejarCambio("numeroContrato", e.target.value)
-                  }
-                  className="modal-input"
-                  placeholder="CONT-001"
-                />
-              </div>
-
-              <div className="modal-campo">
-                <label className="modal-label">Observaciones</label>
-                <textarea
-                  value={formulario.observaciones}
-                  onChange={(e) =>
-                    manejarCambio("observaciones", e.target.value)
-                  }
-                  rows={3}
-                  className="modal-textarea"
-                  placeholder="Notas adicionales sobre el pago o el servicio..."
-                />
-              </div>
-            </div>
-          </div>
-        </Form>
-
-        <div className="modal-footer">
-          <button
-            type="button"
-            onClick={manejarCancelar}
-            className="modal-boton-cancelar"
-          >
-            Cancelar
-          </button>
-          <button
-            type="submit"
-            onClick={manejarEnviar}
-            className="modal-boton-guardar"
-          >
-            <Save size={18} />
-            <span>Guardar Pago</span>
-          </button>
-        </div>
-      </div>
-    </ModalShell>
-  );
-};
-
-export default ModalNuevoPago;
+        </fieldset>
+        {cargando && <p role="status">Cargando servicios…</p>}
+        {!cargando && servicios.length === 0 && !error && <p role="status">No hay servicios disponibles sin plan de pago. Puedes añadirlos desde Clientes y Servicios.</p>}
+        {error && <p className="modal-error" role="alert">{error}</p>}
+        <footer className="modal-footer">
+          <button type="button" className="modal-boton modal-boton-cancelar" disabled={guardando} onClick={cerrar}>Cancelar</button>
+          <button type="submit" className="modal-boton modal-boton-guardar" disabled={guardando || cargando || !servicio}><Save size={18} />{guardando ? 'Guardando…' : 'Crear plan'}</button>
+        </footer>
+      </Form>
+    </section>
+  </ModalShell>;
+}
