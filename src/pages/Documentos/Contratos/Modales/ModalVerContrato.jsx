@@ -1,4 +1,5 @@
 import ModalShell from "../../../../components/ui/ModalShell.jsx";
+import { dateForInput } from '../../../../utils/documentFormatting';
 import { useState, useEffect } from 'react';
 import {
   X,
@@ -60,7 +61,7 @@ const ModalVerContrato = ({ estaAbierto, contrato, alCerrar }) => {
   const formatearFecha = (fecha) => {
     if (!fecha) return "No disponible";
     try {
-      return new Date(fecha).toLocaleDateString("es-MX", {
+      return new Date(`${dateForInput(fecha)}T12:00:00`).toLocaleDateString("es-MX", {
         year: "numeric",
         month: "long",
         day: "numeric",

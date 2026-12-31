@@ -2,21 +2,16 @@ import { useState, useEffect } from 'react';
 import Sidebar from "./Sidebar";
 import Navbar from "./Navbar";
 import { useResponsive } from "../../../utils/useResponsive";
+import useApplicationTheme from '../../../hooks/useApplicationTheme';
 import "./PrincipalComponente.css";
 import "../../../styles/ApplicationTheme.css";
 
 const PrincipalComponente = ({ children }) => {
   const [sidebarAbierto, setSidebarAbierto] = useState(false);
   const [sidebarHoverExpandido, setSidebarHoverExpandido] = useState(false);
-  const [modoOscuro, setModoOscuro] = useState(() => localStorage.getItem('modoOscuro') === 'true');
+  const { modoOscuro, preferencia, alternarModoOscuro, usarTemaSistema } = useApplicationTheme();
   const responsive = useResponsive();
   const menuSuperpuesto = responsive.ancho <= 1024;
-
-  useEffect(() => {
-    document.body.classList.toggle('modo-oscuro', modoOscuro);
-    localStorage.setItem('modoOscuro', String(modoOscuro));
-    return () => document.body.classList.remove('modo-oscuro');
-  }, [modoOscuro]);
 
   useEffect(() => {
     setSidebarAbierto(false);
@@ -71,7 +66,9 @@ const PrincipalComponente = ({ children }) => {
         estaAbierto={sidebarAbierto}
         setEstaAbierto={setSidebarAbierto}
         modoOscuro={modoOscuro}
-        alternarModoOscuro={() => setModoOscuro(valor => !valor)}
+        alternarModoOscuro={alternarModoOscuro}
+        temaAutomatico={preferencia === 'sistema'}
+        usarTemaSistema={usarTemaSistema}
       />
 
       <Navbar

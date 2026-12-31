@@ -422,6 +422,11 @@
   border-top: 1px solid #e2e8f0;
 }
 
+.btn-tema-sistema {
+  margin-top:4px;
+}
+.btn-tema-sistema:focus-visible { outline:2px solid #2563eb; outline-offset:-2px; }
+
 .btn-ver-perfil,
 .btn-cerrar-sesion,
 .btn-modo-oscuro {
@@ -458,7 +463,8 @@
 
 .icono-ver-perfil,
 .icono-cerrar-sesion,
-.icono-modo-oscuro {
+.icono-modo-oscuro,
+.icono-tema-sistema {
   width: 20px;
   height: 20px;
   flex-shrink: 0;

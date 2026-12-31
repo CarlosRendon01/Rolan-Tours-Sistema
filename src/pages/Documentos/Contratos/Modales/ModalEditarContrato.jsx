@@ -246,6 +246,7 @@ const ModalEditarContrato = ({
 
       const datosLimpios = {
         id: contrato.id,
+        domicilio: datosFormulario.domicilio,
         tipo_pasaje: datosFormulario.tipo_pasaje,
         otro_tipo_pasaje_especificacion: datosFormulario.otro_tipo_pasaje_especificacion,
         n_unidades_contratadas: datosFormulario.n_unidades_contratadas,

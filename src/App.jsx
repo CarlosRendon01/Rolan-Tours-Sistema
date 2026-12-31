@@ -1,6 +1,7 @@
 import { useState, useCallback, lazy, Suspense } from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import useInactividad from "./hooks/useInactividad.js";
+import useApplicationTheme from './hooks/useApplicationTheme';
 import axios from 'axios';
 import { API_CONFIG } from './config/api'
 import ModuleLoading from "./components/ui/ModuleLoading";
@@ -33,6 +34,7 @@ const DashboardViajes = lazy(() => import("./pages/AppMovil/PrincipalViajes.jsx"
 const ApplicationLayout = lazy(() => import("./components/ApplicationLayout"));
 
 function App() {
+  useApplicationTheme();
   const [estaAutenticado, setEstaAutenticado] = useState(() => Boolean(localStorage.getItem('token')));
 
   const manejarLogin = () => {

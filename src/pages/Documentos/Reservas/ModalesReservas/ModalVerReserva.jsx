@@ -1,5 +1,6 @@
 import ModalShell from "../../../../components/ui/ModalShell.jsx";
 import { mostrarAviso } from '../../../../utils/dialogos.js';
+import { dateForInput } from '../../../../utils/documentFormatting';
 import { useState } from "react";
 import {
   X,
@@ -49,8 +50,9 @@ const ModalVerReserva = ({ reserva, onCerrar, estaAbierto }) => {
   };
 
   const formatearFecha = (fecha) => {
-    if (!fecha) return "N/A";
-    const date = new Date(fecha);
+    const calendario = dateForInput(fecha);
+    if (!calendario) return "N/A";
+    const date = new Date(`${calendario}T12:00:00`);
     return date.toLocaleDateString("es-MX", {
       year: "numeric",
       month: "long",

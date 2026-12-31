@@ -66,3 +66,22 @@ body {
     padding-block: 16px;
   }
 }
+
+body.modo-oscuro .pagina-login {
+  background:#0f172a;
+  color:#f1f5f9;
+}
+body.modo-oscuro .pagina-login :is(.seccion-formulario-transporte, .tarjeta-login, .seccion-transporte) {
+  background:#1e293b;
+  color:#f1f5f9;
+}
+body.modo-oscuro .pagina-login .seccion-formulario-transporte { border-color:#475569; box-shadow:0 8px 30px rgb(0 0 0 / .3); }
+body.modo-oscuro .pagina-login :is(.eslogan-marca, .titulo-bienvenida) { color:#f1f5f9; }
+body.modo-oscuro .pagina-login :is(.subtitulo-bienvenida, .campo-formulario label, .boton-mostrar-contraseña) { color:#cbd5e1; }
+body.modo-oscuro .pagina-login .grupo-entrada input { background:#334155; border-color:#64748b; color:#f1f5f9; }
+body.modo-oscuro .pagina-login .grupo-entrada input:focus { background:#334155; border-color:#93c5fd; box-shadow:0 0 0 3px rgb(147 197 253 / .2); }
+body.modo-oscuro .pagina-login .grupo-entrada input::placeholder { color:#cbd5e1; }
+body.modo-oscuro .pagina-login .seccion-transporte { border-color:#475569; }
+body.modo-oscuro .pagina-login .logo-rolan-transporte-img { filter:brightness(0) invert(1); }
+body.modo-oscuro .pagina-login .mensaje-error { background:#450a0a; border-color:#b91c1c; color:#fecaca; }
+body.modo-oscuro .pagina-login .boton-mostrar-contraseña:hover { color:#fca5a5; }

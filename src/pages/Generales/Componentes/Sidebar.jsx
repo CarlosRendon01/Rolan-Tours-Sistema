@@ -6,13 +6,13 @@ import {
   ChevronDown, ChevronUp, User, CreditCard, FileSignature,
   Receipt, FileBarChart, ClipboardList, Calendar, UserCheck, Car,
   Map, Building, UserCog, Plane, UtensilsCrossed, MapPin, Bed,
-  Wrench, X, Moon, Sun
+  Wrench, X, Moon, Sun, Monitor
 } from "lucide-react";
 import { useResponsive } from "../../../utils/useResponsive";
 import "./Sidebar.css";
 import { API_CONFIG } from "../../../config/api";
 
-const Sidebar = ({ estaAbierto, setEstaAbierto, modoOscuro, alternarModoOscuro }) => {
+const Sidebar = ({ estaAbierto, setEstaAbierto, modoOscuro, alternarModoOscuro, temaAutomatico, usarTemaSistema }) => {
   const [elementoActivo, setElementoActivo] = useState("Principal");
   const [ventasAbierto, setVentasAbierto] = useState(false);
   const [documentosAbierto, setDocumentosAbierto] = useState(false);
@@ -548,10 +548,19 @@ const Sidebar = ({ estaAbierto, setEstaAbierto, modoOscuro, alternarModoOscuro }
             >
               {modoOscuro ? <Sun className="icono-modo-oscuro" /> : <Moon className="icono-modo-oscuro" />}
               <span className={`texto-modo-oscuro ${expandido ? 'visible' : 'oculto'}`}>
-                Modo oscuro
+                {temaAutomatico ? 'Tema del sistema' : 'Modo oscuro'}
               </span>
               {expandido && <span className="toggle-modo-oscuro" aria-hidden="true" />}
             </button>
+            {!temaAutomatico && <button
+              type="button"
+              className="btn-modo-oscuro btn-tema-sistema"
+              onClick={usarTemaSistema}
+              aria-label="Usar tema del sistema"
+              title="Usar tema del sistema"
+            ><Monitor className="icono-tema-sistema" aria-hidden="true"/>
+              <span className={`texto-modo-oscuro ${expandido ? 'visible' : 'oculto'}`}>Usar tema del sistema</span>
+            </button>}
           </div>
 
           <div className="seccion-cerrar-sesion">
