@@ -78,6 +78,7 @@ export default function ModalServicio({ cliente, lead, servicio, onClose, onSave
     <header className="nuevo-cliente-header"><div><h2 id="servicio-heading">{servicio ? 'Editar servicio' : 'Crear conjunto de servicios'}</h2><p>{cliente.nombre} · {lead.nombre || `Lead #${lead.id}`}</p></div><button type="button" className="nuevo-cliente-close" onClick={close} disabled={busy} aria-label="Cerrar"><X size={20}/></button></header>
     <Form onSubmit={save}><div className="nuevo-cliente-content">
       <div className="servicio-contexto"><span>Cliente<strong>{cliente.nombre}</strong></span><span>Lead<strong>{lead.nombre || `#${lead.id}`}</strong></span></div>
+      {!servicio && <p className="nuevo-cliente-help">Al guardar se crean automáticamente el contrato y la reserva. Puedes generar la orden y el plan de pagos desde Servicios.</p>}
       <fieldset disabled={busy}><legend>Conjunto de servicios del lead</legend><div className="nuevo-cliente-grid">
         <label className="nuevo-cliente-wide">Nombre del conjunto *<input required value={form.nombre} onChange={(e) => setForm({...form,nombre:e.target.value})} placeholder="Por ejemplo: Programa Oaxaca"/></label>
         <label className="nuevo-cliente-wide">Comentarios e itinerario general<textarea rows={3} value={form.descripcion} onChange={(e) => setForm({...form,descripcion:e.target.value})}/></label>

@@ -279,7 +279,7 @@ const ModalVerReserva = ({ reserva, onCerrar, estaAbierto }) => {
           <div className="mvg-campo-valor">
             {reserva.formaPago === "transferencia"
               ? "Transferencia"
-              : "Efectivo"}
+              : reserva.formaPago === "efectivo" ? "Efectivo" : "Por definir"}
           </div>
         </div>
 
@@ -382,10 +382,10 @@ const ModalVerReserva = ({ reserva, onCerrar, estaAbierto }) => {
             style={{ margin: "0 auto 1rem", opacity: 0.3 }}
           />
           <p style={{ color: "#64748b", fontSize: "1.1rem" }}>
-            El pago fue realizado en <strong>efectivo</strong>
+            {reserva.formaPago === "efectivo" ? <>Forma de pago: <strong>efectivo</strong></> : "La forma de pago está por definir"}
           </p>
           <p style={{ color: "#94a3b8", marginTop: "0.5rem" }}>
-            No se requiere comprobante
+            {reserva.formaPago === "efectivo" ? "No se requiere comprobante" : "Aún no hay un comprobante registrado"}
           </p>
         </div>
       )}

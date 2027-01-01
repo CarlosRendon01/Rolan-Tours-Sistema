@@ -1,18 +1,20 @@
 import axios from 'axios';
 import { API_CONFIG } from '../config/api';
+import { esperarPDF } from './documentPreviewPolling';
 
 /** Request the filled Word, or its PDF preview, from the same template and local data. */
-export async function obtenerDocumentoWord(recurso, id, plantilla, { preview = false, signal } = {}) {
+export async function obtenerDocumentoWord(recurso, id, plantilla, { preview = false, signal, retry = false, onStatus } = {}) {
   if (!['contratos', 'reservas'].includes(recurso)) throw new Error('Documento no válido.');
-  let response;
-  try {
-    response = await axios.get(`${API_CONFIG.BASE_URL}/${recurso}/${id}/word`, {
-      params: { ...(plantilla ? { tipo: plantilla } : {}), ...(preview ? { preview: 1 } : {}) },
+  const solicitar = async (primera) => {
+   try {
+    return await axios.get(`${API_CONFIG.BASE_URL}/${recurso}/${id}/word`, {
+      params: { ...(plantilla ? { tipo: plantilla } : {}), ...(preview ? { preview: 1 } : {}), ...(preview && retry && primera ? { retry:1 } : {}) },
       signal,
       headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
       responseType: 'blob',
+      ...(preview ? { timeout:20000 } : {}),
     });
-  } catch (error) {
+   } catch (error) {
     if (axios.isCancel(error) || signal?.aborted) throw error;
     const data = error.response?.data;
     if (data instanceof Blob) {
@@ -25,8 +27,9 @@ export async function obtenerDocumentoWord(recurso, id, plantilla, { preview = f
       }
     }
     throw new Error('No se pudo descargar el Word. Comprueba la conexión con la API.');
-  }
-  return response.data;
+   }
+  };
+  return preview ? esperarPDF(solicitar, { signal, onStatus }) : (await solicitar(true)).data;
 }
 
 export async function descargarWordDocumento(recurso, id, plantilla) {

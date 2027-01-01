@@ -10,6 +10,7 @@ export default function ModalDocumentoWord({ recurso, documento, alCerrar }) {
   const [plantilla, setPlantilla] = useState('');
   const [pdfUrl, setPdfUrl] = useState('');
   const [cargando, setCargando] = useState(false);
+  const [estadoPreparacion, setEstadoPreparacion] = useState('Preparando previsualización…');
   const [descargando, setDescargando] = useState(false);
   const [error, setError] = useState('');
   const [errorDescarga, setErrorDescarga] = useState('');
@@ -24,10 +25,14 @@ export default function ModalDocumentoWord({ recurso, documento, alCerrar }) {
     let url;
     const generar = async () => {
       setCargando(true);
+      setEstadoPreparacion('Preparando previsualización…');
       setError('');
       setPdfUrl('');
       try {
-        const blob = await obtenerDocumentoWord(recurso, id, esContrato ? plantilla : undefined, { preview: true, signal: controller.signal });
+        const blob = await obtenerDocumentoWord(recurso, id, esContrato ? plantilla : undefined, {
+          preview:true, signal:controller.signal, retry:intento > 0,
+          onStatus:(message) => { if (!controller.signal.aborted) setEstadoPreparacion(message); },
+        });
         if (controller.signal.aborted) return;
         url = URL.createObjectURL(blob);
         setPdfUrl(url);
@@ -78,7 +83,7 @@ export default function ModalDocumentoWord({ recurso, documento, alCerrar }) {
         {errorDescarga && <p className="documento-word-error-descarga" role="alert">{errorDescarga}</p>}
         <div className="documento-word-contenido" aria-busy={cargando}>
           {esContrato && !plantilla ? <div className="documento-word-estado"><FileText size={48} /><p>Selecciona el tipo de contrato para ver el documento.</p></div>
-            : cargando ? <div className="documento-word-estado" role="status"><LoaderCircle size={36} className="documento-word-spinner" /><p>Preparando previsualización… La primera generación puede tardar unos segundos.</p></div>
+            : cargando ? <div className="documento-word-estado" role="status"><LoaderCircle size={36} className="documento-word-spinner" /><p>{estadoPreparacion}</p></div>
               : error ? <div className="documento-word-estado" role="alert"><AlertCircle size={40} /><p>{error}</p><button type="button" className="documento-word-reintentar" onClick={() => setIntento((value) => value + 1)}><RefreshCw size={17} /> Reintentar</button></div>
                 : pdfUrl ? <iframe key={pdfUrl} src={pdfUrl} title="Previsualización del documento Word" className="documento-word-iframe" /> : null}
         </div>
